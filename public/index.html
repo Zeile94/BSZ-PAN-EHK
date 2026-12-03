@@ -6548,44 +6548,66 @@ chatView.addEventListener("transitionend", event => {
   if (navigationState === "closing") finishClose(navigationToken);
 });
 
-function buildMessages(person) {
-  return histories[person]
-    .filter(message => !message.isError && !message.excludeFromModel)
-    .map(message => {
-      if (message.type === "image") {
-        return {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text:
-                typeof message.caption === "string" && message.caption.trim()
-                  ? message.caption
-                  : `[Bild: ${message.fileName}]`
-            },
-            {
-              type: "image_url",
-              image_url: { url: message.imageSrc }
-            }
-          ]
-        };
-      }
+const MAX_API_HISTORY_MESSAGES = 16;
+const IMAGE_CONTEXT_MESSAGES = 4;
+const MAX_API_DOCUMENTS = 2;
+const IMAGE_MAX_EDGE = 1200;
+const IMAGE_JPEG_QUALITY = 0.7;
 
-      if (message.type === "document") {
+function buildMessages(person) {
+  const usable = histories[person]
+    .filter(message => !message.isError && !message.excludeFromModel)
+    .slice(-MAX_API_HISTORY_MESSAGES);
+
+  return usable.map((message, index) => {
+    if (message.type === "image") {
+      const caption =
+        typeof message.caption === "string" && message.caption.trim()
+          ? message.caption
+          : `[Bild: ${message.fileName}]`;
+
+      const imageStillAttached =
+        index >= usable.length - IMAGE_CONTEXT_MESSAGES &&
+        typeof message.imageSrc === "string" &&
+        message.imageSrc.startsWith("data:image/");
+
+      if (!imageStillAttached) {
         return {
           role: "user",
-          content: `[Dokument hochgeladen: ${message.fileName}]`
+          content: `${caption}\n[Früher gesendetes Bild: ${message.fileName}]`
         };
       }
 
       return {
-        role: message.who === "user" ? "user" : "assistant",
-        content: message.text
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: caption
+          },
+          {
+            type: "image_url",
+            image_url: { url: message.imageSrc }
+          }
+        ]
       };
-    });
+    }
+
+    if (message.type === "document") {
+      return {
+        role: "user",
+        content: `[Dokument hochgeladen: ${message.fileName}]`
+      };
+    }
+
+    return {
+      role: message.who === "user" ? "user" : "assistant",
+      content: message.text
+    };
+  });
 }
 
-function readImage(file) {
+function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
 
@@ -6593,6 +6615,102 @@ function readImage(file) {
     reader.onerror = () => reject(new Error("Bild konnte nicht gelesen werden."));
     reader.readAsDataURL(file);
   });
+}
+
+function loadImageElement(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(image);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Bild konnte nicht gelesen werden."));
+    };
+
+    image.src = url;
+  });
+}
+
+async function compressImage(file) {
+  try {
+    const image = await loadImageElement(file);
+
+    const sourceWidth = image.naturalWidth || image.width;
+    const sourceHeight = image.naturalHeight || image.height;
+
+    if (!sourceWidth || !sourceHeight) throw new Error("Leeres Bild.");
+
+    const scale = Math.min(1, IMAGE_MAX_EDGE / Math.max(sourceWidth, sourceHeight));
+    const width = Math.max(1, Math.round(sourceWidth * scale));
+    const height = Math.max(1, Math.round(sourceHeight * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, width, height);
+    context.drawImage(image, 0, 0, width, height);
+
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, "image/jpeg", IMAGE_JPEG_QUALITY)
+    );
+
+    if (!blob) throw new Error("Bild konnte nicht verkleinert werden.");
+
+    const baseName = String(file.name || "bild").replace(/\.[^.]+$/, "") || "bild";
+
+    const compressedFile = new File([blob], `${baseName}.jpg`, {
+      type: "image/jpeg",
+      lastModified: Date.now()
+    });
+
+    return {
+      file: compressedFile,
+      dataUrl: await readFileAsDataUrl(compressedFile)
+    };
+  } catch (error) {
+    if (file.size <= 1.5 * 1024 * 1024) {
+      return {
+        file,
+        dataUrl: await readFileAsDataUrl(file)
+      };
+    }
+
+    throw new Error(
+      "Das Bild konnte nicht verkleinert werden. Bitte wähle ein anderes Bild oder mache einen Screenshot davon."
+    );
+  }
+}
+
+function readImage(file) {
+  return compressImage(file).then(result => result.dataUrl);
+}
+
+function friendlyHttpError(status) {
+  if (status === 413) {
+    return "Die Anfrage war zu groß für den Server. Bitte starte einen neuen Chat oder sende ein kleineres Bild.";
+  }
+
+  if (status === 429) {
+    return "Gerade sind zu viele Anfragen unterwegs. Bitte warte kurz und versuche es erneut.";
+  }
+
+  if (status === 504 || status === 408) {
+    return "Der Server hat zu lange für die Antwort gebraucht. Bitte versuche es erneut.";
+  }
+
+  if (status >= 500) {
+    return "Der Server hat gerade ein Problem. Bitte versuche es in einem Moment erneut.";
+  }
+
+  return `Die Antwort des Servers war nicht lesbar (HTTP ${status}). Bitte versuche es erneut.`;
 }
 
 function simpleCourtesyReply(person, text) {
@@ -6742,7 +6860,15 @@ async function sendMessage(file = null) {
   loadProfile();
 
   try {
-    const imageSrc = imageUpload ? await readImage(file) : null;
+    let uploadFile = file;
+    let imageSrc = null;
+
+    if (imageUpload) {
+      const compressed = await compressImage(file);
+
+      uploadFile = compressed.file;
+      imageSrc = compressed.dataUrl;
+    }
 
     if (conversationEpoch[person] !== epoch) return;
 
@@ -6758,7 +6884,7 @@ async function sendMessage(file = null) {
 
       histories[person].push({
         type: "image",
-        fileName: file.name,
+        fileName: uploadFile.name,
         imageSrc,
         caption: text,
         who: "user",
@@ -6802,7 +6928,7 @@ async function sendMessage(file = null) {
       person,
       frontendGreetingManaged: true,
       messages: apiHistory,
-      documents: documents[person],
+      documents: file ? [] : documents[person].slice(-MAX_API_DOCUMENTS),
       firstName: userProfile?.firstName || "",
       lastName: userProfile?.lastName || "",
       studentClass: userProfile?.class || ""
@@ -6812,7 +6938,7 @@ async function sendMessage(file = null) {
 
     if (file) {
       const form = new FormData();
-      form.append("file", file);
+      form.append("file", uploadFile);
 
       for (const [key, value] of Object.entries(body)) {
         form.append(
@@ -6830,7 +6956,14 @@ async function sendMessage(file = null) {
       };
     }
 
-    const response = await fetch("/api/chat", options);
+    let response;
+
+    try {
+      response = await fetch("/api/chat", options);
+    } catch {
+      throw new Error("Keine Verbindung zum Server. Bitte prüfe dein Internet und versuche es erneut.");
+    }
+
     const raw = await response.text();
 
     if (conversationEpoch[person] !== epoch) return;
@@ -6840,7 +6973,7 @@ async function sendMessage(file = null) {
     try {
       data = JSON.parse(raw);
     } catch {
-      throw new Error(`Unlesbare Serverantwort (HTTP ${response.status}).`);
+      throw new Error(friendlyHttpError(response.status));
     }
 
     if (!response.ok) {

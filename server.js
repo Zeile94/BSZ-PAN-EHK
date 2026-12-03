@@ -46,6 +46,8 @@ const MAX_DOCUMENT_CHARACTERS = 120000;
 const MAX_DOCUMENTS = 5;
 const MAX_HISTORY_MESSAGES = 80;
 const CHAT_DEADLINE_MS = 60000;
+const MATERIAL_MIN_SCORE = 0.3;
+const MATERIAL_MAX_RESULTS = 6;
 
 
 const LEARNING_FIELDS = {
@@ -1456,13 +1458,11 @@ async function getMaterialIndex() {
 async function findMaterial(question) {
   const index = await getMaterialIndex();
 
-
   const [query] = await embedTexts([
     question.slice(0, 6000)
   ]);
 
-
-  return index
+  const ranked = index
     .map(chunk => ({
       ...chunk,
       score: cosine(
@@ -1472,8 +1472,19 @@ async function findMaterial(question) {
     }))
     .sort(
       (a, b) => b.score - a.score
+    );
+
+  console.log(
+    "Materialsuche: bester Score " +
+    (ranked[0] ? ranked[0].score.toFixed(3) : "-") +
+    ", Schwelle " + MATERIAL_MIN_SCORE
+  );
+
+  return ranked
+    .filter(
+      chunk => chunk.score >= MATERIAL_MIN_SCORE
     )
-    .slice(0, 6)
+    .slice(0, MATERIAL_MAX_RESULTS)
     .map(chunk => ({
       interneDatei: chunk.file,
       internerAbschnitt: chunk.section,
@@ -2582,6 +2593,7 @@ app.post(
 
 
       let material = [];
+      let materialSearched = false;
 
 
       if (
@@ -2595,6 +2607,8 @@ app.post(
               uploadedDocument?.name ||
               "Schulorganisation"
             );
+
+          materialSearched = true;
         } catch (error) {
           console.error(
             "Materialsuche:",
@@ -2620,6 +2634,14 @@ app.post(
           : [];
 
 
+      const noMaterialHint =
+        materialSearched &&
+        !material.length &&
+        !passages.length &&
+        person !== "elke" &&
+        person !== "frank";
+
+
       const instructions = `
         ${characterPrompts[person]}
 
@@ -2638,6 +2660,17 @@ ${selectedDocuments.length
 
 ${warnings.length
   ? "Technische Einschränkungen liegen vor. Keine erfolgreiche Materialprüfung behaupten."
+  : ""}
+
+${noMaterialHint
+  ? `Hinweis zur Materiallage:
+Zu dieser Frage wurden keine ausreichend passenden internen Unterrichtsmaterialien gefunden.
+Entscheide selbst, ob eine Websuche sinnvoll ist. Recherchiere im Internet, wenn die Frage
+Fachwissen, Rechtsgrundlagen, aktuelle Angaben, Zahlen oder Fristen betrifft und du dir
+nicht sicher bist. Bevorzuge amtliche Quellen und Originalquellen.
+Keine Websuche bei Grüßen, Dank, reinen Rechenaufgaben oder wenn die Antwort sicher
+aus der Aufgabe selbst folgt. Behaupte nicht, die Antwort stamme aus Unterrichtsmaterial.
+Suchanfragen anonymisieren.`
   : ""}
 `;
 
