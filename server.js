@@ -4,7 +4,8 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import { promises as fs } from "fs";
-import { gzipSync, gunzipSync } from "zlib";
+import { gunzip, gunzipSync } from "zlib";
+import { promisify } from "util";
 import multer from "multer";
 import * as pdfParse from "pdf-parse";
 import mammoth from "mammoth";
@@ -34,20 +35,28 @@ const EMBEDDING_MODEL = "text-embedding-3-small";
 const EMBEDDING_DIMENSIONS = 512;
 
 
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const GITHUB_OWNER = "Zeile94";
-const GITHUB_REPO = "BSZ-PAN-EHK";
-const GITHUB_BRANCH = "main";
-const GITHUB_DATA_PATH = "data";
-
-
-const MATERIAL_CACHE_MS = 60 * 60 * 1000;
+const MATERIAL_CACHE_MS = 12 * 60 * 60 * 1000;
 const MAX_DOCUMENT_CHARACTERS = 120000;
 const MAX_DOCUMENTS = 5;
 const MAX_HISTORY_MESSAGES = 80;
 const CHAT_DEADLINE_MS = 60000;
-const MATERIAL_MIN_SCORE = 0.3;
+
+
+// Suche im Materialindex (Werte anhand der Logs "Materialsuche:" anpassen)
 const MATERIAL_MAX_RESULTS = 6;
+const MATERIAL_MIN_SCORE = 0.3;
+const MATERIAL_KEYWORD_MIN_COVERAGE = 0.5;
+const MATERIAL_KEYWORD_MIN_COSINE = 0.2;
+const MATERIAL_KEYWORD_WEIGHT = 0.25;
+const MATERIAL_STRONG_SCORE = 0.5;
+const MATERIAL_TIMEOUT_MS = 8000;
+const MATERIAL_FAILURE_BACKOFF_MS = 30000;
+const REDIS_PARALLEL_BATCHES = 20;
+
+
+// Streaming der Antworten
+const STREAM_MIN_INTERVAL_MS = 80;
+const STREAM_HEARTBEAT_MS = 10000;
 
 
 const LEARNING_FIELDS = {
@@ -155,6 +164,7 @@ const upload = multer({
 let materialIndex = null;
 let materialIndexTime = 0;
 let materialIndexPromise = null;
+let materialIndexFailedAt = 0;
 
 
 const embeddingCache = new Map();
@@ -574,17 +584,24 @@ async function requestJson(
 }
 
 
+function prepareOpenAiBody(body) {
+  if (typeof body.instructions === "string") {
+    return {
+      ...body,
+      instructions: "Achte penibel auf korrekte deutsche Orthografie, Grammatik und Zeichensetzung. Prüfe deinen Text vor der Ausgabe.\n\n" + body.instructions
+    };
+  }
+
+  return body;
+}
+
+
 function openai(
   endpoint,
   body,
   timeoutMs = 90000
 ) {
-  if (typeof body.instructions === "string") {
-    body = {
-      ...body,
-      instructions: "Achte penibel auf korrekte deutsche Orthografie, Grammatik und Zeichensetzung. Prüfe deinen Text vor der Ausgabe.\n\n" + body.instructions
-    };
-  }
+  body = prepareOpenAiBody(body);
 
 
   return requestJson(
@@ -599,6 +616,261 @@ function openai(
     },
     timeoutMs
   );
+}
+
+
+function startEventStream(res) {
+  res.status(200);
+  res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+
+  if (typeof res.flushHeaders === "function") {
+    res.flushHeaders();
+  }
+}
+
+
+function sendEvent(res, event) {
+  if (res.writableEnded || res.destroyed) return;
+
+  res.write(`data: ${JSON.stringify(event)}\n\n`);
+
+  if (typeof res.flush === "function") {
+    res.flush();
+  }
+}
+
+
+function streamingSnapshot(raw) {
+  let text = String(raw || "");
+
+  text = text
+    .replace(/[ \t]*\(\s*\[[^\]\n]*\]\(https?:\/\/[^)\s]*\)\s*\)/g, "")
+    .replace(/\[([^\]\n]*)\]\(https?:\/\/[^)\s]*\)/g, "$1");
+
+  text = text.replace(
+    /(?:\(\s*)?\[[^\]\n]*(?:\]\([^)\s]*)?$|\(\s*$/,
+    ""
+  );
+
+  const cuts = [];
+
+  const inlineOpen = text.lastIndexOf("\\(");
+
+  if (
+    inlineOpen !== -1 &&
+    text.indexOf("\\)", inlineOpen) === -1
+  ) {
+    cuts.push(inlineOpen);
+  }
+
+  const blockOpen = text.lastIndexOf("\\[");
+
+  if (
+    blockOpen !== -1 &&
+    text.indexOf("\\]", blockOpen) === -1
+  ) {
+    cuts.push(blockOpen);
+  }
+
+  const dollars = [...text.matchAll(/\$\$/g)];
+
+  if (dollars.length % 2 === 1) {
+    cuts.push(dollars[dollars.length - 1].index);
+  }
+
+  const upper = text.toUpperCase();
+  const tableOpen = upper.lastIndexOf("<TABELLE>");
+
+  if (
+    tableOpen !== -1 &&
+    upper.indexOf("</TABELLE>", tableOpen) === -1
+  ) {
+    cuts.push(tableOpen);
+  }
+
+  if (cuts.length) {
+    text = text.slice(0, Math.min(...cuts));
+  }
+
+  text = text
+    .replace(/<\/?[A-Za-z]*$/, "")
+    .replace(/\\$/, "");
+
+  return removeFormulaFullStops(text).replace(/\s+$/, "");
+}
+
+
+async function streamResponses(
+  body,
+  timeoutMs,
+  onSnapshot,
+  externalSignal
+) {
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    timeoutMs
+  );
+
+  const abortFromOutside = () => controller.abort();
+
+  externalSignal?.addEventListener(
+    "abort",
+    abortFromOutside,
+    { once: true }
+  );
+
+  try {
+    const response = await fetch(
+      "https://api.openai.com/v1/responses",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${OPENAI_API_KEY}`
+        },
+
+        body: JSON.stringify({
+          ...prepareOpenAiBody(body),
+          stream: true
+        }),
+
+        signal: controller.signal
+      }
+    );
+
+    if (!response.ok) {
+      let detail = "";
+
+      try {
+        detail = (await response.json())?.error?.message || "";
+      } catch {}
+
+      console.error(
+        "Externe API (Stream):",
+        response.status,
+        detail
+      );
+
+      const error = new Error(
+        `Externer Dienst meldet HTTP ${response.status}`
+      );
+
+      error.status = response.status;
+      throw error;
+    }
+
+    const decoder = new TextDecoder();
+
+    let buffer = "";
+    let accumulated = "";
+    let finalResponse = null;
+    let lastSent = "";
+    let lastSentAt = 0;
+
+    const emit = () => {
+      const now = Date.now();
+
+      if (now - lastSentAt < STREAM_MIN_INTERVAL_MS) return;
+
+      const snapshot = streamingSnapshot(accumulated);
+
+      if (snapshot && snapshot !== lastSent) {
+        lastSent = snapshot;
+        lastSentAt = now;
+        onSnapshot(snapshot);
+      }
+    };
+
+    const handleBlock = block => {
+      const data = block
+        .split("\n")
+        .filter(line => line.startsWith("data:"))
+        .map(line => line.slice(5).trimStart())
+        .join("\n");
+
+      if (!data || data === "[DONE]") return;
+
+      let event;
+
+      try {
+        event = JSON.parse(data);
+      } catch {
+        return;
+      }
+
+      switch (event.type) {
+        case "response.output_item.added":
+          if (
+            event.item?.type === "message" &&
+            accumulated
+          ) {
+            accumulated += "\n";
+          }
+
+          break;
+
+        case "response.output_text.delta":
+          accumulated += event.delta || "";
+          emit();
+          break;
+
+        case "response.completed":
+        case "response.incomplete":
+          finalResponse = event.response;
+          break;
+
+        case "response.failed":
+          throw new Error(
+            event.response?.error?.message ||
+            "Die Antwort konnte nicht erzeugt werden."
+          );
+
+        case "error":
+          throw new Error(
+            event.message || "Streaming-Fehler."
+          );
+
+        default:
+          break;
+      }
+    };
+
+    for await (const chunk of response.body) {
+      buffer += decoder
+        .decode(chunk, { stream: true })
+        .replace(/\r\n/g, "\n");
+
+      let boundary;
+
+      while ((boundary = buffer.indexOf("\n\n")) !== -1) {
+        handleBlock(buffer.slice(0, boundary));
+        buffer = buffer.slice(boundary + 2);
+      }
+    }
+
+    if (buffer.trim()) handleBlock(buffer);
+
+    if (!finalResponse) {
+      throw new Error(
+        "Die Antwort wurde unvollständig übertragen."
+      );
+    }
+
+    return finalResponse;
+  } finally {
+    clearTimeout(timer);
+
+    externalSignal?.removeEventListener(
+      "abort",
+      abortFromOutside
+    );
+  }
 }
 
 
@@ -940,159 +1212,396 @@ function cosine(a, b) {
 }
 
 
-function githubUrl(filePath) {
-  const encoded = filePath
-    .split("/")
-    .map(encodeURIComponent)
-    .join("/");
+const gunzipAsync = promisify(gunzip);
 
 
-  return (
-    `https://api.github.com/repos/` +
-    `${GITHUB_OWNER}/${GITHUB_REPO}` +
-    `/contents/${encoded}` +
-    `?ref=${encodeURIComponent(GITHUB_BRANCH)}`
-  );
+const LEGACY_REDIS_INDEX_KEY =
+  "chat:material-index:v1";
+
+
+const SEARCH_STOP_WORDS = new Set([
+  "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer",
+  "einem", "einen", "und", "oder", "aber", "mit", "zum", "zur", "von",
+  "vom", "auf", "aus", "fuer", "ueber", "bei", "bitte", "was", "wie",
+  "wer", "wo", "wann", "warum", "wieso", "weshalb", "welche", "welcher",
+  "welches", "ist", "sind", "war", "wird", "werden", "kann", "koennen",
+  "hat", "haben", "gibt", "dass", "nicht", "auch", "noch", "mal", "mir",
+  "mich", "dir", "dich", "uns", "ihr", "sie", "wir", "ich", "du", "man",
+  "als", "wenn", "dann", "nach", "vor", "bis", "ohne", "sich",
+  "erklaere", "erklaer", "erklaeren", "kannst", "mehr",
+  "genau", "kurz", "einfach", "bedeutet", "heisst", "unterschied"
+]);
+
+
+const SMALL_TALK_WORDS = new Set([
+  "hallo", "hi", "hey", "hej", "moin", "servus", "grues", "gruss",
+  "gruesse", "gott", "guten", "morgen", "tag", "abend", "nacht",
+  "danke", "dankeschoen", "dank", "vielen", "herzlichen", "besten",
+  "tausend", "lieben", "super", "prima", "perfekt", "klasse", "toll",
+  "cool", "gut", "okay", "ok", "oki", "jo", "ja", "jap", "jup", "nein",
+  "nee", "klar", "genau", "stimmt", "richtig", "passt", "verstanden",
+  "alles", "verstehe", "ach", "so", "aha", "hm", "hmm", "mhm", "bitte",
+  "gerne", "gern", "geschehen", "kein", "problem", "nichts", "zu",
+  "tschuess", "tschuss", "tschau", "ciao", "bye", "auf", "wiedersehen",
+  "bis", "bald", "spaeter", "mach", "machs", "schoenen",
+  "noch", "wie", "gehts", "geht", "es", "dir", "ihnen", "euch", "mir",
+  "auch", "und", "sehr", "lol", "haha", "hehe", "weiter", "los", "ne",
+  "oh", "ups", "sorry", "entschuldigung", "moment", "warte"
+]);
+
+
+const HINT_NO_MATERIAL = `
+Hinweis zur Materiallage:
+Zu dieser Frage wurden keine ausreichend passenden internen Unterrichtsmaterialien gefunden.
+Entscheide selbst, ob eine Websuche sinnvoll ist. Recherchiere im Internet, wenn die Frage
+Fachwissen, Rechtsgrundlagen, aktuelle Angaben, Zahlen oder Fristen betrifft und du dir
+nicht sicher bist. Bevorzuge amtliche Quellen und Originalquellen.
+Keine Websuche bei Grüßen, Dank, reinen Rechenaufgaben oder wenn die Antwort sicher
+aus der Aufgabe selbst folgt. Behaupte nicht, die Antwort stamme aus Unterrichtsmaterial.
+Suchanfragen anonymisieren.
+`;
+
+
+const HINT_WEAK_MATERIAL = `
+Hinweis zur Materiallage:
+Zu dieser Frage liegen nur teilweise passende interne Unterrichtsmaterialien vor.
+Nutze die Auszüge als didaktische Grundlage. Fehlen für eine vollständige, fachlich
+sichere oder aktuelle Antwort wichtige Informationen, darfst du ergänzend im Internet
+recherchieren. Bevorzuge amtliche Quellen und Originalquellen.
+Keine Websuche bei Grüßen, Dank oder reinen Rechenaufgaben.
+Kennzeichne ergänzte Informationen nicht als Unterrichtsmaterial.
+Suchanfragen anonymisieren.
+`;
+
+
+const HINT_MATERIAL_FAILED = `
+Hinweis zur Materiallage:
+Die Unterrichtsmaterialien konnten gerade nicht durchsucht werden.
+Behaupte keine Materialprüfung. Entscheide selbst, ob eine Websuche sinnvoll ist,
+und recherchiere bei Fachwissen, Rechtsfragen oder aktuellen Angaben im Internet.
+Bevorzuge amtliche Quellen. Suchanfragen anonymisieren.
+`;
+
+
+function normalizeSearchText(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .toLocaleLowerCase("de-DE")
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 
-function githubHeaders(raw = false) {
-  return {
-    Authorization: `Bearer ${GITHUB_TOKEN}`,
-    Accept: raw
-      ? "application/vnd.github.raw+json"
-      : "application/vnd.github+json",
-    "User-Agent": "CWE-Chatbot"
-  };
+function searchTokens(value) {
+  return normalizeSearchText(value)
+    .split(" ")
+    .filter(term => term.length >= 3);
 }
 
 
-async function listTxtFiles(directory) {
-  const entries = await requestJson(
-    githubUrl(directory),
-    {
-      headers: githubHeaders()
-    }
-  );
+function isSmallTalk(text) {
+  const words = normalizeSearchText(text)
+    .split(" ")
+    .filter(Boolean);
+
+  if (!words.length) return true;
+  if (words.length > 6) return false;
+
+  return words.every(word => SMALL_TALK_WORDS.has(word));
+}
 
 
-  if (!Array.isArray(entries)) {
-    throw new Error(
-      "Ungültige GitHub-Verzeichnisliste."
+function withTimeout(promise, milliseconds) {
+  let timer;
+
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(
+      () => reject(new Error("Zeitüberschreitung")),
+      milliseconds
     );
-  }
+  });
 
+  promise.catch(() => {});
 
-  const files = [];
-
-
-  for (const entry of entries) {
-    if (entry.type === "dir") {
-      files.push(
-        ...await listTxtFiles(entry.path)
-      );
-    } else if (
-      entry.type === "file" &&
-      entry.name.toLowerCase().endsWith(".txt")
-    ) {
-      files.push(entry);
-    }
-  }
-
-
-  return files;
-}
-
-
-async function githubText(filePath) {
-  const controller = new AbortController();
-
-
-  const timer = setTimeout(
-    () => controller.abort(),
-    30000
+  return Promise.race([promise, timeout]).finally(
+    () => clearTimeout(timer)
   );
-
-
-  try {
-    const response = await fetch(
-      githubUrl(filePath),
-      {
-        headers: githubHeaders(true),
-        signal: controller.signal
-      }
-    );
-
-
-    if (!response.ok) {
-      throw new Error(
-        `GitHub-Datei: HTTP ${response.status}`
-      );
-    }
-
-
-    return await response.text();
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 
-function localIndexCandidates() {
+function prebuiltIndexCandidates() {
   return [
     path.join(
       process.cwd(),
-      "data",
-      "material-index.json"
+      ".learning-index",
+      "material-index.json.gz"
     ),
     path.join(
       __dirname,
-      "data",
-      "material-index.json"
-    ),
-    path.join(
-      __dirname,
-      "material-index.json"
-    ),
-    path.join(
-      process.cwd(),
-      "material-index.json"
+      ".learning-index",
+      "material-index.json.gz"
     )
   ];
 }
 
 
-const CHAT_INDEX_CACHE_KEY =
-  "chat:material-index:v1";
-
-
-const CHAT_INDEX_BATCH_SIZE = 20;
-
-
-function isValidMaterialIndex(value) {
-  return (
-    Array.isArray(value) &&
-    value.length > 0 &&
-    value.every(chunk =>
-      chunk &&
-      typeof chunk.file === "string" &&
-      typeof chunk.text === "string" &&
-      Array.isArray(chunk.vector)
-    )
-  );
+function localIndexCandidates() {
+  return [
+    path.join(process.cwd(), "data", "material-index.json"),
+    path.join(__dirname, "data", "material-index.json"),
+    path.join(__dirname, "material-index.json"),
+    path.join(process.cwd(), "material-index.json")
+  ];
 }
 
 
-async function loadIndexBytes() {
+function toFloatVector(vector) {
+  if (
+    (!Array.isArray(vector) && !ArrayBuffer.isView(vector)) ||
+    vector.length !== EMBEDDING_DIMENSIONS
+  ) {
+    return null;
+  }
+
+  const result = new Float32Array(EMBEDDING_DIMENSIONS);
+  let sum = 0;
+
+  for (let i = 0; i < EMBEDDING_DIMENSIONS; i++) {
+    const value = Number(vector[i]);
+
+    if (!Number.isFinite(value)) return null;
+
+    result[i] = value;
+    sum += value * value;
+  }
+
+  return {
+    vector: result,
+    norm: Math.sqrt(sum) || 1
+  };
+}
+
+
+function prepareMaterialIndex(rawChunks, source, details = {}) {
+  if (!Array.isArray(rawChunks) || !rawChunks.length) {
+    throw new Error("Materialindex ist leer.");
+  }
+
+  const chunks = [];
+  const vocabulary = new Map();
+
+  for (const raw of rawChunks) {
+    const file =
+      typeof raw?.path === "string"
+        ? raw.path
+        : raw?.file;
+
+    if (
+      typeof file !== "string" ||
+      typeof raw?.text !== "string"
+    ) {
+      continue;
+    }
+
+    const prepared = toFloatVector(raw.vector);
+
+    if (!prepared) continue;
+
+    const words = new Set(
+      searchTokens(`${file} ${raw.text}`)
+    );
+
+    for (const word of words) {
+      vocabulary.set(word, (vocabulary.get(word) || 0) + 1);
+    }
+
+    chunks.push({
+      file,
+      section: Number.isInteger(raw.section) ? raw.section : 1,
+      text: raw.text,
+      vector: prepared.vector,
+      norm: prepared.norm,
+      words
+    });
+  }
+
+  if (!chunks.length) {
+    throw new Error("Materialindex enthält keine gültigen Abschnitte.");
+  }
+
+  if (chunks.length < rawChunks.length) {
+    console.warn(
+      `Materialindex: ${rawChunks.length - chunks.length} ungültige Abschnitte übersprungen.`
+    );
+  }
+
+  return {
+    chunks,
+    vocabulary,
+    source,
+    details
+  };
+}
+
+
+async function loadPrebuiltMaterialIndex() {
+  for (const candidate of prebuiltIndexCandidates()) {
+    try {
+      const packed = await fs.readFile(candidate);
+      const json = (await gunzipAsync(packed)).toString("utf-8");
+      const data = JSON.parse(json);
+      const rawChunks = Array.isArray(data) ? data : data?.chunks;
+
+      const index = prepareMaterialIndex(
+        rawChunks,
+        "vorgebauter Index",
+        {
+          createdAt: data?.createdAt || null,
+          commit: data?.source?.commit || null,
+          fileCount: data?.fileCount || null
+        }
+      );
+
+      console.log(
+        `Materialindex (vorgebaut) geladen: ${index.chunks.length} Abschnitte` +
+        (data?.source?.commit
+          ? `, Quellstand ${String(data.source.commit).slice(0, 12)}`
+          : "")
+      );
+
+      return index;
+    } catch (error) {
+      if (error.code !== "ENOENT") {
+        console.error(
+          "Vorgebauter Materialindex nicht lesbar:",
+          candidate,
+          error.message
+        );
+      }
+    }
+  }
+
+  return null;
+}
+
+
+function unpackRedisBatch(packed) {
+  const bytes = Buffer.from(packed, "base64");
+
+  const isGzip =
+    bytes.length >= 2 &&
+    bytes[0] === 0x1f &&
+    bytes[1] === 0x8b;
+
+  const text = isGzip
+    ? gunzipSync(bytes).toString("utf-8")
+    : bytes.toString("utf-8");
+
+  return JSON.parse(text);
+}
+
+
+async function loadMaterialIndexFromRedis() {
+  try {
+    const meta = await redis.get(
+      `${LEGACY_REDIS_INDEX_KEY}:meta`
+    );
+
+    if (
+      !meta ||
+      typeof meta !== "object" ||
+      !Number.isInteger(meta.batchCount) ||
+      meta.batchCount < 1 ||
+      meta.batchCount > 1000
+    ) {
+      return null;
+    }
+
+    const packedBatches = [];
+
+    for (
+      let start = 0;
+      start < meta.batchCount;
+      start += REDIS_PARALLEL_BATCHES
+    ) {
+      const numbers = [];
+
+      for (
+        let number = start;
+        number < Math.min(start + REDIS_PARALLEL_BATCHES, meta.batchCount);
+        number++
+      ) {
+        numbers.push(number);
+      }
+
+      const parts = await Promise.all(
+        numbers.map(number =>
+          redis.get(`${LEGACY_REDIS_INDEX_KEY}:batch:${number}`)
+        )
+      );
+
+      packedBatches.push(...parts);
+    }
+
+    const chunks = [];
+
+    for (const packed of packedBatches) {
+      if (typeof packed !== "string" || !packed) {
+        console.warn("Redis-Materialindex unvollständig.");
+        return null;
+      }
+
+      const part = unpackRedisBatch(packed);
+
+      if (!Array.isArray(part)) {
+        console.warn("Redis-Materialindex enthält ungültige Daten.");
+        return null;
+      }
+
+      chunks.push(...part);
+    }
+
+    const index = prepareMaterialIndex(
+      chunks,
+      "Redis (älterer Index)",
+      { savedAt: meta.savedAt || null }
+    );
+
+    console.warn(
+      `Materialindex aus Redis geladen (älterer Stand): ${index.chunks.length} Abschnitte`
+    );
+
+    return index;
+  } catch (error) {
+    console.error(
+      "Materialindex konnte nicht aus Redis geladen werden:",
+      error.message
+    );
+
+    return null;
+  }
+}
+
+
+async function loadLocalMaterialIndex() {
   for (const candidate of localIndexCandidates()) {
     try {
-      const stat = await fs.stat(candidate);
+      const raw = await fs.readFile(candidate, "utf-8");
+      const index = prepareMaterialIndex(
+        JSON.parse(raw),
+        "lokale Indexdatei"
+      );
 
+      console.warn(
+        `Lokaler Materialindex geladen: ${index.chunks.length} Abschnitte`
+      );
 
-      if (!stat.isFile()) continue;
-
-
-      return await fs.readFile(candidate);
+      return index;
     } catch (error) {
       if (error.code !== "ENOENT") {
         console.error(
@@ -1104,330 +1613,25 @@ async function loadIndexBytes() {
     }
   }
 
-
   return null;
 }
 
 
-async function loadMaterialIndexFromRedis() {
-  try {
-    const meta = await redis.get(
-      `${CHAT_INDEX_CACHE_KEY}:meta`
-    );
-
-
-    if (
-      !meta ||
-      typeof meta !== "object" ||
-      typeof meta.batchCount !== "number" ||
-      meta.batchCount < 1
-    ) {
-      return null;
-    }
-
-
-    const chunks = [];
-
-
-    for (
-      let batch = 0;
-      batch < meta.batchCount;
-      batch++
-    ) {
-      const packed = await redis.get(
-        `${CHAT_INDEX_CACHE_KEY}:batch:${batch}`
-      );
-
-
-      if (
-        typeof packed !== "string" ||
-        !packed
-      ) {
-        console.warn(
-          "Redis-Materialindex unvollständig:",
-          batch
-        );
-
-
-        return null;
-      }
-
-
-      const json = gunzipSync(
-        Buffer.from(packed, "base64")
-      ).toString("utf-8");
-
-
-      const part = JSON.parse(json);
-
-
-      if (!Array.isArray(part)) {
-        console.warn(
-          "Redis-Materialindex enthält ungültige Daten:",
-          batch
-        );
-
-
-        return null;
-      }
-
-
-      chunks.push(...part);
-    }
-
-
-    if (!isValidMaterialIndex(chunks)) {
-      console.warn(
-        "Redis-Materialindex hat ein ungültiges Format."
-      );
-
-
-      return null;
-    }
-
-
-    console.log(
-      `Materialindex aus Redis geladen: ` +
-      `${chunks.length} Abschnitte`
-    );
-
-
-    return chunks;
-  } catch (error) {
-    console.error(
-      "Materialindex konnte nicht aus Redis geladen werden:",
-      error.message
-    );
-
-
-    return null;
-  }
-}
-
-
-async function saveMaterialIndexToRedis(index) {
-  const batches = [];
-
-
-  for (
-    let start = 0;
-    start < index.length;
-    start += CHAT_INDEX_BATCH_SIZE
-  ) {
-    batches.push(
-      index.slice(
-        start,
-        start + CHAT_INDEX_BATCH_SIZE
-      )
-    );
-  }
-
-
-  for (
-    let number = 0;
-    number < batches.length;
-    number++
-  ) {
-    const packed = gzipSync(
-      Buffer.from(
-        JSON.stringify(batches[number]),
-        "utf-8"
-      ),
-      {
-        level: 9
-      }
-    ).toString("base64");
-
-
-    await redis.set(
-      `${CHAT_INDEX_CACHE_KEY}:batch:${number}`,
-      packed
-    );
-  }
-
-
-  await redis.set(
-    `${CHAT_INDEX_CACHE_KEY}:meta`,
-    {
-      batchCount: batches.length,
-      chunkCount: index.length,
-      savedAt: new Date().toISOString()
-    }
-  );
-
-
-  console.log(
-    `Materialindex in Redis gespeichert: ` +
-    `${index.length} Abschnitte in ` +
-    `${batches.length} Batches`
-  );
-}
-
-
-async function saveMaterialIndex(index) {
-  const target = path.join(
-    __dirname,
-    "data",
-    "material-index.json"
-  );
-
-
-  try {
-    await fs.mkdir(
-      path.dirname(target),
-      {
-        recursive: true
-      }
-    );
-
-
-    await fs.writeFile(
-      target,
-      JSON.stringify(index),
-      "utf-8"
-    );
-
-
-    console.log(
-      `Lokaler Materialindex gespeichert: ${target}`
-    );
-  } catch (error) {
-    console.error(
-      "Lokaler Materialindex konnte nicht gespeichert werden:",
-      error.message
-    );
-  }
-
-
-  try {
-    await saveMaterialIndexToRedis(index);
-  } catch (error) {
-    console.error(
-      "Materialindex konnte nicht in Redis gespeichert werden:",
-      error.message
-    );
-  }
-}
-
-
 async function refreshMaterialIndex() {
-  const cachedIndex =
-    await loadMaterialIndexFromRedis();
+  const index =
+    await loadPrebuiltMaterialIndex() ||
+    await loadMaterialIndexFromRedis() ||
+    await loadLocalMaterialIndex();
 
-
-  if (cachedIndex) {
-    materialIndex = cachedIndex;
-    materialIndexTime = Date.now();
-
-
-    return materialIndex;
-  }
-
-
-  const localBytes = await loadIndexBytes();
-
-
-  if (localBytes) {
-    try {
-      const localIndex = JSON.parse(
-        localBytes.toString("utf-8")
-      );
-
-
-      if (isValidMaterialIndex(localIndex)) {
-        materialIndex = localIndex;
-        materialIndexTime = Date.now();
-
-
-        console.log(
-          `Lokaler Materialindex geladen: ` +
-          `${materialIndex.length} Abschnitte`
-        );
-
-
-        try {
-          await saveMaterialIndexToRedis(localIndex);
-        } catch (error) {
-          console.error(
-            "Lokaler Index konnte nicht nach Redis übertragen werden:",
-            error.message
-          );
-        }
-
-
-        return materialIndex;
-      }
-
-
-      console.error(
-        "Lokale Indexdatei hat ein ungültiges Format."
-      );
-    } catch (error) {
-      console.error(
-        "Lokale Indexdatei konnte nicht gelesen werden:",
-        error.message
-      );
-    }
-  }
-
-
-  const files = await listTxtFiles(
-    GITHUB_DATA_PATH
-  );
-
-
-  const chunks = [];
-
-
-  for (const file of files) {
-    const text = await githubText(file.path);
-
-
-    chunkText(text).forEach(
-      (content, index) => {
-        chunks.push({
-          file: file.path,
-          section: index + 1,
-          text: content
-        });
-      }
-    );
-  }
-
-
-  if (!chunks.length) {
+  if (!index) {
     throw new Error(
-      "Keine TXT-Unterrichtsmaterialien gefunden."
+      "Kein Materialindex verfügbar. Bitte scripts/build-learning-index.mjs ausführen " +
+      "und .learning-index/material-index.json.gz bereitstellen."
     );
   }
 
-
-  const vectors = await embedTexts(
-    chunks.map(
-      chunk => `${chunk.file}\n${chunk.text}`
-    )
-  );
-
-
-  materialIndex = chunks.map(
-    (chunk, index) => ({
-      ...chunk,
-      vector: vectors[index]
-    })
-  );
-
-
+  materialIndex = index;
   materialIndexTime = Date.now();
-
-
-  console.log(
-    `Materialindex bereit: ${files.length} Dateien, ` +
-    `${materialIndex.length} Abschnitte`
-  );
-
-
-  await saveMaterialIndex(materialIndex);
-
 
   return materialIndex;
 }
@@ -1436,60 +1640,175 @@ async function refreshMaterialIndex() {
 async function getMaterialIndex() {
   if (
     materialIndex &&
-    Date.now() - materialIndexTime <
-      MATERIAL_CACHE_MS
+    Date.now() - materialIndexTime < MATERIAL_CACHE_MS
   ) {
     return materialIndex;
   }
 
+  if (
+    !materialIndexPromise &&
+    Date.now() - materialIndexFailedAt < MATERIAL_FAILURE_BACKOFF_MS
+  ) {
+    throw new Error("Materialindex vorübergehend nicht verfügbar.");
+  }
 
   if (!materialIndexPromise) {
-    materialIndexPromise =
-      refreshMaterialIndex().finally(() => {
+    materialIndexPromise = refreshMaterialIndex()
+      .catch(error => {
+        materialIndexFailedAt = Date.now();
+        throw error;
+      })
+      .finally(() => {
         materialIndexPromise = null;
       });
   }
-
 
   return materialIndexPromise;
 }
 
 
+function anyWordMatches(words, matches) {
+  for (const word of words) {
+    if (matches.has(word)) return true;
+  }
+
+  return false;
+}
+
+
 async function findMaterial(question) {
   const index = await getMaterialIndex();
+  const text = String(question || "").slice(0, 6000);
 
-  const [query] = await embedTexts([
-    question.slice(0, 6000)
-  ]);
+  const [queryArray] = await embedTexts([text]);
 
-  const ranked = index
-    .map(chunk => ({
-      ...chunk,
-      score: cosine(
-        query,
-        chunk.vector
+  const query = Float32Array.from(queryArray);
+  let queryNorm = 0;
+
+  for (let i = 0; i < query.length; i++) {
+    queryNorm += query[i] * query[i];
+  }
+
+  queryNorm = Math.sqrt(queryNorm) || 1;
+
+  const terms = [
+    ...new Set(
+      searchTokens(text).filter(
+        term => !SEARCH_STOP_WORDS.has(term)
       )
-    }))
-    .sort(
-      (a, b) => b.score - a.score
-    );
+    )
+  ].slice(0, 12);
 
-  console.log(
-    "Materialsuche: bester Score " +
-    (ranked[0] ? ranked[0].score.toFixed(3) : "-") +
-    ", Schwelle " + MATERIAL_MIN_SCORE
+  const matchSets = terms.map(term => {
+    const matches = new Set();
+
+    for (const word of index.vocabulary.keys()) {
+      if (
+        word === term ||
+        (term.length >= 5 && word.includes(term))
+      ) {
+        matches.add(word);
+      }
+    }
+
+    return matches;
+  });
+
+  const documentFrequency = new Array(terms.length).fill(0);
+
+  const hits = index.chunks.map(chunk =>
+    matchSets.map((matches, position) => {
+      const hit = matches.size > 0 &&
+        anyWordMatches(chunk.words, matches);
+
+      if (hit) documentFrequency[position]++;
+
+      return hit;
+    })
   );
 
-  return ranked
-    .filter(
-      chunk => chunk.score >= MATERIAL_MIN_SCORE
-    )
-    .slice(0, MATERIAL_MAX_RESULTS)
-    .map(chunk => ({
-      interneDatei: chunk.file,
-      internerAbschnitt: chunk.section,
-      inhalt: chunk.text
-    }));
+  const total = index.chunks.length;
+
+  const weights = documentFrequency.map(frequency =>
+    frequency > 0
+      ? Math.log(1 + (total - frequency + 0.5) / (frequency + 0.5))
+      : 0
+  );
+
+  const weightSum = weights.reduce((sum, value) => sum + value, 0);
+
+  const ranked = index.chunks.map((chunk, position) => {
+    let dot = 0;
+
+    for (let i = 0; i < query.length; i++) {
+      dot += query[i] * chunk.vector[i];
+    }
+
+    const cosineScore = dot / (queryNorm * chunk.norm);
+
+    let keywordScore = 0;
+
+    if (weightSum > 0) {
+      let matched = 0;
+
+      hits[position].forEach((hit, termPosition) => {
+        if (hit) matched += weights[termPosition];
+      });
+
+      keywordScore = matched / weightSum;
+    }
+
+    return {
+      chunk,
+      cosineScore,
+      keywordScore,
+      score:
+        cosineScore +
+        MATERIAL_KEYWORD_WEIGHT * keywordScore
+    };
+  });
+
+  ranked.sort((a, b) => b.score - a.score);
+
+  const relevant = ranked.filter(
+    item =>
+      item.cosineScore >= MATERIAL_MIN_SCORE ||
+      (
+        item.keywordScore >= MATERIAL_KEYWORD_MIN_COVERAGE &&
+        item.cosineScore >= MATERIAL_KEYWORD_MIN_COSINE
+      )
+  );
+
+  const best = ranked[0];
+
+  let level = "none";
+
+  if (relevant.length) {
+    level = relevant[0].score >= MATERIAL_STRONG_SCORE
+      ? "strong"
+      : "weak";
+  }
+
+  console.log(
+    "Materialsuche: " +
+    `Ebene ${level}, ` +
+    `bester Score ${best ? best.score.toFixed(3) : "-"} ` +
+    `(Cosinus ${best ? best.cosineScore.toFixed(3) : "-"}, ` +
+    `Stichwort ${best ? best.keywordScore.toFixed(2) : "-"}), ` +
+    `${relevant.length} Treffer, ${index.chunks.length} Abschnitte`
+  );
+
+  return {
+    level,
+
+    items: relevant
+      .slice(0, MATERIAL_MAX_RESULTS)
+      .map(item => ({
+        interneDatei: item.chunk.file,
+        internerAbschnitt: item.chunk.section,
+        inhalt: item.chunk.text
+      }))
+  };
 }
 
 
@@ -2397,6 +2716,46 @@ app.post(
   "/api/chat",
   upload.single("file"),
   async (req, res) => {
+    const wantsStream =
+      req.body?.stream === true ||
+      req.body?.stream === "true";
+
+    let streamStarted = false;
+    let heartbeat = null;
+
+    const clientAbort = new AbortController();
+
+    res.on("close", () => {
+      if (!res.writableEnded) clientAbort.abort();
+    });
+
+    const finishStream = () => {
+      if (heartbeat) clearInterval(heartbeat);
+      heartbeat = null;
+    };
+
+    const reply = (status, payload) => {
+      if (streamStarted) {
+        finishStream();
+
+        sendEvent(
+          res,
+          status === 200
+            ? { type: "final", payload }
+            : {
+                type: "error",
+                error: payload?.error || "Die Anfrage konnte nicht verarbeitet werden."
+              }
+        );
+
+        if (!res.writableEnded) res.end();
+
+        return undefined;
+      }
+
+      return res.status(status).json(payload);
+    };
+
     try {
       if (!OPENAI_API_KEY) {
         return res.status(500).json({
@@ -2510,6 +2869,11 @@ app.post(
 
       let uploadedDocument = null;
       let selectedDocuments = [];
+      let followupDocumentsTask = null;
+
+      const smallTalk =
+        !req.file &&
+        isSmallTalk(question);
 
 
       if (req.file) {
@@ -2558,26 +2922,14 @@ app.post(
             uploadedDocument
           ];
         }
-      } else if (documents.length) {
-        try {
-          selectedDocuments =
-            await chooseFollowupDocuments(
-              messages,
-              documents
-            );
-        } catch (error) {
-          console.error(
-            "Dokumentzuordnung:",
-            error.message
-          );
-
-
-          warnings.push(
-            "Der Bezug auf frühere Dokumente konnte " +
-            "nicht geprüft werden. Bitte benenne das " +
-            "Dokument erneut, falls deine Frage darauf abzielt."
-          );
-        }
+      } else if (documents.length && !smallTalk) {
+        followupDocumentsTask =
+          chooseFollowupDocuments(
+            messages,
+            documents
+          )
+            .then(value => ({ ok: true, value }))
+            .catch(error => ({ ok: false, error }));
       }
 
 
@@ -2592,35 +2944,82 @@ app.post(
       }
 
 
-      let material = [];
-      let materialSearched = false;
+      const materialTask = (async () => {
+        if (
+          person === "frank" ||
+          requiresWeb ||
+          smallTalk
+        ) {
+          return {
+            status: "skipped",
+            items: []
+          };
+        }
 
-
-      if (
-        person !== "frank" &&
-        !requiresWeb
-      ) {
         try {
-          material =
-            await findMaterial(
+          const result = await withTimeout(
+            findMaterial(
               retrievalQuestion ||
               uploadedDocument?.name ||
               "Schulorganisation"
-            );
+            ),
+            MATERIAL_TIMEOUT_MS
+          );
 
-          materialSearched = true;
+          return {
+            status: result.level,
+            items: result.items
+          };
         } catch (error) {
           console.error(
             "Materialsuche:",
             error.message
           );
 
+          return {
+            status: "failed",
+            items: []
+          };
+        }
+      })();
+
+
+      const [followupResult, materialResult] =
+        await Promise.all([
+          followupDocumentsTask ||
+            Promise.resolve(null),
+
+          materialTask
+        ]);
+
+
+      if (followupResult) {
+        if (followupResult.ok) {
+          selectedDocuments = followupResult.value;
+        } else {
+          console.error(
+            "Dokumentzuordnung:",
+            followupResult.error.message
+          );
 
           warnings.push(
-            "Die Unterrichtsmaterialien konnten " +
-            "gerade nicht durchsucht werden."
+            "Der Bezug auf frühere Dokumente konnte " +
+            "nicht geprüft werden. Bitte benenne das " +
+            "Dokument erneut, falls deine Frage darauf abzielt."
           );
         }
+      }
+
+
+      const material = materialResult.items;
+      const materialStatus = materialResult.status;
+
+
+      if (materialStatus === "failed") {
+        warnings.push(
+          "Die Unterrichtsmaterialien konnten " +
+          "gerade nicht durchsucht werden."
+        );
       }
 
 
@@ -2634,12 +3033,21 @@ app.post(
           : [];
 
 
-      const noMaterialHint =
-        materialSearched &&
-        !material.length &&
-        !passages.length &&
+      let materialHint = "";
+
+      if (
         person !== "elke" &&
-        person !== "frank";
+        person !== "frank" &&
+        !passages.length
+      ) {
+        if (materialStatus === "none") {
+          materialHint = HINT_NO_MATERIAL;
+        } else if (materialStatus === "weak") {
+          materialHint = HINT_WEAK_MATERIAL;
+        } else if (materialStatus === "failed") {
+          materialHint = HINT_MATERIAL_FAILED;
+        }
+      }
 
 
       const instructions = `
@@ -2662,24 +3070,12 @@ ${warnings.length
   ? "Technische Einschränkungen liegen vor. Keine erfolgreiche Materialprüfung behaupten."
   : ""}
 
-${noMaterialHint
-  ? `Hinweis zur Materiallage:
-Zu dieser Frage wurden keine ausreichend passenden internen Unterrichtsmaterialien gefunden.
-Entscheide selbst, ob eine Websuche sinnvoll ist. Recherchiere im Internet, wenn die Frage
-Fachwissen, Rechtsgrundlagen, aktuelle Angaben, Zahlen oder Fristen betrifft und du dir
-nicht sicher bist. Bevorzuge amtliche Quellen und Originalquellen.
-Keine Websuche bei Grüßen, Dank, reinen Rechenaufgaben oder wenn die Antwort sicher
-aus der Aufgabe selbst folgt. Behaupte nicht, die Antwort stamme aus Unterrichtsmaterial.
-Suchanfragen anonymisieren.`
-  : ""}
+${materialHint}
 `;
 
       const input = apiMessages(messages);
 
-      const data = await openai(
-        "responses",
-
-        {
+      const chatRequest = {
           model: OPENAI_MODEL,
           store: false,
 
@@ -2711,10 +3107,36 @@ Suchanfragen anonymisieren.`
             : "auto",
 
           max_output_tokens: 6000
-        },
+      };
 
-        CHAT_DEADLINE_MS
-      );
+      let data;
+
+      if (wantsStream) {
+        startEventStream(res);
+        streamStarted = true;
+
+        heartbeat = setInterval(() => {
+          if (!res.writableEnded && !res.destroyed) {
+            res.write(": ping\n\n");
+          }
+        }, STREAM_HEARTBEAT_MS);
+
+        data = await streamResponses(
+          chatRequest,
+          CHAT_DEADLINE_MS,
+          snapshot => sendEvent(res, {
+            type: "text",
+            text: snapshot
+          }),
+          clientAbort.signal
+        );
+      } else {
+        data = await openai(
+          "responses",
+          chatRequest,
+          CHAT_DEADLINE_MS
+        );
+      }
 
       const answer = extractAnswer(data);
 
@@ -2725,7 +3147,7 @@ Suchanfragen anonymisieren.`
           data.incomplete_details
         );
 
-        return res.status(502).json({
+        return reply(502, {
           error:
             "Es wurde keine vollständige Textantwort erzeugt."
         });
@@ -2748,7 +3170,7 @@ Suchanfragen anonymisieren.`
         );
       }
 
-      return res.json({
+      return reply(200, {
         message: {
           role: "assistant",
           content: answer.text,
@@ -2765,12 +3187,16 @@ Suchanfragen anonymisieren.`
         warnings
       });
     } catch (error) {
+      finishStream();
+
+      if (clientAbort.signal.aborted) return undefined;
+
       console.error(
         "Serverfehler:",
         error.message
       );
 
-      return res.status(500).json({
+      return reply(500, {
         error:
           error.name === "AbortError"
             ? "Die Verarbeitung hat zu lange gedauert. Bitte erneut versuchen."
