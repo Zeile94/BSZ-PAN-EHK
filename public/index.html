@@ -748,6 +748,22 @@ select:focus-visible {
   margin-bottom: 4px;
 }
 
+.material-citation {
+  display: inline;
+  color: #9ccaff;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.material-source {
+  display: block;
+  margin-bottom: 3px;
+  color: #c4c4ca;
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
 .web-sources a {
   display: block;
   font-weight: 400;
@@ -4378,6 +4394,15 @@ function proseHtml(text, sources) {
     /\[(\d+)\]/g,
     (match, number) => {
       const source = sources.find(item => item.id === Number(number));
+
+      if (source?.kind === "material") {
+        return (
+          `<span class="material-citation" ` +
+          `title="${escapeHtml(source.label)}">` +
+          `[${number}]</span>`
+        );
+      }
+
       const url = source && safeUrl(source.url);
 
       if (!url) return match;
@@ -5226,19 +5251,44 @@ function normalizeSources(value) {
   for (const source of value) {
     if (!source || typeof source !== "object") continue;
 
+    const suppliedId = Number(source.id);
+
+    if (source.kind === "material") {
+      const label =
+        typeof source.label === "string"
+          ? source.label.trim().slice(0, 300)
+          : "";
+
+      const key = "material:" + label;
+
+      if (!label || seen.has(key)) continue;
+
+      seen.add(key);
+
+      result.push({
+        id:
+          Number.isInteger(suppliedId) && suppliedId > 0
+            ? suppliedId
+            : result.length + 1,
+        kind: "material",
+        label
+      });
+
+      continue;
+    }
+
     const url = safeUrl(source.url);
 
     if (!url || seen.has(url)) continue;
 
     seen.add(url);
 
-    const suppliedId = Number(source.id);
-
     result.push({
       id:
         Number.isInteger(suppliedId) && suppliedId > 0
           ? suppliedId
           : result.length + 1,
+      kind: "web",
       url,
       title:
         typeof source.title === "string" && source.title.trim()
@@ -5276,9 +5326,11 @@ function normalizeMaterialContext(value) {
 }
 
 function appendSources(container, sources, learning = false, materialContext = null) {
-  const normalized = normalizeSources(sources);
+  const allSources = normalizeSources(sources);
+  const normalized = allSources.filter(source => source.kind !== "material");
+  const citedMaterial = allSources.filter(source => source.kind === "material");
   const context = normalizeMaterialContext(materialContext);
-  const materialUsed = context?.materialUsed === true;
+  const materialUsed = context?.materialUsed === true || citedMaterial.length > 0;
   const webUsed = normalized.length > 0;
 
   if (!materialUsed && !webUsed) return;
@@ -5297,6 +5349,13 @@ function appendSources(container, sources, learning = false, materialContext = n
     materialTitle.className = "web-sources-title";
     materialTitle.textContent = "📚 Unterrichtsmaterialien";
     box.appendChild(materialTitle);
+
+    for (const source of citedMaterial) {
+      const entry = document.createElement("div");
+      entry.className = "material-source";
+      entry.textContent = `[${source.id}] ${source.label}`;
+      box.appendChild(entry);
+    }
   }
 
   if (materialUsed && webUsed) {
