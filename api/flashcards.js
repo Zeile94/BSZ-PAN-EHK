@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { topicUnitLabel } from "../lib/material-units.js";
+
 
 const filename = fileURLToPath(import.meta.url);
 const directory = path.dirname(filename);
@@ -49,6 +51,19 @@ async function loadCards() {
 }
 
 
+function sourceLabel(grade, subject, field, topic, index) {
+  return topicUnitLabel({
+    gradeId: grade.id,
+    subjectId: subject.id,
+    subjectName: subject.name,
+    fieldId: field.id,
+    fieldName: field.name,
+    title: topic.title,
+    order: index + 1
+  });
+}
+
+
 /*
  * Sucht das angefragte Thema in der Lernkartendatei.
  *
@@ -61,6 +76,9 @@ async function loadCards() {
  *    mehr nur "Erfolgskonten".
  * 3. Bei gleich langen Titeln (zum Beispiel "Marketing-Mix" in Klasse 10
  *    und 11) gewinnt wie bisher das Thema, das in der Datei zuerst steht.
+ *
+ * Zusätzlich wird die Quellenangabe (Fach, Jahrgang, Lernfeld, Nummer und
+ * Titel der Unterrichtseinheit) geliefert.
  */
 function findTopic(data, requestedTopic) {
   const wanted = normalize(requestedTopic);
@@ -73,7 +91,10 @@ function findTopic(data, requestedTopic) {
   for (const grade of data.grades || []) {
     for (const subject of grade.subjects || []) {
       for (const field of subject.fields || []) {
-        for (const topic of field.topics || []) {
+        const topics = field.topics || [];
+
+        for (let index = 0; index < topics.length; index++) {
+          const topic = topics[index];
           const topicId = normalize(topic.id);
           const topicTitle = normalize(topic.title);
 
@@ -81,7 +102,10 @@ function findTopic(data, requestedTopic) {
             (topicId && wanted === topicId) ||
             (topicTitle && wanted === topicTitle)
           ) {
-            return topic;
+            return {
+              topic,
+              label: sourceLabel(grade, subject, field, topic, index)
+            };
           }
 
           if (
@@ -89,7 +113,11 @@ function findTopic(data, requestedTopic) {
             topicTitle.length > bestLength &&
             wanted.endsWith(" " + topicTitle)
           ) {
-            best = topic;
+            best = {
+              topic,
+              label: sourceLabel(grade, subject, field, topic, index)
+            };
+
             bestLength = topicTitle.length;
           }
         }
@@ -133,7 +161,8 @@ export default async function handler(req, res) {
 
   try {
     const data = await loadCards();
-    const found = findTopic(data, topic);
+    const match = findTopic(data, topic);
+    const found = match?.topic;
 
 
     if (!found || !Array.isArray(found.cards) || !found.cards.length) {
@@ -142,6 +171,11 @@ export default async function handler(req, res) {
         code: "NO_CARDS_AVAILABLE"
       });
     }
+
+
+    const sources = match.label
+      ? [{ id: 1, kind: "material", label: match.label }]
+      : [];
 
 
     return res.status(200).json({
@@ -180,9 +214,9 @@ export default async function handler(req, res) {
           webBasedTasks: 0
         },
         message: "Alle hinterlegten Lernkarten zu diesem Thema wurden geladen. Keine Internetrecherche.",
-        sources: []
+        sources
       },
-      sources: []
+      sources
     });
   } catch (error) {
     console.error("Lernkarten konnten nicht geladen werden:", error);

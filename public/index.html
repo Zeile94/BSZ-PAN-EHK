@@ -5753,7 +5753,7 @@ async function requestVocabulary(sectionId, direction = "de-en") {
         answerVisible: false
       },
       materialContext: normalizeMaterialContext(data.materialContext),
-      sources: []
+      sources: normalizeSources(data.sources)
     });
 
     markBotMessageUnread(person);

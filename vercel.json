@@ -3,6 +3,9 @@
     "api/chat.js": {
       "maxDuration": 120,
       "includeFiles": ".learning-index/material-index.json.gz"
+    },
+    "api/quiz.js": {
+      "includeFiles": ".learning-index/material-index.json.gz"
     }
   },
   "crons": [

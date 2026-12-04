@@ -12,6 +12,11 @@ import mammoth from "mammoth";
 import { createHash } from "crypto";
 import { Redis } from "@upstash/redis";
 
+import {
+  assignMaterialUnits,
+  topicUnitLabel
+} from "./lib/material-units.js";
+
 import quizHandler from "./api/quiz.js";
 import flashcardsHandler from "./api/flashcards.js";
 
@@ -1477,322 +1482,6 @@ function toFloatVector(vector) {
     vector: result,
     norm: Math.sqrt(sum) || 1
   };
-}
-
-
-// ---------------------------------------------------------------------------
-// Quellenangaben für Unterrichtsmaterialien
-// Format: Fachkürzel + Jahrgangsstufe [-LF + Lernfeld] - Nummer _ Titel
-// Beispiele: KSK11-LF08-02_Belege, ENG12-02_Tasks in the Retail Sector
-// ---------------------------------------------------------------------------
-
-const SUBJECT_NAMES = {
-  KSK: "Kaufmännische Steuerung & Kontrolle",
-  EHP: "Einzelhandelsprozesse",
-  KOV: "Kundenorientiertes Verkaufen",
-  REL: "Religion",
-  PUG: "Politik & Gesellschaft",
-  BSD: "Berufssprache Deutsch",
-  ENG: "Englisch",
-  ETH: "Ethik"
-};
-
-
-// Die Position in der Liste entspricht der Nummer der Unterrichtseinheit.
-const UNIT_CATALOG = [
-  {
-    fach: "EHP", jg: 10, lf: 1,
-    units: [
-      "Bedürfnisse",
-      "Bedürfnisse, Bedarf, Nachfrage",
-      "Güter",
-      "Ökonomisches Prinzip",
-      "Wirtschaftssektoren",
-      "Produktionsfaktoren",
-      "Wirtschaftskreislauf",
-      "Unternehmensziele",
-      "Stellung und Aufgaben des Einzelhandels",
-      "Sortiment",
-      "Verkaufsformen",
-      "Betriebsformen",
-      "Arbeitsteilung",
-      "Organisation des Unternehmens"
-    ]
-  },
-  {
-    fach: "EHP", jg: 10, lf: 5,
-    units: [
-      "Marketing-Mix",
-      "Ziele und Objekte der Absatzwerbung",
-      "Psychologie von Werbung",
-      "Rechtliche Rahmenbedingungen",
-      "Werbearten",
-      "Werbemittel und Werbeträger",
-      "Werbeplan",
-      "Verkaufsförderung",
-      "Warenzustellung",
-      "Verpackung",
-      "Werbeerfolgskontrolle"
-    ]
-  },
-  {
-    fach: "EHP", jg: 10, lf: 6,
-    units: [
-      "Preisbildung",
-      "Beschaffung",
-      "Bezugsquellen",
-      "Anfrage",
-      "Angebot",
-      "Angebotsinhalte",
-      "Bezugskalkulation",
-      "Angebotsvergleich",
-      "Bestellung",
-      "Kaufvertragsarten",
-      "Kooperationen im Einzelhandel"
-    ]
-  },
-  {
-    fach: "EHP", jg: 10, lf: 7,
-    units: [
-      "Bestandskontrolle im Lager",
-      "Lagerkennzahlen",
-      "Wareneingang prüfen",
-      "Mängelarten",
-      "Rechte des Käufers bei Schlechtleistung",
-      "Verjährung bei Schlechtleistung",
-      "Lieferungsverzug",
-      "Arten, Aufgaben und Kosten des Lagers",
-      "Arbeitsabläufe, Sicherheit und Umweltschutz im Lager"
-    ]
-  },
-  {
-    fach: "KSK", jg: 11, lf: 8,
-    units: [
-      "Geschäftsprozesse",
-      "Belege",
-      "Inventur",
-      "Inventar",
-      "Bilanz",
-      "Bilanzveränderungen",
-      "Bestandskonten",
-      "Erfolgskonten"
-    ]
-  },
-  {
-    fach: "EHP", jg: 11, lf: 12,
-    units: [
-      "Aufgaben des Marketings",
-      "Marktforschung",
-      "Analyse der Kunden",
-      "Analyse der Konkurrenz",
-      "Analyse der Konjunktur",
-      "Marketingziele",
-      "Marketingstrategien",
-      "Marketing-Mix",
-      "Preisdifferenzierung",
-      "Preisstrategien",
-      "Produktgestaltung",
-      "Kommunikationspolitik"
-    ]
-  },
-  {
-    fach: "KSK", jg: 12, lf: 11,
-    units: [
-      "Bestands- und Erfolgskonten",
-      "Kalkulation und GuV",
-      "Warenkonten",
-      "Umsatz- und Vorsteuer",
-      "Abschreibungen",
-      "Kosten- und Leistungsrechnung",
-      "Deckungsbeitragsrechnung",
-      "Wirtschaftliche Kennziffern"
-    ]
-  },
-  {
-    fach: "REL", jg: 10, lf: null,
-    units: [
-      "Wozu Religionsunterricht?",
-      "Menschliche Identität",
-      "Selbst- und Fremdwahrnehmung",
-      "Temperamente",
-      "Angst als Lebensgefühl",
-      "Vorbilder",
-      "Lebensentwürfe",
-      "Bryon Widner",
-      "Christlich-biblisches Menschenbild",
-      "Mobbing",
-      "Bibel",
-      "Gottesbild",
-      "Zehn Gebote",
-      "Blindenheilung",
-      "Rituale",
-      "Sakramente",
-      "Salbung"
-    ]
-  },
-  {
-    fach: "REL", jg: 11, lf: null,
-    units: [
-      "Frage nach Gott",
-      "Theodizee-Problem",
-      "Umgang mit dem Tod",
-      "Gewissen",
-      "Gewissensbildung",
-      "Stufen der moralischen Entwicklung",
-      "Pränataldiagnostik",
-      "Genschere",
-      "Abtreibung",
-      "Formen der Sterbehilfe",
-      "Passive Sterbehilfe",
-      "Organspende",
-      "Jesus"
-    ]
-  },
-  {
-    fach: "PUG", jg: 12, lf: null,
-    units: [
-      "Bedürfnis, Bedarf und Nachfrage",
-      "Güterarten",
-      "Vertragsarten",
-      "Verbraucherschutz",
-      "Unternehmensziele",
-      "Wirtschaftsordnungen",
-      "Konjunktur",
-      "Volkswirtschaftliche Gesamtrechnung"
-    ]
-  }
-];
-
-
-// Kopfzeile einer Unterrichtseinheit im Material, zum Beispiel
-// "12-LF11_Geschäftsprozesse erfolgsorientiert steuern" + Zeilenumbruch
-// + "02_Kalkulation und GuV".
-const UNIT_MARKER_PATTERN =
-  /(?:^|\n)[ \t]*(\d{1,2})-LF(\d{1,2})_([^\n]{2,150})\n[ \t]*(\d{1,2})_([^\n]{2,150})/g;
-
-
-function cleanLabelText(value) {
-  return String(value || "")
-    .normalize("NFC")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-
-function padNumber(value) {
-  return String(value).padStart(2, "0");
-}
-
-
-function parseMaterialFile(file) {
-  const name = String(file || "").split("/").pop() || "";
-
-  const match = /^(\d{1,2})-([A-Za-z]{2,4})_(.+?)\.txt$/i.exec(
-    name.normalize("NFC")
-  );
-
-  const fallbackTitle = cleanLabelText(
-    name.replace(/\.txt$/i, "").replace(/^\d{1,2}-/, "")
-  );
-
-  if (!match) {
-    return {
-      fach: null,
-      lf: null,
-      lfTitle: "",
-      fallbackLabel: fallbackTitle || "Unterrichtsmaterial"
-    };
-  }
-
-  const fach = match[2].toUpperCase();
-  const lf = Number(match[1]);
-
-  const lfTitle = cleanLabelText(
-    match[3].replace(/,?\s*Teil\s*\d+\s*$/i, "")
-  );
-
-  return {
-    fach,
-    lf,
-    lfTitle,
-    fallbackLabel: `${fach}-LF${padNumber(lf)}_${lfTitle}`
-  };
-}
-
-
-function unitLabel({ fach, jg, lf, nr, title }) {
-  const entry = UNIT_CATALOG.find(item =>
-    item.fach === fach &&
-    item.lf === (lf || null) &&
-    (!jg || item.jg === jg)
-  );
-
-  const catalogTitle = entry?.units[nr - 1];
-
-  const text = cleanLabelText(catalogTitle || title);
-
-  return (
-    `${fach}${jg}` +
-    (lf ? `-LF${padNumber(lf)}` : "") +
-    `-${padNumber(nr)}` +
-    (text ? `_${text}` : "")
-  );
-}
-
-
-function assignMaterialUnits(chunks) {
-  const byFile = new Map();
-
-  for (const chunk of chunks) {
-    if (!byFile.has(chunk.file)) byFile.set(chunk.file, []);
-
-    byFile.get(chunk.file).push(chunk);
-  }
-
-  for (const [file, list] of byFile) {
-    list.sort((a, b) => a.section - b.section);
-
-    const info = parseMaterialFile(file);
-    const parsed = list.map(chunk => [...chunk.text.matchAll(UNIT_MARKER_PATTERN)]);
-    const firstMarker = parsed.flat()[0] || null;
-
-    const toUnit = match => ({
-      jg: Number(match[1]),
-      lf: Number(match[2]),
-      nr: Number(match[4]),
-      title: match[5]
-    });
-
-    const initial = firstMarker && info.fach
-      ? {
-          jg: Number(firstMarker[1]),
-          lf: Number(firstMarker[2]),
-          nr: 1,
-          title: ""
-        }
-      : null;
-
-    let current = initial;
-
-    list.forEach((chunk, position) => {
-      let assigned = current;
-
-      for (const match of parsed[position]) {
-        const unit = toUnit(match);
-
-        if (match.index <= chunk.text.length / 2 || !assigned) {
-          assigned = unit;
-        }
-
-        current = unit;
-      }
-
-      chunk.unitLabel =
-        assigned && info.fach
-          ? unitLabel({ fach: info.fach, ...assigned })
-          : info.fallbackLabel;
-    });
-  }
 }
 
 
@@ -3862,6 +3551,7 @@ app.get(
       }
 
       const topics = [];
+      const vocabularyLabels = new Map();
 
       for (const grade of data.grades || []) {
         for (const subject of grade.subjects || []) {
@@ -3874,12 +3564,29 @@ app.get(
           }
 
           for (const field of subject.fields || []) {
-            for (const topic of field.topics || []) {
+            const fieldTopics = field.topics || [];
+
+            for (let index = 0; index < fieldTopics.length; index++) {
+              const topic = fieldTopics[index];
+
               if (
                 Array.isArray(topic.cards) &&
                 topic.cards.length
               ) {
                 topics.push(topic);
+
+                vocabularyLabels.set(
+                  topic,
+                  topicUnitLabel({
+                    gradeId: grade.id,
+                    subjectId: subject.id,
+                    subjectName: subject.name,
+                    fieldId: field.id,
+                    fieldName: field.name,
+                    title: topic.title,
+                    order: index + 1
+                  })
+                );
               }
             }
           }
@@ -3943,7 +3650,15 @@ app.get(
 
         materialContext: storedCardContext(true),
 
-        sources: []
+        sources: vocabularyLabels.get(selected)
+          ? [
+              {
+                id: 1,
+                kind: "material",
+                label: vocabularyLabels.get(selected)
+              }
+            ]
+          : []
       });
     } catch (error) {
       console.error(
