@@ -909,7 +909,36 @@ select:focus-visible {
   background: var(--bot);
 }
 
-.wa-typing-row { display: flex; gap: 5px; }
+.wa-typing-row {
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+}
+
+.wa-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--dim);
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+.wa-typing .wa-caret {
+  height: 18px;
+  margin-left: 0;
+}
+
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-caret { animation: none; }
+}
 
 .wa-typing-dot {
   width: 7px;
@@ -5868,6 +5897,8 @@ function renderMessages(person) {
         hideElkeSources ? [] : (message.sources || [])
       );
 
+      if (message.isStreaming) text.appendChild(createCaret());
+
       bubble.appendChild(text);
     } else if (message.type === "image") {
       const image = document.createElement("img");
@@ -5995,11 +6026,7 @@ function renderMessages(person) {
     const typingRow = document.createElement("div");
     typingRow.className = "wa-typing-row";
 
-    for (let index = 0; index < 3; index++) {
-      const dot = document.createElement("div");
-      dot.className = "wa-typing-dot";
-      typingRow.appendChild(dot);
-    }
+    typingRow.appendChild(createCaret());
 
     typing.appendChild(typingRow);
     messagesDiv.appendChild(typing);
@@ -6700,6 +6727,13 @@ function readImage(file) {
 
 let streamFormulaCleanups = [];
 
+function createCaret() {
+  const caret = document.createElement("span");
+  caret.className = "wa-caret";
+  caret.setAttribute("aria-hidden", "true");
+  return caret;
+}
+
 function updateStreamingBubble(person, message) {
   if (currentPerson !== person) return;
 
@@ -6721,6 +6755,7 @@ function updateStreamingBubble(person, message) {
 
   element.replaceChildren();
   renderContent(element, message.text, []);
+  element.appendChild(createCaret());
 
   streamFormulaCleanups = [...formulaCleanups].filter(
     cleanup => !before.has(cleanup)
