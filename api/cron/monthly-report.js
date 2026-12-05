@@ -39,9 +39,14 @@ export const config = { maxDuration: 60 };
  *   ?preview=1            Vorschau für den laufenden Monat, nichts wird
  *                         als versendet markiert
  *   ?month=2026-11        Bericht für diesen Monat erneut senden
- *   ?month=2026-11&dry=1  Nur anzeigen, nicht senden
+ *   ?preview=1&dry=1      Nur prüfen und anzeigen, nichts senden
+ *   ?check=1              Einstellungen prüfen (ohne Geheimnisse zu zeigen)
+ *
+ * Bei manuellen Aufrufen enthält eine Fehlerantwort die genaue Ursache.
  */
 export default async function handler(req, res) {
+  let showDetails = false;
+
   try {
     const providedSecret =
       req.query.secret ||
@@ -50,12 +55,13 @@ export default async function handler(req, res) {
     if (!CRON_SECRET || providedSecret !== CRON_SECRET) {
       return res.status(401).json({
         success: false,
-        error: "Nicht autorisiert."
+        error: "Nicht autorisiert.",
+        hint: !CRON_SECRET
+          ? "CRON_SECRET ist in Vercel nicht gesetzt (oder noch nicht deployt)."
+          : "Das übergebene Geheimnis stimmt nicht mit CRON_SECRET überein. " +
+            "Wurde nach der Änderung neu deployt?"
       });
     }
-
-    const redis = createRedis();
-    const now = new Date();
 
     const preview = req.query.preview === "1";
     const dry = req.query.dry === "1";
@@ -66,7 +72,32 @@ export default async function handler(req, res) {
       ? String(req.query.month)
       : "";
 
-    const manual = preview || Boolean(requestedMonth);
+    const manual =
+      preview || Boolean(requestedMonth) || req.query.check === "1";
+
+    showDetails = manual;
+
+    if (req.query.check === "1") {
+      return res.status(200).json({
+        success: true,
+        check: true,
+        resendApiKeyGesetzt: Boolean(RESEND_API_KEY),
+        resendApiKeyBeginntMitRe: String(RESEND_API_KEY || "").startsWith("re_"),
+        cronSecretGleichResendKey:
+          Boolean(RESEND_API_KEY) && CRON_SECRET === RESEND_API_KEY,
+        empfaenger: REPORT_EMAIL,
+        absender: RESEND_FROM,
+        redisUrlGesetzt: Boolean(
+          process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
+        ),
+        redisTokenGesetzt: Boolean(
+          process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
+        )
+      });
+    }
+
+    const redis = createRedis();
+    const now = new Date();
 
     if (!manual && !isLastDayOfMonth(now)) {
       return res.status(200).json({
@@ -148,7 +179,10 @@ export default async function handler(req, res) {
 
       if (result.error) {
         throw new Error(
-          "Resend: " + (result.error.message || "Versand fehlgeschlagen.")
+          "Resend: " +
+            [result.error.name, result.error.message]
+              .filter(Boolean)
+              .join(" – ")
         );
       }
 
@@ -156,7 +190,8 @@ export default async function handler(req, res) {
         success: true,
         message: `Nutzungsstatistik für ${label} wurde versendet.`,
         recipients: [REPORT_EMAIL],
-        records: records.length
+        records: records.length,
+        resendId: result.data?.id || null
       });
     } catch (error) {
       if (claimed) await redis.del(sentKey).catch(() => {});
@@ -168,7 +203,8 @@ export default async function handler(req, res) {
 
     return res.status(500).json({
       success: false,
-      error: "Die monatliche Auswertung konnte nicht erstellt werden."
+      error: "Die monatliche Auswertung konnte nicht erstellt werden.",
+      ...(showDetails ? { ursache: error.message } : {})
     });
   }
 }
