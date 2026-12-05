@@ -21,7 +21,7 @@ const REPORT_EMAIL =
   "h.zeilberger@bszpfarrkirchen.de";
 const RESEND_FROM =
   process.env.RESEND_FROM ||
-  "CWE Chatbot <onboarding@resend.dev>";
+  "Chatbot Einzelhandel <onboarding@resend.dev>";
 const CRON_SECRET = process.env.CRON_SECRET;
 
 const SENT_TTL_SECONDS = 90 * 24 * 60 * 60;
@@ -170,9 +170,7 @@ export default async function handler(req, res) {
       const result = await resend.emails.send({
         from: RESEND_FROM,
         to: [REPORT_EMAIL],
-        subject:
-          `CWE-Chatbot: Nutzungsstatistik ${label}` +
-          (preview ? " (Vorschau)" : ""),
+        subject: `Nutzungsstatistik ${label}`,
         html,
         text
       });
