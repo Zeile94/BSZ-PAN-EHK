@@ -2197,12 +2197,25 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   color: #ffffff;
 }
 
-.learning-entry-actions.hakan-pinned-actions {
+/*
+ * Fest angeheftete Leiste mit Quiz und Lernkarten bei Hakan: bündig unter
+ * der Kopfzeile, über die volle Breite, ohne Lücke nach oben. Der obere
+ * Innenabstand der Chatfläche entfällt, damit die Leiste in allen Browsern
+ * genau am oberen Rand haftet.
+ */
+.wa-messages-area:has(> .hakan-pinned-actions) {
+  padding-top: 0;
+}
+
+.wa-messages-area > .learning-entry-actions.hakan-pinned-actions {
   position: sticky;
   top: 0;
   z-index: 6;
-  margin: 0;
-  padding: 8px 0;
+  box-sizing: border-box;
+  width: calc(100% + 28px);
+  max-width: none;
+  margin: 0 -14px 4px;
+  padding: 10px 14px 8px;
   background: var(--chat);
   border-bottom: 0.5px solid #1c1c1e;
 }
@@ -10019,6 +10032,37 @@ micButton.addEventListener("click", () => {
 
 input.addEventListener("beforeinput", () => {
   if (recording || speechStarting) stopRecording();
+});
+
+/*
+ * Am Laptop oder PC (Maus bzw. Touchpad als Hauptgerät) sendet Enter die
+ * Nachricht; Umschalt+Enter fügt einen Zeilenumbruch ein. Auf Tablets und
+ * Handys (Touch) bleibt Enter ein Zeilenumbruch.
+ */
+const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+input.addEventListener("keydown", event => {
+  if (
+    event.key !== "Enter" ||
+    event.shiftKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.metaKey ||
+    event.isComposing ||
+    event.keyCode === 229 ||
+    !desktopPointer.matches
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (sendButton.disabled) return;
+
+  stopRecording();
+  followBottom = true;
+  sendMessage();
+  settleViewport();
 });
 
 input.addEventListener("input", () => {

@@ -333,6 +333,8 @@ Quellenregeln für Unterrichtsmaterial:
 - Jeder Auszug trägt eine Kennung (M1, M2 und so weiter).
 - Stützt sich ein Satz oder Absatz inhaltlich auf einen Auszug, setze direkt dahinter
   die Kennung in eckigen Klammern, zum Beispiel [M1]. Mehrere Kennungen: [M1][M2].
+- Bei Aufgaben, Übungen und Musterlösungen setze die Kennung hinter die
+  Aufgabenstellung und hinter die Lösung, wenn sie auf einem Auszug beruhen.
 - Verwende nur Kennungen der bereitgestellten Auszüge und nur, wenn die Aussage
   tatsächlich aus diesem Auszug stammt.
 - Nenne Bezeichnung oder Nummer der Unterrichtseinheit nicht im Fließtext; die
@@ -1088,6 +1090,26 @@ function unifyCitations(text, webSources, materialSources) {
       label: materialSources.get(key)
     };
   });
+
+  /*
+   * Hat die Antwort keine Kennung gesetzt, obwohl Unterrichtsmaterial
+   * bereitgestellt wurde, werden die relevantesten Unterrichtseinheiten
+   * (höchstens drei) trotzdem als Quelle genannt.
+   */
+  if (
+    materialSources.size &&
+    !sources.some(source => source.kind === "material")
+  ) {
+    const labels = [...new Set(materialSources.values())].slice(0, 3);
+
+    for (const label of labels) {
+      sources.push({
+        id: sources.length + 1,
+        kind: "material",
+        label
+      });
+    }
+  }
 
   return {
     text: result,
