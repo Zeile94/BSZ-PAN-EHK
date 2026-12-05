@@ -14,6 +14,7 @@ import { Redis } from "@upstash/redis";
 
 import {
   assignMaterialUnits,
+  topicNumberedTitle,
   topicUnitLabel
 } from "./lib/material-units.js";
 
@@ -3552,6 +3553,7 @@ app.get(
 
       const topics = [];
       const vocabularyLabels = new Map();
+      const vocabularyTitles = new Map();
 
       for (const grade of data.grades || []) {
         for (const subject of grade.subjects || []) {
@@ -3575,18 +3577,18 @@ app.get(
               ) {
                 topics.push(topic);
 
-                vocabularyLabels.set(
-                  topic,
-                  topicUnitLabel({
-                    gradeId: grade.id,
-                    subjectId: subject.id,
-                    subjectName: subject.name,
-                    fieldId: field.id,
-                    fieldName: field.name,
-                    title: topic.title,
-                    order: index + 1
-                  })
-                );
+                const unit = {
+                  gradeId: grade.id,
+                  subjectId: subject.id,
+                  subjectName: subject.name,
+                  fieldId: field.id,
+                  fieldName: field.name,
+                  title: topic.title,
+                  order: index + 1
+                };
+
+                vocabularyLabels.set(topic, topicUnitLabel(unit));
+                vocabularyTitles.set(topic, topicNumberedTitle(unit));
               }
             }
           }
@@ -3613,6 +3615,8 @@ app.get(
           sections: topics.map(topic => ({
             id: topic.id,
             title: topic.title,
+            displayTitle:
+              vocabularyTitles.get(topic) || topic.title,
             count: topic.cards.length
           }))
         });

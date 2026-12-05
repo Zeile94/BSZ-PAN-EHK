@@ -2033,13 +2033,14 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 
 .chat-settings-btn { margin-left: auto; }
 
-.chat-settings-emoji {
+.chat-settings-icon {
   display: block;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .chat-settings-dialog {
@@ -2691,17 +2692,15 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   cursor: pointer;
 }
 
-#chatSettingsDialog #cancelChatSettingsBtn,
-#chatSettingsDialog #cancelChatSettingsBtn:focus,
-#chatSettingsDialog #cancelChatSettingsBtn:focus-visible {
+#chatSettingsDialog button,
+#chatSettingsDialog button:hover,
+#chatSettingsDialog button:focus,
+#chatSettingsDialog button:focus-visible,
+#chatSettingsDialog button:active {
   outline: none !important;
   box-shadow: none !important;
   border: 0 !important;
-}
-
-#chatSettingsDialog #cancelChatSettingsBtn:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none !important;
 }
 
 .learning-card .study-repeat-actions,
@@ -3169,7 +3168,7 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
       </div>
 
       <button id="chatSettingsBtn" class="wa-back-btn chat-settings-btn" type="button" aria-label="Einstellungen" aria-haspopup="dialog">
-        <span class="chat-settings-emoji" aria-hidden="true">⚙️</span>
+        <img class="chat-settings-icon" src="/Einstellungen.png" alt="" width="26" height="26" draggable="false" aria-hidden="true">
       </button>
     </div>
 
@@ -3657,17 +3656,93 @@ function randomWaitingMessage(kind) {
   return messages[Math.floor(Math.random() * messages.length)];
 }
 
+const TYPING_WORD_DELAY_MS = 55;
+const typingMessages = new Map();
+
+function finishTypingMessage(message) {
+  const entry = typingMessages.get(message);
+
+  if (!entry) return;
+
+  clearTimeout(entry.timer);
+  typingMessages.delete(message);
+
+  message.text = entry.fullText;
+  message.isStreaming = false;
+
+  if (histories[entry.person].includes(message)) {
+    if (currentPerson === entry.person) renderMessages(entry.person);
+
+    persistChatState();
+  }
+}
+
+function finishTypingMessages(person) {
+  for (const [message, entry] of [...typingMessages]) {
+    if (entry.person === person) finishTypingMessage(message);
+  }
+}
+
+/*
+ * Zeigt einen fertigen Bot-Text Wort für Wort mit Cursor an, genauso wie eine
+ * gestreamte Antwort. Die Nachricht muss bereits in histories[person] liegen.
+ */
+function typeBotMessage(person, message) {
+  const fullText = String(message.text || "");
+  const parts = fullText.match(/\S+\s*/g) || [];
+
+  if (reducedMotion.matches || parts.length < 2) return;
+
+  const entry = { person, fullText, parts, shown: 1, timer: null };
+
+  message.text = parts[0];
+  message.isStreaming = true;
+  typingMessages.set(message, entry);
+
+  const step = () => {
+    entry.timer = null;
+
+    if (!histories[person].includes(message)) {
+      typingMessages.delete(message);
+      return;
+    }
+
+    entry.shown += 1;
+
+    if (entry.shown >= parts.length) {
+      finishTypingMessage(message);
+      return;
+    }
+
+    message.text = parts.slice(0, entry.shown).join("");
+    updateStreamingBubble(person, message);
+    entry.timer = setTimeout(step, TYPING_WORD_DELAY_MS);
+  };
+
+  entry.timer = setTimeout(step, TYPING_WORD_DELAY_MS);
+}
+
+window.addEventListener("pagehide", () => {
+  for (const message of [...typingMessages.keys()]) {
+    finishTypingMessage(message);
+  }
+});
+
 function addStatusMessage(person, text) {
   const timestamp = new Date();
 
-  histories[person].push({
+  const statusMessage = {
     type: "text",
     who: "bot",
     text,
     timestamp,
     isStatus: true,
     excludeFromModel: true
-  });
+  };
+
+  histories[person].push(statusMessage);
+
+  typeBotMessage(person, statusMessage);
 
   markBotMessageUnread(person);
 
@@ -5617,7 +5692,10 @@ function openVocabularyDialog() {
       for (const section of data.sections) {
         const option = document.createElement("option");
         option.value = section.id;
-        option.textContent = section.title;
+        option.textContent =
+          typeof section.displayTitle === "string" && section.displayTitle.trim()
+            ? section.displayTitle
+            : section.title;
         topicInput.appendChild(option);
       }
 
@@ -5729,12 +5807,15 @@ async function requestVocabulary(sectionId, direction = "de-en") {
 
     const timestamp = new Date();
 
-    histories[person].push({
+    const vocabularyIntro = {
       type: "text",
       who: "bot",
       timestamp,
       text: `Klar, ich bereite die Vokabeln zum Thema „${deck.topic}“ vor.`
-    });
+    };
+
+    histories[person].push(vocabularyIntro);
+    typeBotMessage(person, vocabularyIntro);
 
     histories[person].push({
       type: "text",
@@ -5765,13 +5846,16 @@ async function requestVocabulary(sectionId, direction = "de-en") {
 
     const timestamp = new Date();
 
-    histories[person].push({
+    const vocabularyError = {
       type: "text",
       who: "bot",
       timestamp,
       isError: true,
       text: `Die Vokabeln konnten nicht geladen werden. ${error.message}`
-    });
+    };
+
+    histories[person].push(vocabularyError);
+    typeBotMessage(person, vocabularyError);
 
     markBotMessageUnread(person);
     updatePreview(person, "Vokabeln konnten nicht geladen werden.", timestamp);
@@ -6789,6 +6873,7 @@ async function readChatStream(response, person, epoch) {
       if (!event.text.trim()) return;
 
       if (!streamMessage) {
+        finishTypingMessages(person);
         clearPendingStatus(person);
 
         streamMessage = {
@@ -6870,6 +6955,8 @@ async function readChatStream(response, person, epoch) {
   if (!finalPayload) {
     throw new Error("Die Antwort wurde unterbrochen. Bitte versuche es erneut.");
   }
+
+  finalPayload.wasStreamed = Boolean(streamMessage);
 
   return finalPayload;
 }
@@ -6975,14 +7062,17 @@ function answerCourtesyLocally(person, text) {
 
   const botTime = new Date();
 
-  histories[person].push({
+  const courtesyMessage = {
     type: "text",
     who: "bot",
     text: reply,
     timestamp: botTime,
     sources: [],
     materialContext: null
-  });
+  };
+
+  histories[person].push(courtesyMessage);
+  typeBotMessage(person, courtesyMessage);
 
   updatePreview(person, reply, botTime);
   persistChatState();
@@ -7188,7 +7278,7 @@ async function sendMessage(file = null) {
 
     const botTime = new Date();
 
-    histories[person].push({
+    const answerMessage = {
       type: "text",
       text: data.message.content,
       sources: normalizeSources(data.message.sources),
@@ -7196,7 +7286,11 @@ async function sendMessage(file = null) {
       warnings: Array.isArray(data.warnings) ? data.warnings : [],
       who: "bot",
       timestamp: botTime
-    });
+    };
+
+    histories[person].push(answerMessage);
+
+    if (!data.wasStreamed) typeBotMessage(person, answerMessage);
 
     markBotMessageUnread(person);
     updatePreview(person, data.message.content, botTime);
@@ -7207,13 +7301,16 @@ async function sendMessage(file = null) {
 
     const failedAt = new Date();
 
-    histories[person].push({
+    const chatError = {
       type: "text",
       text: "Die Antwort konnte nicht geladen werden.\n\n" + error.message,
       who: "bot",
       isError: true,
       timestamp: failedAt
-    });
+    };
+
+    histories[person].push(chatError);
+    typeBotMessage(person, chatError);
 
     markBotMessageUnread(person);
     updatePreview(person, "Antwort konnte nicht geladen werden.", failedAt);
@@ -8078,13 +8175,16 @@ async function routeLearningChat(text) {
   } catch (error) {
     if (epoch !== conversationEpoch.hakan) return true;
 
-    histories.hakan.push({
+    const intentError = {
       type: "text",
       who: "bot",
       timestamp: new Date(),
       isError: true,
       text: "Deine Nachricht wurde noch nicht gesendet. Bitte versuche es erneut oder nutze die Buttons für Quiz und Lernkarten."
-    });
+    };
+
+    histories.hakan.push(intentError);
+    typeBotMessage("hakan", intentError);
 
     console.warn("Lernwunsch-Erkennung:", error);
     return true;
@@ -8157,13 +8257,16 @@ async function routeLearningChat(text) {
 function addLearningChatReply(text, withActions = false) {
   const timestamp = new Date();
 
-  histories.hakan.push({
+  const replyMessage = {
     type: "text",
     who: "bot",
     text,
     timestamp,
     showHakanActions: withActions
-  });
+  };
+
+  histories.hakan.push(replyMessage);
+  typeBotMessage("hakan", replyMessage);
 
   markBotMessageUnread("hakan");
   updatePreview("hakan", text, timestamp);
@@ -9300,7 +9403,7 @@ async function requestLearning(
       ? "Die Erstellung hat zu lange gedauert. Bitte erneut oder mit weniger Karten versuchen."
       : error.message;
 
-    histories[person].push({
+    const learningError = {
       type: "text",
       who: "bot",
       timestamp: failedAt,
@@ -9315,7 +9418,10 @@ async function requestLearning(
         count,
         code: error.code || ""
       }
-    });
+    };
+
+    histories[person].push(learningError);
+    typeBotMessage(person, learningError);
 
     markBotMessageUnread(person);
 
@@ -9413,7 +9519,7 @@ function setLearningCardDirection(code) {
     : "Englisch anzeigen, Deutsch lernen.";
 }
 
-function buildLearningCatalog(data) {
+function buildLearningCatalog(data, labels = {}) {
   const catalog = {};
 
   for (const grade of data?.grades || []) {
@@ -9434,6 +9540,10 @@ function buildLearningCatalog(data) {
           .map(topic => ({
             id: topic.id,
             title: topic.title,
+            displayTitle:
+              labels[
+                [grade.id, subject.id, field.id, topic.id].join("|")
+              ] || topic.title,
             available: true
           }));
 
@@ -9479,7 +9589,25 @@ async function loadLearningCatalog(force = false) {
       throw new Error("Ungültige Lernkartendatei");
     }
 
-    LEARNING_STRUCTURE = buildLearningCatalog(data);
+    let unitLabels = {};
+
+    try {
+      const labelResponse = await fetch("/api/unit-labels", {
+        cache: "no-store"
+      });
+
+      if (labelResponse.ok) {
+        const labelData = await labelResponse.json();
+
+        if (labelData?.labels && typeof labelData.labels === "object") {
+          unitLabels = labelData.labels;
+        }
+      }
+    } catch {
+      // Ohne Nummerierung werden die Themen unverändert angezeigt.
+    }
+
+    LEARNING_STRUCTURE = buildLearningCatalog(data, unitLabels);
     console.log("Lernkarten-Katalog geladen:", LEARNING_STRUCTURE);
     learningCatalogLoaded = true;
 
@@ -9703,7 +9831,8 @@ function updateLearningTopics() {
     for (const topic of availableTopics) {
       const option = document.createElement("option");
       option.value = topic.id;
-      option.textContent = topic.title;
+      option.textContent = topic.displayTitle || topic.title;
+      option.dataset.title = topic.title;
       $("learningTopicSelect").appendChild(option);
     }
 
@@ -9839,7 +9968,11 @@ $("learningForm").addEventListener("submit", event => {
   if ($("learningTopicSelect").hidden) return;
 
   const topicId = $("learningTopicSelect").value;
-  const topicTitle = $("learningTopicSelect").selectedOptions[0]?.textContent || "";
+  const selectedTopicOption = $("learningTopicSelect").selectedOptions[0];
+  const topicTitle =
+    selectedTopicOption?.dataset.title ||
+    selectedTopicOption?.textContent ||
+    "";
 
   if (!topicId || !topicTitle) {
     $("learningTopicSelect").reportValidity();
