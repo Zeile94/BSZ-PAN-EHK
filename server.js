@@ -18,6 +18,11 @@ import {
   topicUnitLabel
 } from "./lib/material-units.js";
 
+import {
+  createRedis,
+  recordUsage
+} from "./lib/usage.js";
+
 import quizHandler from "./api/quiz.js";
 import flashcardsHandler from "./api/flashcards.js";
 
@@ -176,7 +181,7 @@ let materialIndexFailedAt = 0;
 const embeddingCache = new Map();
 
 
-const redis = Redis.fromEnv();
+const redis = createRedis();
 
 
 const commonRules = `
@@ -2395,30 +2400,12 @@ async function logUsage({
   studentClass
 }) {
   try {
-    const month = new Date()
-      .toISOString()
-      .slice(0, 7);
-
-
-    const field = [
-      String(
-        studentClass || "Ohne Klasse"
-      ),
-      String(
-        lastName || "Unbekannt"
-      ),
-      String(firstName || ""),
-      String(
-        person || "unbekannt"
-      )
-    ].join("||");
-
-
-    await redis.hincrby(
-      `chatbot:usage:${month}`,
-      field,
-      1
-    );
+    await recordUsage(redis, {
+      person,
+      firstName,
+      lastName,
+      studentClass
+    });
   } catch (error) {
     console.error(
       "Nutzungsstatistik konnte nicht gespeichert werden:",

@@ -1,5 +1,19 @@
-import { Redis } from "@upstash/redis";
 import { Resend } from "resend";
+
+import {
+  createRedis,
+  isLastDayOfMonth,
+  monthLabel,
+  parseUsageField,
+  usageMonthKey,
+  usageStorageKey
+} from "../../lib/usage.js";
+
+import {
+  buildReportHtml,
+  buildReportText,
+  escapeHtml
+} from "../../lib/usage-report.js";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const REPORT_EMAIL =
@@ -10,162 +24,28 @@ const RESEND_FROM =
   "CWE Chatbot <onboarding@resend.dev>";
 const CRON_SECRET = process.env.CRON_SECRET;
 
-const redis = Redis.fromEnv();
+const SENT_TTL_SECONDS = 90 * 24 * 60 * 60;
 
-function previousMonthKey() {
-  const now = new Date();
-  const previous = new Date(
-    Date.UTC(
-      now.getUTCFullYear(),
-      now.getUTCMonth() - 1,
-      1
-    )
-  );
+export const config = { maxDuration: 60 };
 
-  return previous.toISOString().slice(0, 7);
-}
-
-function previousMonthLabel() {
-  const key = previousMonthKey();
-  const [year, month] = key.split("-");
-
-  return `${month}/${year}`;
-}
-
-function escapeHtml(value) {
-  return String(value || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function buildReportHtml(records, monthLabel) {
-  const classes = new Map();
-
-  for (const record of records) {
-    const className =
-      record.studentClass || "Ohne Klasse";
-
-    if (!classes.has(className)) {
-      classes.set(className, []);
-    }
-
-    classes.get(className).push(record);
-  }
-
-  const sortedClasses = [...classes.keys()].sort(
-    (a, b) =>
-      a.localeCompare(b, "de", {
-        sensitivity: "base"
-      })
-  );
-
-  let html = `
-    <h2>Nutzungsstatistik CWE-Chatbot</h2>
-    <p>
-      Auswertungszeitraum:
-      <strong>${escapeHtml(monthLabel)}</strong>
-    </p>
-  `;
-
-  let totalMessages = 0;
-  let totalStudents = 0;
-
-  for (const className of sortedClasses) {
-    const students = classes
-      .get(className)
-      .sort((a, b) => {
-        const lastCompare = String(a.lastName || "")
-          .localeCompare(
-            String(b.lastName || ""),
-            "de",
-            { sensitivity: "base" }
-          );
-
-        if (lastCompare !== 0) return lastCompare;
-
-        return String(a.firstName || "").localeCompare(
-          String(b.firstName || ""),
-          "de",
-          { sensitivity: "base" }
-        );
-      });
-
-    const classMessages = students.reduce(
-      (sum, student) => sum + student.messages,
-      0
-    );
-
-    totalMessages += classMessages;
-    totalStudents += students.length;
-
-    html += `
-      <h3>${escapeHtml(className)}</h3>
-      <table
-        cellpadding="6"
-        cellspacing="0"
-        border="1"
-        style="
-          border-collapse: collapse;
-          font-family: Arial, sans-serif;
-          font-size: 14px;
-        "
-      >
-        <thead>
-          <tr>
-            <th align="left">Nachname</th>
-            <th align="left">Vorname</th>
-            <th align="right">Nachrichten</th>
-          </tr>
-        </thead>
-        <tbody>
-    `;
-
-    for (const student of students) {
-      html += `
-        <tr>
-          <td>${escapeHtml(student.lastName || "—")}</td>
-          <td>${escapeHtml(student.firstName || "—")}</td>
-          <td align="right">${student.messages}</td>
-        </tr>
-      `;
-    }
-
-    html += `
-        <tr>
-          <td colspan="2">
-            <strong>Summe ${escapeHtml(className)}</strong>
-          </td>
-          <td align="right">
-            <strong>${classMessages}</strong>
-          </td>
-        </tr>
-        </tbody>
-      </table>
-      <p style="margin-bottom: 32px;"></p>
-    `;
-  }
-
-  html += `
-    <p>
-      <strong>Gesamt:</strong>
-      ${totalStudents} erfasste Personen,
-      ${totalMessages} Nachrichten
-    </p>
-  `;
-
-  return html;
-}
-
+/*
+ * Monatliche Nutzungsstatistik per E-Mail.
+ *
+ * Vercel ruft diese Funktion an den Tagen 28 bis 31 abends auf
+ * (siehe vercel.json). Versendet wird nur am letzten Tag des Monats
+ * (Berliner Zeit), und nur einmal pro Monat.
+ *
+ * Manuelle Aufrufe (mit ?secret=… oder Authorization: Bearer …):
+ *   ?preview=1            Vorschau für den laufenden Monat, nichts wird
+ *                         als versendet markiert
+ *   ?month=2026-11        Bericht für diesen Monat erneut senden
+ *   ?month=2026-11&dry=1  Nur anzeigen, nicht senden
+ */
 export default async function handler(req, res) {
   try {
     const providedSecret =
       req.query.secret ||
-      String(
-        req.headers.authorization || ""
-      ).replace(/^Bearer\s+/i, "");
+      String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
 
     if (!CRON_SECRET || providedSecret !== CRON_SECRET) {
       return res.status(401).json({
@@ -174,116 +54,121 @@ export default async function handler(req, res) {
       });
     }
 
-    if (!RESEND_API_KEY) {
-      return res.status(500).json({
-        success: false,
-        error: "RESEND_API_KEY fehlt."
+    const redis = createRedis();
+    const now = new Date();
+
+    const preview = req.query.preview === "1";
+    const dry = req.query.dry === "1";
+
+    const requestedMonth = /^\d{4}-(0[1-9]|1[0-2])$/.test(
+      String(req.query.month || "")
+    )
+      ? String(req.query.month)
+      : "";
+
+    const manual = preview || Boolean(requestedMonth);
+
+    if (!manual && !isLastDayOfMonth(now)) {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        message: "Heute ist nicht der letzte Tag des Monats."
       });
     }
 
-    if (!REPORT_EMAIL) {
-      return res.status(500).json({
-        success: false,
-        error: "REPORT_EMAIL fehlt."
+    const monthKey = requestedMonth || usageMonthKey(now);
+    const label = monthLabel(monthKey);
+
+    const sentKey = `chatbot:usage-report-sent:${monthKey}`;
+    let claimed = false;
+
+    if (!manual) {
+      const claim = await redis.set(sentKey, now.toISOString(), {
+        nx: true,
+        ex: SENT_TTL_SECONDS
       });
+
+      if (claim !== "OK") {
+        return res.status(200).json({
+          success: true,
+          skipped: true,
+          message: `Der Bericht für ${label} wurde bereits versendet.`
+        });
+      }
+
+      claimed = true;
     }
 
-    const monthKey = previousMonthKey();
-    const monthLabel = previousMonthLabel();
-    const storageKey = `chatbot:usage:${monthKey}`;
+    try {
+      const stored = await redis.hgetall(usageStorageKey(monthKey));
 
-    const stored = await redis.hgetall(storageKey);
+      const records = Object.entries(stored || {}).map(
+        ([field, value]) => parseUsageField(field, value)
+      );
 
-    if (!stored || Object.keys(stored).length === 0) {
+      const options = { preview };
+
+      const html = records.length
+        ? buildReportHtml(records, label, options)
+        : `
+          <h2>Nutzungsstatistik CWE-Chatbot</h2>
+          <p>Für <strong>${escapeHtml(label)}</strong> liegen keine
+          erfassten Chatnachrichten vor.</p>
+        `;
+
+      const text = records.length
+        ? buildReportText(records, label, options)
+        : `Für ${label} liegen keine erfassten Chatnachrichten vor.`;
+
+      if (dry) {
+        return res.status(200).json({
+          success: true,
+          dry: true,
+          month: monthKey,
+          records: records.length,
+          text
+        });
+      }
+
+      if (!RESEND_API_KEY) {
+        throw new Error("RESEND_API_KEY fehlt.");
+      }
+
       const resend = new Resend(RESEND_API_KEY);
 
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: RESEND_FROM,
         to: [REPORT_EMAIL],
         subject:
-          `CWE-Chatbot: Nutzungsstatistik ${monthLabel}`,
-        html: `
-          <h2>Nutzungsstatistik CWE-Chatbot</h2>
-          <p>
-            Für <strong>${escapeHtml(monthLabel)}</strong>
-            liegen keine erfassten Chatnachrichten vor.
-          </p>
-        `
+          `CWE-Chatbot: Nutzungsstatistik ${label}` +
+          (preview ? " (Vorschau)" : ""),
+        html,
+        text
       });
+
+      if (result.error) {
+        throw new Error(
+          "Resend: " + (result.error.message || "Versand fehlgeschlagen.")
+        );
+      }
 
       return res.status(200).json({
         success: true,
-        message:
-          "Keine Nutzungsdaten vorhanden. Leere Auswertung wurde versendet."
+        message: `Nutzungsstatistik für ${label} wurde versendet.`,
+        recipients: [REPORT_EMAIL],
+        records: records.length
       });
+    } catch (error) {
+      if (claimed) await redis.del(sentKey).catch(() => {});
+
+      throw error;
     }
-
-    const records = Object.entries(stored).map(
-      ([field, messages]) => {
-        const [
-          studentClass,
-          lastName,
-          firstName,
-          person
-        ] = field.split("||");
-
-        return {
-          studentClass,
-          lastName,
-          firstName,
-          person,
-          messages: Number(messages) || 0
-        };
-      }
-    );
-
-    const html = buildReportHtml(
-      records,
-      monthLabel
-    );
-
-    const resend = new Resend(RESEND_API_KEY);
-
-    const result = await resend.emails.send({
-      from: RESEND_FROM,
-      to: [REPORT_EMAIL],
-      subject:
-        `CWE-Chatbot: Nutzungsstatistik ${monthLabel}`,
-      html
-    });
-
-    if (result.error) {
-      console.error(
-        "Resend-Fehler:",
-        result.error
-      );
-
-      return res.status(502).json({
-        success: false,
-        error:
-          "Die E-Mail konnte nicht versendet werden."
-      });
-    }
-
-    await redis.del(storageKey);
-
-    return res.status(200).json({
-      success: true,
-      message:
-        `Monatliche Nutzungsstatistik für ${monthLabel} wurde versendet.`,
-      recipients: [REPORT_EMAIL],
-      records: records.length
-    });
   } catch (error) {
-    console.error(
-      "Fehler im monatlichen Report:",
-      error.message
-    );
+    console.error("Fehler im monatlichen Report:", error.message);
 
     return res.status(500).json({
       success: false,
-      error:
-        "Die monatliche Auswertung konnte nicht erstellt werden."
+      error: "Die monatliche Auswertung konnte nicht erstellt werden."
     });
   }
 }
