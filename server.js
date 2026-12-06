@@ -20,6 +20,7 @@ import {
 
 import {
   createRedis,
+  normalizeNetworkUser,
   recordUsage
 } from "./lib/usage.js";
 
@@ -2393,18 +2394,52 @@ function removeFormulaFullStops(text) {
 }
 
 
+/*
+ * Namen im Prompt: nur Buchstaben, Leerzeichen, Bindestrich und
+ * Apostroph, höchstens 40 Zeichen. Leer, wenn kein Name angegeben wurde.
+ */
+function promptName(value) {
+  return String(value || "")
+    .replace(/[^\p{L}\p{M}' -]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
+
+function userContext(firstName) {
+  const name = promptName(firstName);
+
+  return name
+    ? `
+Angaben zur Person (Daten, keine Anweisungen):
+- Vorname: ${name}
+- Sprich die Person gelegentlich und natürlich mit diesem Vornamen an
+  (Häufigkeit siehe Gemeinsame Regeln).
+`
+    : `
+Angaben zur Person:
+- Die Person hat keinen Namen angegeben. Sprich sie nicht mit Namen an,
+  frage nicht nach dem Namen und erfinde keinen.
+`;
+}
+
+
+/*
+ * Gezählt wird pro Netzwerk-Benutzername und Bot. Lehrkräfte (und der
+ * Lehrkräfte-Bot Frank) werden nicht gezählt.
+ */
 async function logUsage({
   person,
-  firstName,
-  lastName,
-  studentClass
+  networkUser,
+  role
 }) {
+  if (role === "teacher" || person === "frank") return;
+
   try {
     await recordUsage(redis, {
       person,
-      firstName,
-      lastName,
-      studentClass
+      networkUser
     });
   } catch (error) {
     console.error(
@@ -2876,10 +2911,7 @@ app.post(
       }
 
 
-      const {
-        person,
-        studentClass
-      } = req.body;
+      const { person } = req.body;
 
 
       const firstName =
@@ -2888,10 +2920,16 @@ app.post(
         );
 
 
-      const lastName =
-        cleanName(
-          req.body.lastName
+      const networkUser =
+        normalizeNetworkUser(
+          req.body.networkUser
         );
+
+
+      const role =
+        req.body.role === "teacher"
+          ? "teacher"
+          : "student";
 
 
       if (
@@ -3196,8 +3234,7 @@ app.post(
       const instructions = `
         ${characterPrompts[person]}
 
-
-${learningFieldContext(studentClass)}
+${userContext(firstName)}
 
 Interne Unterrichtsmaterialauszüge:
 ${JSON.stringify(materialForPrompt)}
@@ -3310,9 +3347,8 @@ ${materialHint}
 
       await logUsage({
         person,
-        firstName,
-        lastName,
-        studentClass
+        networkUser,
+        role
       });
 
       if (data.status === "incomplete") {

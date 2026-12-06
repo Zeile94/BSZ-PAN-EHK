@@ -2033,6 +2033,68 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 
 .chat-settings-btn { margin-left: auto; }
 
+.gate-field {
+  position: relative;
+  width: 100%;
+}
+
+.gate-field .wa-prompt-input.gate-input-with-info {
+  padding-right: 46px;
+}
+
+.gate-info-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--dim);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dim);
+  font: italic 700 13px/1 Georgia, "Times New Roman", serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gate-info-btn:hover,
+.gate-field.tip-open .gate-info-btn {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.gate-info-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(260px, 100%);
+  padding: 8px 10px;
+  border: 1px solid var(--learning-border);
+  border-radius: 10px;
+  background: #2c2c2e;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.gate-field.tip-open .gate-info-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
 .chat-settings-icon {
   display: block;
   width: 26px;
@@ -3102,26 +3164,20 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
   <div id="profileGate" class="profile-gate hidden-element" inert>
     <div class="profile-gate-card">
       <h2>Willkommen</h2>
-      <p>Bitte gib deinen Namen ein und wähle deine Rolle aus.</p>
-
-      <input id="gateFirstName" class="wa-prompt-input" placeholder="Vorname" aria-label="Vorname" autocomplete="given-name" />
-      <input id="gateLastName" class="wa-prompt-input" placeholder="Nachname" aria-label="Nachname" autocomplete="family-name" />
+      <p>Bitte wähle deine Rolle und melde dich an.</p>
 
       <select id="gateRole" class="wa-prompt-select" aria-label="Rolle">
         <option value="student" selected>Schüler/-in</option>
         <option value="teacher">Lehrkraft</option>
       </select>
 
-      <select id="gateClass" class="wa-prompt-select" aria-label="Klasse">
-        <option value="" disabled selected>Klasse auswählen …</option>
-        <option>EiH 10a</option>
-        <option>EiH 10b</option>
-        <option>EiH 10c</option>
-        <option>EiH 11a</option>
-        <option>EiH 11b</option>
-        <option>EiH 11c</option>
-        <option>EiH 12</option>
-      </select>
+      <input id="gateFirstName" class="wa-prompt-input" placeholder="Vorname (optional)" aria-label="Vorname (optional)" autocomplete="given-name" maxlength="40" />
+
+      <div id="gateUserRow" class="gate-field">
+        <input id="gateNetworkUser" class="wa-prompt-input gate-input-with-info" placeholder="eg26-xxx" aria-label="Netzwerk-Benutzername, zum Beispiel eg26-123" aria-describedby="gateNetworkUserTip" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="8" />
+        <button id="gateInfoBtn" class="gate-info-btn" type="button" aria-label="Hinweis zum Netzwerk-Benutzernamen" aria-describedby="gateNetworkUserTip">i</button>
+        <div id="gateNetworkUserTip" class="gate-info-tip" role="tooltip">Diese Angabe dient der anonymisierten Nutzerauswertung.</div>
+      </div>
 
       <input id="gatePassword" class="wa-prompt-input hidden-element" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="off" />
       <div id="gateError" class="prompt-error hidden-element" role="alert"></div>
@@ -3806,20 +3862,28 @@ function stored(key) {
 
 const PROFILE_STORAGE_KEY = "cwe_profile_v2";
 
+// Netzwerk-Benutzername: "eg", zwei Ziffern, Bindestrich, drei Ziffern.
+const NETWORK_USER_PATTERN = /^eg\d{2}-\d{3}$/;
+
+// Schuljahr von September bis August: ab September 2026 gilt "26".
+function currentSchoolYearCode(date = new Date()) {
+  const startYear =
+    date.getMonth() >= 8
+      ? date.getFullYear()
+      : date.getFullYear() - 1;
+
+  return String(startYear % 100).padStart(2, "0");
+}
+
 function validProfile(profile) {
   return Boolean(
     profile &&
     typeof profile.firstName === "string" &&
-    profile.firstName.trim() &&
-    typeof profile.lastName === "string" &&
-    profile.lastName.trim() &&
     (
       (
         profile.role === "student" &&
-        typeof profile.class === "string" &&
-        Array.from($("gateClass").options).some(
-          option => option.value && option.value === profile.class
-        )
+        typeof profile.networkUser === "string" &&
+        NETWORK_USER_PATTERN.test(profile.networkUser)
       ) ||
       (
         profile.role === "teacher" &&
@@ -3894,7 +3958,7 @@ function previewStorageKey(person) {
     person,
     userProfile?.firstName || "",
     userProfile?.lastName || "",
-    userProfile?.class || ""
+    userProfile?.networkUser || userProfile?.class || ""
   ]);
 }
 
@@ -3969,7 +4033,7 @@ function chatProfileKey() {
     userProfile?.firstName || "",
     userProfile?.lastName || "",
     userProfile?.role || "",
-    userProfile?.class || ""
+    userProfile?.networkUser || userProfile?.class || ""
   ]);
 }
 
@@ -5263,7 +5327,7 @@ function autoGreetingStorageKey(person) {
     person,
     userProfile?.firstName || "",
     userProfile?.lastName || "",
-    userProfile?.class || ""
+    userProfile?.networkUser || userProfile?.class || ""
   ]);
 }
 
@@ -7215,8 +7279,8 @@ async function sendMessage(file = null) {
       messages: apiHistory,
       documents: file ? [] : documents[person].slice(-MAX_API_DOCUMENTS),
       firstName: userProfile?.firstName || "",
-      lastName: userProfile?.lastName || "",
-      studentClass: userProfile?.class || ""
+      role: userProfile?.role === "teacher" ? "teacher" : "student",
+      networkUser: userProfile?.networkUser || ""
     };
 
     let options;
@@ -9040,8 +9104,6 @@ function quizRoundCanRestart(error, signal) {
 async function loadQuizData(person, topic, settings = {}) {
   const allowGeneration = settings.allowGeneration === true;
   const signal = settings.signal;
-  const studentClass = userProfile?.class || "";
-
   let known = settings.pool || latestQuizPool(topic);
 
   // Freie Themen lassen sich nur mit ihrer Themenbeschreibung wiederfinden.
@@ -9056,7 +9118,6 @@ async function loadQuizData(person, topic, settings = {}) {
   function buildBody(pool, answeredQuestionKeys, generate) {
     const body = {
       topic: pool?.topicQuery || topic,
-      studentClass,
       answeredQuestionKeys,
       allowGeneration: generate
     };
@@ -9268,8 +9329,6 @@ async function requestLearning(
       randomWaitingMessage(mode === "quiz" ? "quiz" : "flashcards")
     );
 
-    const studentClass = userProfile?.class || "";
-
     let data;
     let quizResult = null;
 
@@ -9295,7 +9354,6 @@ async function requestLearning(
         signal: controller.signal,
         body: JSON.stringify({
           topic,
-          studentClass,
           count
         })
       });
@@ -10256,6 +10314,16 @@ window.addEventListener("DOMContentLoaded", () => {
   }, 3000);
 });
 
+function updateGateFields() {
+  const teacher = $("gateRole").value === "teacher";
+
+  $("gateNetworkUser").placeholder = `eg${currentSchoolYearCode()}-xxx`;
+  $("gateUserRow").classList.toggle("hidden-element", teacher);
+  $("gateUserRow").classList.remove("tip-open");
+  $("gatePassword").classList.toggle("hidden-element", !teacher);
+  $("gateError").classList.add("hidden-element");
+}
+
 function showProfileGate() {
   listView.setAttribute("inert", "");
   listView.setAttribute("aria-hidden", "true");
@@ -10264,9 +10332,7 @@ function showProfileGate() {
   setPanelVisible($("profileGate"), true);
 
   $("gateRole").value = "student";
-  $("gateClass").classList.remove("hidden-element");
-  $("gatePassword").classList.add("hidden-element");
-  $("gateError").classList.add("hidden-element");
+  updateGateFields();
 }
 
 async function hideProfileGate() {
@@ -10292,19 +10358,58 @@ async function hideProfileGate() {
   persistChatState();
 }
 
-$("gateRole").addEventListener("change", () => {
-  const teacher = $("gateRole").value === "teacher";
+$("gateRole").addEventListener("change", updateGateFields);
 
-  $("gateClass").classList.toggle("hidden-element", teacher);
-  $("gatePassword").classList.toggle("hidden-element", !teacher);
-  $("gateError").classList.add("hidden-element");
-});
+/*
+ * Hinweis zum Netzwerk-Benutzernamen: Am Computer erscheint er beim
+ * Darüberfahren mit der Maus (oder per Tastaturfokus), auf Handy und
+ * Tablet beim Antippen des Symbols.
+ */
+{
+  const field = $("gateUserRow");
+  const infoButton = $("gateInfoBtn");
+  const hoverDevice = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  infoButton.addEventListener("mouseenter", () => {
+    if (hoverDevice.matches) field.classList.add("tip-open");
+  });
+
+  infoButton.addEventListener("mouseleave", () => {
+    if (hoverDevice.matches) field.classList.remove("tip-open");
+  });
+
+  infoButton.addEventListener("focus", () => {
+    if (hoverDevice.matches) field.classList.add("tip-open");
+  });
+
+  infoButton.addEventListener("blur", () => {
+    field.classList.remove("tip-open");
+  });
+
+  infoButton.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (hoverDevice.matches) {
+      field.classList.add("tip-open");
+    } else {
+      field.classList.toggle("tip-open");
+    }
+  });
+
+  document.addEventListener("click", event => {
+    if (!field.contains(event.target)) field.classList.remove("tip-open");
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") field.classList.remove("tip-open");
+  });
+}
 
 $("gateConfirmBtn").addEventListener("click", () => {
-  const firstName = $("gateFirstName").value.trim();
-  const lastName = $("gateLastName").value.trim();
+  const firstName = cleanDisplayName($("gateFirstName").value).slice(0, 40);
   const role = $("gateRole").value;
-  const studentClass = $("gateClass").value;
+  const networkUser = $("gateNetworkUser").value.trim().toLowerCase();
   const password = $("gatePassword").value;
   const error = $("gateError");
 
@@ -10312,14 +10417,10 @@ $("gateConfirmBtn").addEventListener("click", () => {
 
   if (!["student", "teacher"].includes(role)) return;
 
-  if (!firstName || !lastName) {
-    error.textContent = "Bitte Vorname und Nachname ausfüllen.";
-    error.classList.remove("hidden-element");
-    return;
-  }
-
-  if (role === "student" && !studentClass) {
-    error.textContent = "Bitte wähle deine Klasse aus.";
+  if (role === "student" && !NETWORK_USER_PATTERN.test(networkUser)) {
+    error.textContent =
+      `Bitte gib deinen Netzwerk-Benutzernamen im Format eg${currentSchoolYearCode()}-123 ein: ` +
+      "„eg“, zwei Ziffern, Bindestrich und genau drei Ziffern.";
     error.classList.remove("hidden-element");
     return;
   }
@@ -10332,10 +10433,9 @@ $("gateConfirmBtn").addEventListener("click", () => {
 
   saveProfile({
     firstName,
-    lastName,
     role,
     teacherVerified: role === "teacher",
-    class: role === "teacher" ? "" : studentClass
+    networkUser: role === "teacher" ? "" : networkUser
   });
 
   if (role === "teacher") {

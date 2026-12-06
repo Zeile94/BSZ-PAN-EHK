@@ -29,7 +29,8 @@ const SENT_TTL_SECONDS = 90 * 24 * 60 * 60;
 export const config = { maxDuration: 60 };
 
 /*
- * Monatliche Nutzungsstatistik per E-Mail.
+ * Monatliche Nutzungsstatistik per E-Mail (pro Netzwerk-Benutzername,
+ * ohne Lehrkräfte).
  *
  * Vercel ruft diese Funktion an den Tagen 28 bis 31 abends auf
  * (siehe vercel.json). Versendet wird nur am letzten Tag des Monats
@@ -133,9 +134,9 @@ export default async function handler(req, res) {
     try {
       const stored = await redis.hgetall(usageStorageKey(monthKey));
 
-      const records = Object.entries(stored || {}).map(
-        ([field, value]) => parseUsageField(field, value)
-      );
+      const records = Object.entries(stored || {})
+        .map(([field, value]) => parseUsageField(field, value))
+        .filter(Boolean);
 
       const options = { preview };
 
