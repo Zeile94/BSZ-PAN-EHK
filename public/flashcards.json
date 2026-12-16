@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "datasetId": "bsz-pan-ehk-learning-cards",
-  "version": "2026-11-02.1",
-  "sourceDocument": "Lernkarten Lernfeld 05 und Vokabeln Englisch Klasse 10 und 11 sowie KSK Klasse 11 und 12",
+  "version": "2026-12-16.1",
+  "sourceDocument": "Lernkarten Lernfeld 05 und Vokabeln Englisch Klasse 10 und 11 sowie KSK Klasse 11 und 12 sowie Lernfeld 06",
   "grades": [
     {
       "id": "10",
@@ -117,6 +117,196 @@
                     { "id": "card-lf05-vp-11", "front": "Umverpackung", "back": "= fasst mehrere Verkaufseinheiten zusammen, z. B. eine Sammelverpackung für mehrere Dosen; sie kann auch die Regalbestückung erleichtern." },
                     { "id": "card-lf05-vp-12", "front": "Verkaufsverpackung", "back": "= bildet mit der Ware eine Verkaufseinheit für den Endabnehmer, z. B. Joghurtbecher oder Shampooflasche." },
                     { "id": "card-lf05-vp-13", "front": "Serviceverpackung", "back": "= wird erst bei der Abgabe an den Kunden befüllt, z. B. Brötchentüte oder Imbissschale." }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "lf06",
+              "name": "Lernfeld 06: Waren beschaffen",
+              "topics": [
+                {
+                  "id": "markt-und-preisbildung",
+                  "title": "Markt und Preisbildung",
+                  "cards": [
+                    { "id": "card-lf06-mp-01", "front": "Definition Markt", "back": "= Ort (auch virtuell), an dem Angebot und Nachfrage zusammentreffen und sich durch den Austausch von Waren/Dienstleistungen der Preis bildet." },
+                    { "id": "card-lf06-mp-02", "front": "Ziel der Anbieter", "back": "Anbieter (Unternehmen): Ware zu einem möglichst hohen Preis verkaufen → Gewinn maximieren." },
+                    { "id": "card-lf06-mp-03", "front": "Ziel der Nachfrager", "back": "Nachfrager (Haushalte): Ware zu einem möglichst niedrigen Preis kaufen → Bedarf günstig decken." },
+                    { "id": "card-lf06-mp-04", "front": "Angebotskurve – Verlauf und Begründung", "back": "Steigend: Je höher der Preis, desto größere Menge bieten die Unternehmen an (höherer Preis = höherer Gewinn)." },
+                    { "id": "card-lf06-mp-05", "front": "Nachfragekurve – Verlauf und Begründung", "back": "Fallend: Je niedriger der Preis, desto größere Menge fragen die Haushalte nach; bei steigenden Preisen sinkt die Nachfrage." },
+                    { "id": "card-lf06-mp-06", "front": "Definition Polypol (vollkommener Markt)", "back": "= Viele Anbieter und viele Nachfrager (vollständige Konkurrenz). Der einzelne Marktteilnehmer kann den Preis nicht beeinflussen – der Preis bildet sich durch Angebot und Nachfrage." },
+                    { "id": "card-lf06-mp-07", "front": "Marktgesetz – Nachfrageüberhang", "back": "Ist die Nachfragemenge größer als die Angebotsmenge (Nachfrageüberhang), steigt der Marktpreis." },
+                    { "id": "card-lf06-mp-08", "front": "Marktgesetz – Angebotsüberhang", "back": "Ist die Angebotsmenge größer als die Nachfragemenge (Angebotsüberhang), sinkt der Marktpreis." }
+                  ]
+                },
+                {
+                  "id": "beschaffung-vorbereiten-und-planen",
+                  "title": "Beschaffung vorbereiten und planen",
+                  "cards": [
+                    { "id": "card-lf06-bp-01", "front": "Definition Marktforschung", "back": "= Systematische, wissenschaftliche Untersuchung von Nachfragern, Konkurrenz und Branche." },
+                    { "id": "card-lf06-bp-02", "front": "Definition Marktanalyse", "back": "= Einmalige Untersuchung des Marktes zu einem bestimmten Zeitpunkt (Zeitpunktbetrachtung)." },
+                    { "id": "card-lf06-bp-03", "front": "Definition Marktbeobachtung", "back": "= Laufende Untersuchung des Marktes im Zeitablauf (Zeitraumbetrachtung)." },
+                    { "id": "card-lf06-bp-04", "front": "Definition Marktprognose", "back": "= Vorausschätzung zukünftiger Marktentwicklungen." },
+                    { "id": "card-lf06-bp-05", "front": "Quellen der Markterkundung", "back": "Gespräche mit Kunden, Erfahrungsberichte von Personal, Reisenden und Vertretern, Marktberichte in Fachzeitschriften, Messen und Ausstellungen." },
+                    { "id": "card-lf06-bp-06", "front": "Definition unmittelbare (direkte) Beschaffungskosten", "back": "= Kosten, die einer Ware direkt zugeordnet werden können und mit der Menge variieren." },
+                    { "id": "card-lf06-bp-07", "front": "Beispiele unmittelbare Beschaffungskosten", "back": "Einkaufspreis, Transportkosten, Zölle, Verpackungsmaterial." },
+                    { "id": "card-lf06-bp-08", "front": "Definition mittelbare (bestellfixe) Beschaffungskosten", "back": "= Kosten des gesamten Bestellvorgangs, unabhängig von der Bestellmenge." },
+                    { "id": "card-lf06-bp-09", "front": "Beispiele mittelbare Beschaffungskosten", "back": "Personalkosten der Einkaufsabteilung, Bestellabwicklung, Warenannahme und -kontrolle, Bestellsoftware." },
+                    { "id": "card-lf06-bp-10", "front": "Definition Lagerkosten", "back": "= Alle Kosten der Lagerhaltung." },
+                    { "id": "card-lf06-bp-11", "front": "Beispiele Lagerkosten", "back": "Miete/Raumkosten, Beleuchtung, Heizung, Instandhaltung, Reinigung, Lagerpersonal, Zinsen auf gebundenes Kapital, Schwund, Alterung, Ladenhüter." },
+                    { "id": "card-lf06-bp-12", "front": "Wirkung einer großen Bestellmenge auf Bestellkosten", "back": "Bestellkosten sinken (weniger Bestellungen, Mengenrabatt)." },
+                    { "id": "card-lf06-bp-13", "front": "Wirkung einer großen Bestellmenge auf Lagerkosten", "back": "Lagerkosten steigen (höherer Lagerbestand, mehr Kapitalbindung, mehr Risiko)." },
+                    { "id": "card-lf06-bp-14", "front": "Zielkonflikt Einkauf – Lager", "back": "Einkauf will wenige, große Bestellungen (niedrige Bestellkosten). Lager will kleine Bestellmengen (niedrige Lagerkosten). Gesucht ist die optimale Bestellmenge mit minimalen Gesamtkosten." },
+                    { "id": "card-lf06-bp-15", "front": "Teilplanungen der Beschaffungsplanung (mit W-Fragen)", "back": "Sortimentsplanung (Was?), Zeitplanung (Wann?), Mengenplanung (Wie viel?), Preis-/Konditionenplanung (Zu welchen Bedingungen?), Bezugsquellenplanung (Wo/Von wem?)." }
+                  ]
+                },
+                {
+                  "id": "bezugsquellen-ermitteln",
+                  "title": "Bezugsquellen ermitteln",
+                  "cards": [
+                    { "id": "card-lf06-bq-01", "front": "Definition Bezugsquelle", "back": "= Ein Lieferant, bei dem Waren beschafft werden können." },
+                    { "id": "card-lf06-bq-02", "front": "Bedeutung Informationen über Bezugsquellen", "back": "Märkte und Produkte ändern sich ständig, daher müssen Informationen zu Ware, Beschaffungsmarkt und Lieferanten laufend gesammelt und aktualisiert werden." },
+                    { "id": "card-lf06-bq-03", "front": "Unternehmensinterne Informationsquellen", "back": "Warenwirtschaftssystem, Bezugsquellendatei (Artikeldatei oder Lieferantendatei)." },
+                    { "id": "card-lf06-bq-04", "front": "Unternehmensexterne Informationsquellen", "back": "Internet/Suchmaschinen, Adressverzeichnisse (Gelbe Seiten, Branchenverzeichnisse, IHK), Fachmessen und Ausstellungen, Vertreterbesuche, Fachzeitschriften, Kataloge, Prospekte, Preislisten." },
+                    { "id": "card-lf06-bq-05", "front": "Lieferantenauswahl – ökonomische Kriterien", "back": "Günstiger Preis, Rabatte, Lieferzeit." },
+                    { "id": "card-lf06-bq-06", "front": "Lieferantenauswahl – ökologische Kriterien", "back": "Bio-Baumwolle, Umweltzertifikat, Rücknahme der Verpackung." },
+                    { "id": "card-lf06-bq-07", "front": "Lieferantenauswahl – soziale/ethische Kriterien", "back": "Fair-Trade, sichere Arbeitsbedingungen." },
+                    { "id": "card-lf06-bq-08", "front": "Lieferantenauswahl – sonstige Kriterien", "back": "Service, Image, Erreichbarkeit, Umtauschregelung." },
+                    { "id": "card-lf06-bq-09", "front": "Breites Sortiment", "back": "Viele verschiedene Warengruppen." },
+                    { "id": "card-lf06-bq-10", "front": "Tiefes Sortiment", "back": "Große Auswahl innerhalb der einzelnen Warengruppen (Art, Qualität, Preislagen)." }
+                  ]
+                },
+                {
+                  "id": "anfrage",
+                  "title": "Anfrage",
+                  "cards": [
+                    { "id": "card-lf06-af-01", "front": "Definition Anfrage", "back": "= Aufforderung an einen Lieferer, ein Angebot abzugeben bzw. Informationen (Muster, Kataloge, Preislisten, Liefer- und Zahlungsbedingungen) zu schicken." },
+                    { "id": "card-lf06-af-02", "front": "Zweck Anfrage", "back": "Sie bahnt die Geschäftsbeziehung an." },
+                    { "id": "card-lf06-af-03", "front": "Rechtliche Bedeutung Anfrage", "back": "Keine. Sie ist unverbindlich und verpflichtet den Anfragenden nicht zum Kauf. Auch der Lieferer muss kein Angebot abgeben. Zum Kaufvertrag führen erst Angebot und Bestellung." },
+                    { "id": "card-lf06-af-04", "front": "Form Anfrage", "back": "Formfrei: schriftlich (Brief, E-Mail), mündlich oder telefonisch." },
+                    { "id": "card-lf06-af-05", "front": "Arten der Anfrage", "back": "Allgemeine (unbestimmte) Anfrage und bestimmte Anfrage." },
+                    { "id": "card-lf06-af-06", "front": "Definition allgemeine Anfrage", "back": "= Bitte um Katalog, Preisliste, Muster oder Vertreterbesuch." },
+                    { "id": "card-lf06-af-07", "front": "Einsatz allgemeine Anfrage", "back": "Wenn man sich erst einen Überblick über ein Sortiment oder neue Lieferanten verschaffen will." },
+                    { "id": "card-lf06-af-08", "front": "Definition bestimmte Anfrage", "back": "= Anfrage nach ganz bestimmten Waren mit Fragen zu Güte, Menge, Preis sowie Liefer- und Zahlungsbedingungen." },
+                    { "id": "card-lf06-af-09", "front": "Anzahl anzufragender Lieferanten", "back": "Beliebig viele. Es entstehen keine Verpflichtungen, und mehrere Angebote ermöglichen einen Angebotsvergleich." },
+                    { "id": "card-lf06-af-10", "front": "Bestandteile Anfrage nach DIN 5008", "back": "Briefkopf des Absenders, Anschrift des Empfängers, Datum, Betreff (ohne das Wort „Betreff“), Anrede, Anfragetext mit Anlass und gewünschten Informationen, Grußformel, Unterschrift." }
+                  ]
+                },
+                {
+                  "id": "angebot",
+                  "title": "Angebot",
+                  "cards": [
+                    { "id": "card-lf06-an-01", "front": "Definition Angebot", "back": "= Eine verbindliche Willenserklärung des Lieferers, Waren zu den angegebenen Bedingungen zu verkaufen. Es richtet sich an eine bestimmte Person oder Personengruppe." },
+                    { "id": "card-lf06-an-02", "front": "Definition Anpreisung (Invitatio ad offerendum)", "back": "= Kein Angebot, sondern unverbindliche Anpreisung (z. B. Zeitungsanzeige, Katalog, Preisliste, Schaufensterauslage), da sie an die Allgemeinheit gerichtet ist." },
+                    { "id": "card-lf06-an-03", "front": "Form Angebot", "back": "Keine Formvorschrift: schriftlich (Brief, E-Mail, Fax), mündlich oder telefonisch." },
+                    { "id": "card-lf06-an-04", "front": "Bindung mündliches/telefonisches Angebot (ohne Frist)", "back": "Nur so lange, wie das Gespräch dauert." },
+                    { "id": "card-lf06-an-05", "front": "Bindung Angebotsbrief (ohne Frist)", "back": "Etwa eine Woche. Schriftliche Angebote werden mit Zugang beim Empfänger bindend." },
+                    { "id": "card-lf06-an-06", "front": "Bindung Angebot per E-Mail/Fax (ohne Frist)", "back": "Etwa 24 Stunden." },
+                    { "id": "card-lf06-an-07", "front": "Vertragliche Bindungsfrist (z. B. „gültig bis 20.02.“)", "back": "Die Bestellung muss bis zum Ablauf dieser Frist beim Anbieter eingehen." },
+                    { "id": "card-lf06-an-08", "front": "Definition Freizeichnungsklausel", "back": "= Klausel, die die Bindung an das Angebot ganz oder teilweise ausschließt." },
+                    { "id": "card-lf06-an-09", "front": "Beispiele Freizeichnungsklauseln", "back": "• „Preise freibleibend“ → Preis unverbindlich\n• „Solange der Vorrat reicht“ → Menge unverbindlich\n• „Lieferzeit freibleibend“ → Lieferzeit unverbindlich\n• „Ohne Gewähr“, „unverbindlich“ → ganzes Angebot unverbindlich" },
+                    { "id": "card-lf06-an-10", "front": "Erlöschen der Bindung an ein Angebot", "back": "• Der Empfänger lehnt ab.\n• Die Bestellung trifft zu spät ein.\n• Die Bestellung weicht vom Angebot ab.\n• Der Anbieter widerruft rechtzeitig (spätestens gleichzeitig mit dem Eintreffen des Angebots)." },
+                    { "id": "card-lf06-an-11", "front": "Umgang mit unbestellte Ware – mit bestehender Geschäftsbeziehung", "back": "Schweigen gilt als Annahme. Wer nicht annehmen will, muss unverzüglich ablehnen." },
+                    { "id": "card-lf06-an-12", "front": "Umgang mit unbestellte Ware – ohne Geschäftsbeziehung", "back": "Schweigen = Ablehnung; die Ware muss aufbewahrt, aber nicht zurückgesendet werden." },
+                    { "id": "card-lf06-an-13", "front": "Umgang mit unbestellte Ware – an Privatperson", "back": "Schweigen = Ablehnung; keine Aufbewahrungs- oder Rücksendepflicht." }
+                  ]
+                },
+                {
+                  "id": "angebotsinhalte",
+                  "title": "Angebotsinhalte",
+                  "cards": [
+                    { "id": "card-lf06-ai-01", "front": "Inhalte eines vollständigen Angebots", "back": "Art, Güte und Beschaffenheit, Menge, Preis (inkl. Preisnachlässe), Lieferbedingungen (Versandkosten, Lieferzeit), Zahlungsbedingungen, Erfüllungsort und Gerichtsstand." },
+                    { "id": "card-lf06-ai-02", "front": "Gesetzliche Regelung bei fehlender Angabe der Güte", "back": "Nach § 243 BGB muss Ware mittlerer Art und Güte geliefert werden." },
+                    { "id": "card-lf06-ai-03", "front": "Merkmale von Güte und Beschaffenheit", "back": "Zusammensetzung/Material, Herkunft, Jahrgang, Marken, Güte- und Sicherheitszeichen (z. B. GS), Handelsklassen, Typen, Muster und Proben." },
+                    { "id": "card-lf06-ai-04", "front": "Definition Rabatt", "back": "= Sofortiger Abzug vom Listenverkaufspreis." },
+                    { "id": "card-lf06-ai-05", "front": "Gründe für Rabatt", "back": "Größere Menge (Mengenrabatt), Jubiläum/Aktion, Stammkunden (Treuerabatt), Einführung eines Produkts, Weiterverkäufer (Wiederverkäuferrabatt), Angestellte (Personalrabatt)." },
+                    { "id": "card-lf06-ai-06", "front": "Definition Bonus", "back": "= Nachträglicher Nachlass (Gutschrift), z. B. am Jahresende bei Erreichen eines Mindestumsatzes." },
+                    { "id": "card-lf06-ai-07", "front": "Definition Skonto", "back": "= Nachlass für Zahlung innerhalb einer bestimmten Frist." },
+                    { "id": "card-lf06-ai-08", "front": "Beförderungskosten – Holschuld (§ 269 BGB)", "back": "Warenschulden sind Holschulden: Ist nichts vereinbart, trägt der Käufer die Beförderungskosten." },
+                    { "id": "card-lf06-ai-09", "front": "Beförderungskosten – „unfrei / ab hier / ab Bahnhof“", "back": "Gesetzliche Regelung: Käufer trägt alle Kosten außer der Anfuhr zum Versandort." },
+                    { "id": "card-lf06-ai-10", "front": "Beförderungskosten – „ab Werk / ab Lager / ab Fabrik“", "back": "Käufer trägt alle Beförderungskosten." },
+                    { "id": "card-lf06-ai-11", "front": "Beförderungskosten – „frei Waggon / frei Schiff“", "back": "Verkäufer übernimmt nur die Anfuhr- und Verladekosten; Fracht und Zufuhr trägt der Käufer." },
+                    { "id": "card-lf06-ai-12", "front": "Beförderungskosten – „frachtfrei / frei dort / frei Bahnhof“", "back": "Verkäufer trägt Anfuhr, Verladung und Fracht; Käufer den Rest." },
+                    { "id": "card-lf06-ai-13", "front": "Beförderungskosten – „frei Haus / frei Lager“", "back": "Verkäufer trägt sämtliche Beförderungskosten." }
+                  ]
+                },
+                {
+                  "id": "bezugskalkulation",
+                  "title": "Bezugskalkulation",
+                  "cards": [
+                    { "id": "card-lf06-bk-01", "front": "Definition Bezugskalkulation", "back": "= Berechnung des Bezugspreises (Einstandspreises) je Angebot; Grundlage des quantitativen Angebotsvergleichs." },
+                    { "id": "card-lf06-bk-02", "front": "Definition Bezugspreis (Einstandspreis)", "back": "= Preis, den der Käufer nach Abzug der Preisnachlässe und inklusive der Bezugskosten tatsächlich bezahlen muss." },
+                    { "id": "card-lf06-bk-03", "front": "Schema der Bezugskalkulation", "back": "Listeneinkaufspreis\n− Liefererrabatt\n= Zieleinkaufspreis\n− Liefererskonto\n= Bareinkaufspreis\n+ Bezugskosten\n= Bezugspreis (Einstandspreis)" },
+                    { "id": "card-lf06-bk-04", "front": "Bezugskosten – Beispiele", "back": "Kosten für Transport und Verpackung, z. B. Fracht, Rollgeld, Versandkostenpauschale, Verpackung." },
+                    { "id": "card-lf06-bk-05", "front": "Begründung Bezugspreis statt Listenpreisvergleich", "back": "Rabatte, Skonto und Bezugskosten unterscheiden sich je Lieferer. Erst der Bezugspreis macht die Angebote vergleichbar." }
+                  ]
+                },
+                {
+                  "id": "qualitativer-angebotsvergleich",
+                  "title": "Qualitativer Angebotsvergleich",
+                  "cards": [
+                    { "id": "card-lf06-qa-01", "front": "Quantitativer Angebotsvergleich", "back": "Messbare Kriterien, vor allem der Bezugspreis (Bezugskalkulation)." },
+                    { "id": "card-lf06-qa-02", "front": "Qualitativer Angebotsvergleich", "back": "Nicht in Zahlen messbare Kriterien (Nutzwertanalyse)." },
+                    { "id": "card-lf06-qa-03", "front": "Quantitative Kriterien – Beispiele", "back": "Preis, Rabatt, Skonto, Transport- und Verpackungskosten, Lieferzeit." },
+                    { "id": "card-lf06-qa-04", "front": "Qualitative Kriterien – Beispiele", "back": "Qualität, Umweltzertifikat/Bio-Material, Arbeitsbedingungen, Service, Kulanz bei Reklamationen, Ansprechpartner." },
+                    { "id": "card-lf06-qa-05", "front": "Definition Nutzwertanalyse", "back": "= Entscheidungstabelle, mit der Angebote anhand gewichteter qualitativer (und quantitativer) Kriterien bewertet und verglichen werden. Der Bezugspreis geht als Kriterium mit ein." }
+                  ]
+                },
+                {
+                  "id": "bestellung-und-bestellungsannahme",
+                  "title": "Bestellung und Bestellungsannahme",
+                  "cards": [
+                    { "id": "card-lf06-be-01", "front": "Inhalt der Bestellung", "back": "Genaue Warenbezeichnung, genaue Menge, Preis und Preisabzüge, Lieferbedingungen, Zahlungsbedingungen. Bei ausführlichem Angebot genügt der Verweis darauf plus Warenart, Menge und Preis." },
+                    { "id": "card-lf06-be-02", "front": "Aufbau der Bestellung", "back": "Betreff, Anrede, Bezug auf Angebot (o. Ä.), Wiederholung der Angebotsbedingungen, Sonderwünsche (z. B. Verpackung), Schlussformulierung, Grußformel." },
+                    { "id": "card-lf06-be-03", "front": "Form der Bestellung", "back": "Formfrei (schriftlich, mündlich, telefonisch). Mündliche/telefonische Bestellungen sollten zur Sicherheit schriftlich bestätigt werden." },
+                    { "id": "card-lf06-be-04", "front": "Rechtliche Wirkung der Bestellung", "back": "Willenserklärung des Käufers, eine bestimmte Ware zu bestimmten Bedingungen zu kaufen. Bestellungen sind grundsätzlich verbindlich." },
+                    { "id": "card-lf06-be-05", "front": "Zustandekommen Kaufvertrag", "back": "Antrag (Angebot) + Annahme (rechtzeitige, unveränderte Bestellung) = Kaufvertrag." },
+                    { "id": "card-lf06-be-06", "front": "Widerruf der Bestellung", "back": "Rechtzeitig: Der Widerruf muss spätestens gleichzeitig mit der Bestellung beim Verkäufer eingehen." },
+                    { "id": "card-lf06-be-07", "front": "Definition Bestellungsannahme (Auftragsbestätigung)", "back": "= Willenserklärung des Lieferanten, die bestellte Ware zu den genannten Bedingungen zu liefern." },
+                    { "id": "card-lf06-be-08", "front": "Form der Bestellungsannahme", "back": "Formfrei; durch Bestätigung oder sofortige Lieferung (schlüssiges Handeln)." }
+                  ]
+                },
+                {
+                  "id": "kaufvertragsarten",
+                  "title": "Kaufvertragsarten",
+                  "cards": [
+                    { "id": "card-lf06-kv-01", "front": "Bürgerlicher Kauf", "back": "Privat ↔ Privat." },
+                    { "id": "card-lf06-kv-02", "front": "Handelskauf", "back": "Kaufmann ↔ Kaufmann." },
+                    { "id": "card-lf06-kv-03", "front": "Einseitiger Handelskauf", "back": "Kaufmann ↔ Privat (Käufer oder Verkäufer ist Kaufmann)." },
+                    { "id": "card-lf06-kv-04", "front": "Definition Verbrauchsgüterkauf", "back": "= Kauf einer beweglichen Sache durch einen Verbraucher (Privatperson, nicht gewerblich) von einem Unternehmer. Es gelten besondere Vorschriften des BGB zum Verbraucherschutz." },
+                    { "id": "card-lf06-kv-05", "front": "Gattungskauf", "back": "Vertretbare Ware, nur der Gattung nach bestimmt; fehlt eine Regelung, gilt mittlere Qualität." },
+                    { "id": "card-lf06-kv-06", "front": "Stückkauf (Spezieskauf)", "back": "Nicht vertretbare, einmalige Sache (z. B. handsignierte Erstausgabe); kann nicht ersetzt werden." },
+                    { "id": "card-lf06-kv-07", "front": "Kauf zur Probe", "back": "Kleine Menge zum Testen; bei Gefallen folgt später eine größere Bestellung." },
+                    { "id": "card-lf06-kv-08", "front": "Kauf auf Probe", "back": "Vertrag gilt erst, wenn die Ware gefällt; Rückgaberecht; Schweigen innerhalb der Frist = Kauf." },
+                    { "id": "card-lf06-kv-09", "front": "Kauf nach Probe (Muster)", "back": "Das Muster bestimmt Qualität und Eigenschaften der späteren Lieferung." },
+                    { "id": "card-lf06-kv-10", "front": "Bestimmungskauf (Spezifikationskauf)", "back": "Nur Warenart und Menge sind festgelegt. Der Käufer bestimmt die Ware innerhalb einer Frist näher (z. B. Farbe, Größe); tut er es nicht, kann der Verkäufer bestimmen." },
+                    { "id": "card-lf06-kv-11", "front": "Sofortkauf", "back": "Lieferung unmittelbar nach Vertragsabschluss." },
+                    { "id": "card-lf06-kv-12", "front": "Terminkauf", "back": "Lieferung innerhalb einer Frist oder zu einem Kalendertermin." },
+                    { "id": "card-lf06-kv-13", "front": "Fixkauf", "back": "Genauer Termin mit Bekräftigungsklausel („fix“)." },
+                    { "id": "card-lf06-kv-14", "front": "Teillieferungskauf", "back": "Feste Teilmengen mit festen Terminen." },
+                    { "id": "card-lf06-kv-15", "front": "Kauf auf Abruf", "back": "Gesamtmenge vereinbart; der Käufer bestimmt Teilmengen und Termine." },
+                    { "id": "card-lf06-kv-16", "front": "Rahmenvertrag", "back": "Qualität, Konditionen (evtl. Preis) für einen Zeitraum vereinbart; Menge und Liefertermine offen." },
+                    { "id": "card-lf06-kv-17", "front": "Barkauf", "back": "Zahlung bei Übergabe der Ware." },
+                    { "id": "card-lf06-kv-18", "front": "Zielkauf", "back": "Kaufpreis gestundet (Zahlungsziel); Skonto bei früher Zahlung." },
+                    { "id": "card-lf06-kv-19", "front": "Ratenkauf", "back": "Zahlung in gleichbleibenden Teilbeträgen in regelmäßigen Abständen." },
+                    { "id": "card-lf06-kv-20", "front": "Kauf gegen Anzahlung/Vorauszahlung", "back": "Lieferung gegen (teilweise) vorzeitige Zahlung des Kaufpreises." },
+                    { "id": "card-lf06-kv-21", "front": "Kommissionskauf", "back": "Ware wird in eigenem Namen auf Rechnung eines anderen gekauft/verkauft; Zahlung erst nach Verkauf, Rückgabe möglich." }
+                  ]
+                },
+                {
+                  "id": "kooperationen-im-einzelhandel",
+                  "title": "Kooperationen im Einzelhandel",
+                  "cards": [
+                    { "id": "card-lf06-ko-01", "front": "Definition Kooperation", "back": "= Vertragliche Zusammenarbeit rechtlich und wirtschaftlich selbstständig bleibender Unternehmen mit dem Ziel, ihre Wettbewerbsfähigkeit zu verbessern." },
+                    { "id": "card-lf06-ko-02", "front": "Horizontale Kooperation", "back": "Gleiche Wirtschaftsstufe, gleiche Branche (z. B. Einzelhändler untereinander)." },
+                    { "id": "card-lf06-ko-03", "front": "Vertikale Kooperation", "back": "Unterschiedliche Stufen (Einzelhandel + Großhandel/Hersteller)." },
+                    { "id": "card-lf06-ko-04", "front": "Laterale Kooperation", "back": "Unterschiedliche Branchen und Stufen." },
+                    { "id": "card-lf06-ko-05", "front": "Definition Franchising", "back": "= Selbstständige Einzelhändler verkaufen aufgrund eines Vertrags unter Namen und Warenzeichen des Franchisegebers; dieser übernimmt Werbung und stellt Geschäftserfahrung zur Verfügung. Der Franchisenehmer zahlt Gebühr und Umsatzprovision." },
+                    { "id": "card-lf06-ko-06", "front": "Franchising – Vorteile", "back": "Bekannte Marke, Know-how, zentrale Werbung." },
+                    { "id": "card-lf06-ko-07", "front": "Franchising – Nachteile", "back": "Gebühren, Weisungsbindung, eingeschränkte Freiheit." },
+                    { "id": "card-lf06-ko-08", "front": "Definition Vertragshändler", "back": "= Händler verkaufen vertraglich im eigenen Namen und auf eigene Rechnung nach der Konzeption eines Herstellers, meist mit Gebietsschutz (Exklusivvertrieb)." },
+                    { "id": "card-lf06-ko-09", "front": "Vertragshändler – Abgrenzung zum Franchising", "back": "Die Bindung ist lockerer als beim Franchising, Gebühren fallen nicht an." },
+                    { "id": "card-lf06-ko-10", "front": "Definition Rack Jobbing (Regalgroßhändler)", "back": "= Großhändler oder Hersteller mieten Regalflächen im Einzelhandel und verkaufen dort ihre Waren. Der Einzelhändler erhält eine Provision, trägt aber kein Absatzrisiko." }
                   ]
                 }
               ]
