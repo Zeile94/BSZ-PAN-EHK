@@ -127,7 +127,7 @@
               "topics": [
                 {
                   "id": "markt-und-preisbildung",
-                  "title": "Markt und Preisbildung",
+                  "title": "01_Preisbildung",
                   "cards": [
                     { "id": "card-lf06-mp-01", "front": "Definition Markt", "back": "= Ort (auch virtuell), an dem Angebot und Nachfrage zusammentreffen und sich durch den Austausch von Waren/Dienstleistungen der Preis bildet." },
                     { "id": "card-lf06-mp-02", "front": "Ziel der Anbieter", "back": "Anbieter (Unternehmen): Ware zu einem möglichst hohen Preis verkaufen → Gewinn maximieren." },
@@ -141,7 +141,7 @@
                 },
                 {
                   "id": "beschaffung-vorbereiten-und-planen",
-                  "title": "Beschaffung vorbereiten und planen",
+                  "title": "02_Beschaffung vorbereiten und planen",
                   "cards": [
                     { "id": "card-lf06-bp-01", "front": "Definition Marktforschung", "back": "= Systematische, wissenschaftliche Untersuchung von Nachfragern, Konkurrenz und Branche." },
                     { "id": "card-lf06-bp-02", "front": "Definition Marktanalyse", "back": "= Einmalige Untersuchung des Marktes zu einem bestimmten Zeitpunkt (Zeitpunktbetrachtung)." },
@@ -162,7 +162,7 @@
                 },
                 {
                   "id": "bezugsquellen-ermitteln",
-                  "title": "Bezugsquellen ermitteln",
+                  "title": "03_Bezugsquellen ermitteln",
                   "cards": [
                     { "id": "card-lf06-bq-01", "front": "Definition Bezugsquelle", "back": "= Ein Lieferant, bei dem Waren beschafft werden können." },
                     { "id": "card-lf06-bq-02", "front": "Bedeutung Informationen über Bezugsquellen", "back": "Märkte und Produkte ändern sich ständig, daher müssen Informationen zu Ware, Beschaffungsmarkt und Lieferanten laufend gesammelt und aktualisiert werden." },
@@ -178,7 +178,7 @@
                 },
                 {
                   "id": "anfrage",
-                  "title": "Anfrage",
+                  "title": "04_Anfrage",
                   "cards": [
                     { "id": "card-lf06-af-01", "front": "Definition Anfrage", "back": "= Aufforderung an einen Lieferer, ein Angebot abzugeben bzw. Informationen (Muster, Kataloge, Preislisten, Liefer- und Zahlungsbedingungen) zu schicken." },
                     { "id": "card-lf06-af-02", "front": "Zweck Anfrage", "back": "Sie bahnt die Geschäftsbeziehung an." },
@@ -194,7 +194,7 @@
                 },
                 {
                   "id": "angebot",
-                  "title": "Angebot",
+                  "title": "05_Angebot",
                   "cards": [
                     { "id": "card-lf06-an-01", "front": "Definition Angebot", "back": "= Eine verbindliche Willenserklärung des Lieferers, Waren zu den angegebenen Bedingungen zu verkaufen. Es richtet sich an eine bestimmte Person oder Personengruppe." },
                     { "id": "card-lf06-an-02", "front": "Definition Anpreisung (Invitatio ad offerendum)", "back": "= Kein Angebot, sondern unverbindliche Anpreisung (z. B. Zeitungsanzeige, Katalog, Preisliste, Schaufensterauslage), da sie an die Allgemeinheit gerichtet ist." },
@@ -213,7 +213,7 @@
                 },
                 {
                   "id": "angebotsinhalte",
-                  "title": "Angebotsinhalte",
+                  "title": "06_Angebotsinhalte",
                   "cards": [
                     { "id": "card-lf06-ai-01", "front": "Inhalte eines vollständigen Angebots", "back": "Art, Güte und Beschaffenheit, Menge, Preis (inkl. Preisnachlässe), Lieferbedingungen (Versandkosten, Lieferzeit), Zahlungsbedingungen, Erfüllungsort und Gerichtsstand." },
                     { "id": "card-lf06-ai-02", "front": "Gesetzliche Regelung bei fehlender Angabe der Güte", "back": "Nach § 243 BGB muss Ware mittlerer Art und Güte geliefert werden." },
@@ -232,7 +232,7 @@
                 },
                 {
                   "id": "bezugskalkulation",
-                  "title": "Bezugskalkulation",
+                  "title": "07_Bezugskalkulation",
                   "cards": [
                     { "id": "card-lf06-bk-01", "front": "Definition Bezugskalkulation", "back": "= Berechnung des Bezugspreises (Einstandspreises) je Angebot; Grundlage des quantitativen Angebotsvergleichs." },
                     { "id": "card-lf06-bk-02", "front": "Definition Bezugspreis (Einstandspreis)", "back": "= Preis, den der Käufer nach Abzug der Preisnachlässe und inklusive der Bezugskosten tatsächlich bezahlen muss." },
@@ -243,7 +243,7 @@
                 },
                 {
                   "id": "qualitativer-angebotsvergleich",
-                  "title": "Qualitativer Angebotsvergleich",
+                  "title": "08_Angebotsvergleich",
                   "cards": [
                     { "id": "card-lf06-qa-01", "front": "Quantitativer Angebotsvergleich", "back": "Messbare Kriterien, vor allem der Bezugspreis (Bezugskalkulation)." },
                     { "id": "card-lf06-qa-02", "front": "Qualitativer Angebotsvergleich", "back": "Nicht in Zahlen messbare Kriterien (Nutzwertanalyse)." },
@@ -254,7 +254,7 @@
                 },
                 {
                   "id": "bestellung-und-bestellungsannahme",
-                  "title": "Bestellung und Bestellungsannahme",
+                  "title": "09_Bestellung und Bestellungsannahme",
                   "cards": [
                     { "id": "card-lf06-be-01", "front": "Inhalt der Bestellung", "back": "Genaue Warenbezeichnung, genaue Menge, Preis und Preisabzüge, Lieferbedingungen, Zahlungsbedingungen. Bei ausführlichem Angebot genügt der Verweis darauf plus Warenart, Menge und Preis." },
                     { "id": "card-lf06-be-02", "front": "Aufbau der Bestellung", "back": "Betreff, Anrede, Bezug auf Angebot (o. Ä.), Wiederholung der Angebotsbedingungen, Sonderwünsche (z. B. Verpackung), Schlussformulierung, Grußformel." },
@@ -268,7 +268,7 @@
                 },
                 {
                   "id": "kaufvertragsarten",
-                  "title": "Kaufvertragsarten",
+                  "title": "10_Kaufvertragsarten",
                   "cards": [
                     { "id": "card-lf06-kv-01", "front": "Bürgerlicher Kauf", "back": "Privat ↔ Privat." },
                     { "id": "card-lf06-kv-02", "front": "Handelskauf", "back": "Kaufmann ↔ Kaufmann." },
@@ -295,7 +295,7 @@
                 },
                 {
                   "id": "kooperationen-im-einzelhandel",
-                  "title": "Kooperationen im Einzelhandel",
+                  "title": "11_Kooperationen im Einzelhandel",
                   "cards": [
                     { "id": "card-lf06-ko-01", "front": "Definition Kooperation", "back": "= Vertragliche Zusammenarbeit rechtlich und wirtschaftlich selbstständig bleibender Unternehmen mit dem Ziel, ihre Wettbewerbsfähigkeit zu verbessern." },
                     { "id": "card-lf06-ko-02", "front": "Horizontale Kooperation", "back": "Gleiche Wirtschaftsstufe, gleiche Branche (z. B. Einzelhändler untereinander)." },
