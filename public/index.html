@@ -980,7 +980,12 @@ select:focus-visible {
 }
 
 .quiz-card-loading { position: relative; }
-.quiz-card-loading > *:not(.quiz-loading-overlay) { opacity: 0.35; pointer-events: none; }
+.quiz-card-loading > *:not(.quiz-loading-overlay) {
+  opacity: 0.3;
+  filter: grayscale(1);
+  pointer-events: none;
+  user-select: none;
+}
 
 .quiz-loading-overlay {
   position: absolute;
@@ -990,7 +995,7 @@ select:focus-visible {
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: rgba(10, 10, 10, 0.74);
+  background: rgba(10, 10, 10, 0.55);
 }
 
 .quiz-loading-overlay-inner {
@@ -1006,12 +1011,22 @@ select:focus-visible {
 }
 
 .quiz-spinner {
-  width: 26px;
-  height: 26px;
-  border: 3px solid rgba(255, 255, 255, 0.22);
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border: 5px solid rgba(255, 255, 255, 0.16);
   border-top-color: var(--blue);
   border-radius: 50%;
-  animation: quizSpin 0.8s linear infinite;
+  animation: quizSpin 0.9s linear infinite;
+}
+
+.quiz-loading-overlay-inner .visually-hidden-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @keyframes quizSpin { to { transform: rotate(360deg); } }
@@ -8728,8 +8743,6 @@ function renderQuizCard(message, person, position, total) {
         insertQuizReview(quiz.topic, message) ||
         await useQuizPrefetch(quiz.topic, person, message);
 
-      state.loadingNext = false;
-
       if (!success) {
         const directSuccess = await requestLearning(
           "quiz",
@@ -8743,6 +8756,8 @@ function renderQuizCard(message, person, position, total) {
 
         if (directSuccess) state.continued = true;
       }
+
+      state.loadingNext = false;
 
       if (currentPerson === person) {
         renderMessages(person);
@@ -8842,10 +8857,16 @@ function renderQuizCard(message, person, position, total) {
     const spinner = learningElement("span", "quiz-spinner");
     spinner.setAttribute("aria-hidden", "true");
 
-    inner.append(
-      spinner,
-      learningElement("span", "", "Hakan erstellt die nächste Aufgabe …")
+    const statusText = learningElement(
+      "span",
+      "visually-hidden-status",
+      "Die nächste Aufgabe wird erstellt …"
     );
+
+    overlay.setAttribute("role", "status");
+    overlay.setAttribute("aria-live", "polite");
+
+    inner.append(spinner, statusText);
 
     overlay.appendChild(inner);
     card.appendChild(overlay);
@@ -9313,6 +9334,7 @@ async function requestLearning(
 ) {
   const person = "hakan";
   const epoch = conversationEpoch[person];
+  const continuesQuiz = mode === "quiz" && Boolean(options.currentQuizMessage);
 
   if (
     (!options.fromChat && (currentPerson !== person || !contentVisible)) ||
@@ -9339,7 +9361,12 @@ async function requestLearning(
   const timer = setTimeout(() => controller.abort(), 115000);
 
   try {
-    if (mode === "quiz") {
+    /*
+     * Folgefrage innerhalb eines laufenden Quiz: keine Chat-Meldungen und
+     * keine künstlichen Wartezeiten. Der Aufgabenkasten zeigt stattdessen
+     * den Ladekreis (state.loadingNext).
+     */
+    if (mode === "quiz" && !continuesQuiz) {
       const label = await learningLabel(mode, topic);
 
       if (conversationEpoch[person] !== epoch) return false;
@@ -9348,15 +9375,18 @@ async function requestLearning(
     }
 
     lastLearningTopic = topic;
-    await wait(2000);
 
-    if (conversationEpoch[person] !== epoch) return false;
+    if (!continuesQuiz) {
+      await wait(2000);
 
-    addLearningAcknowledgment(person, mode, topic);
-    schedulePendingStatus(
-      person,
-      randomWaitingMessage(mode === "quiz" ? "quiz" : "flashcards")
-    );
+      if (conversationEpoch[person] !== epoch) return false;
+
+      addLearningAcknowledgment(person, mode, topic);
+      schedulePendingStatus(
+        person,
+        randomWaitingMessage(mode === "quiz" ? "quiz" : "flashcards")
+      );
+    }
 
     let data;
     let quizResult = null;
@@ -9408,9 +9438,11 @@ async function requestLearning(
       }
     }
 
-    await wait(2000);
+    if (!continuesQuiz) {
+      await wait(2000);
 
-    if (conversationEpoch[person] !== epoch) return false;
+      if (conversationEpoch[person] !== epoch) return false;
+    }
 
     if (data.quiz) data.quiz.topic = topic;
 
