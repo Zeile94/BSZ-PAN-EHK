@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "datasetId": "bsz-pan-ehk-quiz-pool",
-  "version": "2026-11-04.3",
+  "version": "2026-12-17.1",
   "materialVersion": "2026-11-02.1",
   "status": "draft_awaiting_teacher_review",
   "generationNotes": [
@@ -2359,6 +2359,3356 @@
             "card-lf05-vp-13",
             "card-lf05-vp-02",
             "card-lf05-vp-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "markt-und-preisbildung",
+      "title": "Preisbildung",
+      "id": "quiz-10-ehp-lf06-markt-und-preisbildung",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [
+        "Markt und Preisbildung"
+      ],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "markt-und-preisbildung"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Aussage beschreibt den Begriff „Markt“ richtig?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ein Ort, an dem Angebot und Nachfrage zusammentreffen und sich der Preis bildet."
+            },
+            {
+              "id": "B",
+              "text": "Eine Einrichtung, in der der Staat die Preise für alle Waren festlegt."
+            },
+            {
+              "id": "C",
+              "text": "Ein Lager, in dem Unternehmen ihre Waren bis zum Verkauf aufbewahren."
+            },
+            {
+              "id": "D",
+              "text": "Ein Zusammenschluss mehrerer Händler zur gemeinsamen Werbung."
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Auf dem Markt treffen Anbieter und Nachfrager zusammen. Durch den Austausch von Waren und Dienstleistungen bildet sich der Preis.",
+          "learningObjective": "Begriff „Markt“ erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:29ac55b253"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-01"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Bei einem Preis von 178 € beträgt die Angebotsmenge 3.200 Stück und die Nachfragemenge 800 Stück. Was folgt daraus?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es entsteht ein Nachfrageüberhang, der Marktpreis steigt."
+            },
+            {
+              "id": "B",
+              "text": "Es entsteht ein Angebotsüberhang, der Marktpreis sinkt."
+            },
+            {
+              "id": "C",
+              "text": "Angebot und Nachfrage sind im Gleichgewicht, der Preis bleibt."
+            },
+            {
+              "id": "D",
+              "text": "Es entsteht ein Nachfrageüberhang, der Marktpreis sinkt."
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Die Angebotsmenge (3.200) ist größer als die Nachfragemenge (800). Bei einem Angebotsüberhang sinkt der Marktpreis.",
+          "learningObjective": "Marktgesetz auf eine Situation anwenden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:7174d0a089",
+            "quiz-10-ehp-lf06-markt-und-preisbildung:d8f861437d"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-07",
+            "card-lf06-mp-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welchen Verlauf hat die Nachfragekurve und warum?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sie steigt, weil Haushalte bei höheren Preisen mehr kaufen."
+            },
+            {
+              "id": "B",
+              "text": "Sie verläuft waagerecht, weil der Preis keine Rolle spielt."
+            },
+            {
+              "id": "C",
+              "text": "Sie fällt, weil Haushalte bei niedrigeren Preisen größere Mengen nachfragen."
+            },
+            {
+              "id": "D",
+              "text": "Sie verläuft immer parallel zur Angebotskurve."
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Die Nachfragekurve fällt: Je niedriger der Preis, desto größer ist die nachgefragte Menge. Bei steigenden Preisen sinkt die Nachfrage.",
+          "learningObjective": "Verlauf der Nachfragekurve begründen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:199ffbd276"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Aussage zum Polypol auf dem vollkommenen Markt ist falsch?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es gibt viele Anbieter und viele Nachfrager."
+            },
+            {
+              "id": "B",
+              "text": "Der einzelne Marktteilnehmer kann den Preis nicht beeinflussen."
+            },
+            {
+              "id": "C",
+              "text": "Der Preis bildet sich durch Angebot und Nachfrage."
+            },
+            {
+              "id": "D",
+              "text": "Ein einzelner Anbieter legt den Preis für den gesamten Markt fest."
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Im Polypol ist niemand stark genug, den Preis allein zu bestimmen. Der Preis bildet sich durch Angebot und Nachfrage.",
+          "learningObjective": "Falsche Aussage zum Polypol erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:15c05c3bf8"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-06"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zu den Zielen der Marktteilnehmer sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Anbieter wollen ihre Ware zu einem möglichst hohen Preis verkaufen."
+            },
+            {
+              "id": "B",
+              "text": "Nachfrager wollen die Ware zu einem möglichst hohen Preis kaufen."
+            },
+            {
+              "id": "C",
+              "text": "Nachfrager wollen ihren Bedarf möglichst günstig decken."
+            },
+            {
+              "id": "D",
+              "text": "Anbieter wollen ihren Gewinn möglichst klein halten."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Anbieter wollen den Gewinn maximieren und deshalb hohe Preise erzielen. Nachfrager wollen ihren Bedarf günstig decken.",
+          "learningObjective": "Ziele von Anbietern und Nachfragern unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:0ac518b453",
+            "quiz-10-ehp-lf06-markt-und-preisbildung:3a601cfa88"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-02",
+            "card-lf06-mp-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Preis 175 €: Angebot 800 Stück, Nachfrage 2.600 Stück. Welche Aussagen sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es besteht ein Nachfrageüberhang von 1.800 Stück."
+            },
+            {
+              "id": "B",
+              "text": "Der Marktpreis sinkt."
+            },
+            {
+              "id": "C",
+              "text": "Der Marktpreis steigt."
+            },
+            {
+              "id": "D",
+              "text": "Das Angebot ist größer als die Nachfrage."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "2.600 − 800 = 1.800 Stück Nachfrageüberhang. Bei einem Nachfrageüberhang steigt der Marktpreis.",
+          "learningObjective": "Nachfrageüberhang erkennen und berechnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:7174d0a089"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-markt-und-preisbildung-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Die Tabelle zeigt: 175 € (A 800 / N 2.600), 176 € (A 1.800 / N 1.800), 177 € (A 2.600 / N 1.200). Welche Aussagen sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Gleichgewichtspreis beträgt 176 €."
+            },
+            {
+              "id": "B",
+              "text": "Der Gleichgewichtspreis beträgt 177 €."
+            },
+            {
+              "id": "C",
+              "text": "Beim Gleichgewichtspreis stimmen Angebots- und Nachfragemenge überein (1.800 Stück)."
+            },
+            {
+              "id": "D",
+              "text": "Beim Gleichgewichtspreis ist die Nachfragemenge doppelt so groß wie die Angebotsmenge."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Nur bei 176 € sind Angebots- und Nachfragemenge gleich groß (1.800 Stück). Bei 177 € besteht ein Angebotsüberhang.",
+          "learningObjective": "Gleichgewichtspreis aus einer Tabelle bestimmen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-markt-und-preisbildung:7174d0a089",
+            "quiz-10-ehp-lf06-markt-und-preisbildung:d8f861437d"
+          ],
+          "sourceCardIds": [
+            "card-lf06-mp-07",
+            "card-lf06-mp-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "beschaffung-vorbereiten-und-planen",
+      "title": "Beschaffung vorbereiten und planen",
+      "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [
+        "Beschaffung"
+      ],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "beschaffung-vorbereiten-und-planen"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie unterscheiden sich Marktanalyse und Marktbeobachtung?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Marktanalyse untersucht laufend, Marktbeobachtung nur einmalig."
+            },
+            {
+              "id": "B",
+              "text": "Marktanalyse untersucht den Markt einmalig zu einem Zeitpunkt, Marktbeobachtung laufend im Zeitablauf."
+            },
+            {
+              "id": "C",
+              "text": "Beide Begriffe bedeuten dasselbe."
+            },
+            {
+              "id": "D",
+              "text": "Marktanalyse schätzt die zukünftige Entwicklung, Marktbeobachtung die vergangene."
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Die Marktanalyse ist eine Zeitpunktbetrachtung, die Marktbeobachtung eine Zeitraumbetrachtung. Die Vorausschätzung der Zukunft ist die Marktprognose.",
+          "learningObjective": "Marktanalyse und Marktbeobachtung abgrenzen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:210eb4ff6f",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:8d9aec6922",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:540a8025dc"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-02",
+            "card-lf06-bp-03",
+            "card-lf06-bp-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Kosten zählen zu den unmittelbaren (direkten) Beschaffungskosten?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Gehälter der Einkaufsabteilung"
+            },
+            {
+              "id": "B",
+              "text": "Kosten der Bestellsoftware"
+            },
+            {
+              "id": "C",
+              "text": "Einkaufspreis der Ware"
+            },
+            {
+              "id": "D",
+              "text": "Kosten für die Warenannahme"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Unmittelbare Beschaffungskosten lassen sich einer Ware direkt zuordnen und variieren mit der Menge, zum Beispiel Einkaufspreis, Transportkosten, Zölle und Verpackung.",
+          "learningObjective": "Direkte Beschaffungskosten erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:38c7710a2e",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:ac933e4efb"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-06",
+            "card-lf06-bp-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie wirkt sich eine große Bestellmenge aus?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Die Bestellkosten steigen und die Lagerkosten sinken."
+            },
+            {
+              "id": "B",
+              "text": "Die Bestellkosten und die Lagerkosten sinken."
+            },
+            {
+              "id": "C",
+              "text": "Die Bestellkosten und die Lagerkosten steigen."
+            },
+            {
+              "id": "D",
+              "text": "Die Bestellkosten sinken und die Lagerkosten steigen."
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Bei großen Mengen gibt es weniger Bestellungen und eventuell Mengenrabatt, daher sinken die Bestellkosten. Der höhere Lagerbestand erhöht die Lagerkosten.",
+          "learningObjective": "Wirkung der Bestellmenge auf Kosten beurteilen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:441465ac41",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:f7dab6a2b9"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-12",
+            "card-lf06-bp-13"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Worin besteht der Zielkonflikt zwischen Einkauf und Lager?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Einkauf will wenige große Bestellungen, das Lager will kleine Bestellmengen."
+            },
+            {
+              "id": "B",
+              "text": "Der Einkauf will kleine Bestellmengen, das Lager will große Bestände."
+            },
+            {
+              "id": "C",
+              "text": "Beide Abteilungen wollen möglichst große Bestellmengen."
+            },
+            {
+              "id": "D",
+              "text": "Beide Abteilungen wollen möglichst oft bestellen."
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Der Einkauf senkt Bestellkosten durch große Mengen, das Lager senkt Lagerkosten durch kleine Mengen. Gesucht ist die optimale Bestellmenge mit minimalen Gesamtkosten.",
+          "learningObjective": "Zielkonflikt erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:05ffbae1f3"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-14"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Kosten sind mittelbare (bestellfixe) Beschaffungskosten? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Personalkosten der Einkaufsabteilung"
+            },
+            {
+              "id": "B",
+              "text": "Zölle"
+            },
+            {
+              "id": "C",
+              "text": "Kosten der Bestellabwicklung"
+            },
+            {
+              "id": "D",
+              "text": "Verpackungsmaterial"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Mittelbare Kosten betreffen den gesamten Bestellvorgang und sind von der Bestellmenge unabhängig. Zölle und Verpackungsmaterial sind direkte Kosten.",
+          "learningObjective": "Mittelbare Beschaffungskosten erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:97e6882a27",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:c70f717703"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-08",
+            "card-lf06-bp-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Kosten zählen zu den Lagerkosten? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Zölle"
+            },
+            {
+              "id": "B",
+              "text": "Miete bzw. Raumkosten des Lagers"
+            },
+            {
+              "id": "C",
+              "text": "Ladenhüter"
+            },
+            {
+              "id": "D",
+              "text": "Alterung der Ware"
+            }
+          ],
+          "correctIds": [
+            "B",
+            "C",
+            "D"
+          ],
+          "explanation": "Lagerkosten entstehen durch die Lagerhaltung, zum Beispiel Raumkosten, Schwund, Alterung und Ladenhüter. Zölle gehören zu den unmittelbaren Beschaffungskosten.",
+          "learningObjective": "Lagerkosten erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:ef740be4e8",
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:47f7af3e6f"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-10",
+            "card-lf06-bp-11"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Teilplanungen gehören zur Beschaffungsplanung? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sortimentsplanung"
+            },
+            {
+              "id": "B",
+              "text": "Personalplanung"
+            },
+            {
+              "id": "C",
+              "text": "Mengenplanung"
+            },
+            {
+              "id": "D",
+              "text": "Bezugsquellenplanung"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Die Beschaffungsplanung umfasst Sortiments-, Zeit-, Mengen-, Preis-/Konditionen- und Bezugsquellenplanung. Die Personalplanung gehört nicht dazu.",
+          "learningObjective": "Teilplanungen der Beschaffung nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-beschaffung-vorbereiten-und-planen:0f843b3fcf"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bp-15"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "bezugsquellen-ermitteln",
+      "title": "Bezugsquellen ermitteln",
+      "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [
+        "Bezugsquellen"
+      ],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "bezugsquellen-ermitteln"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Informationsquelle für Lieferanten ist unternehmensintern?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Fachmesse"
+            },
+            {
+              "id": "B",
+              "text": "Branchenverzeichnis (Gelbe Seiten)"
+            },
+            {
+              "id": "C",
+              "text": "Bezugsquellendatei"
+            },
+            {
+              "id": "D",
+              "text": "Fachzeitschrift"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Das Warenwirtschaftssystem und die Bezugsquellendatei liegen im Unternehmen. Messen, Verzeichnisse und Fachzeitschriften sind externe Quellen.",
+          "learningObjective": "Interne und externe Informationsquellen unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:e9d4cde156",
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:1c47fb9797"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-03",
+            "card-lf06-bq-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welches Beispiel gehört zu den ökologischen Kriterien der Lieferantenauswahl?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Rücknahme des Verpackungsmaterials"
+            },
+            {
+              "id": "B",
+              "text": "Hohe Rabatte"
+            },
+            {
+              "id": "C",
+              "text": "Fair-Trade-Produkte"
+            },
+            {
+              "id": "D",
+              "text": "Klare Umtauschregelung"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Ökologische Kriterien schonen Ressourcen, Natur und Umwelt, zum Beispiel Bio-Baumwolle, Umweltzertifikat oder die Rücknahme der Verpackung.",
+          "learningObjective": "Ökologische Kriterien erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:1886591bd9"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-06"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Zu welchem Kriterium der Lieferantenauswahl gehören Fair-Trade und sichere Arbeitsbedingungen?",
+          "options": [
+            {
+              "id": "A",
+              "text": "ökonomische Kriterien"
+            },
+            {
+              "id": "B",
+              "text": "ökologische Kriterien"
+            },
+            {
+              "id": "C",
+              "text": "sonstige Kriterien"
+            },
+            {
+              "id": "D",
+              "text": "soziale bzw. ethische Kriterien"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Soziale und ethische Kriterien betreffen Werte und Moral, zum Beispiel Fair-Trade und sichere Arbeitsbedingungen.",
+          "learningObjective": "Soziale Kriterien zuordnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:279ad7dd82"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wodurch ist ein tiefes Sortiment gekennzeichnet?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es umfasst viele verschiedene Warengruppen."
+            },
+            {
+              "id": "B",
+              "text": "Es bietet eine große Auswahl innerhalb der einzelnen Warengruppen."
+            },
+            {
+              "id": "C",
+              "text": "Es besteht nur aus wenigen Artikeln."
+            },
+            {
+              "id": "D",
+              "text": "Es enthält ausschließlich Waren einer Preislage."
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Ein tiefes Sortiment bietet viel Auswahl innerhalb einer Warengruppe. Viele verschiedene Warengruppen kennzeichnen ein breites Sortiment.",
+          "learningObjective": "Sortimentstiefe erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:0613b47d29",
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:53a939f1de"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-09",
+            "card-lf06-bq-10"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Informationsquellen sind unternehmensextern? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Internet und Suchmaschinen"
+            },
+            {
+              "id": "B",
+              "text": "Warenwirtschaftssystem"
+            },
+            {
+              "id": "C",
+              "text": "Fachmessen und Ausstellungen"
+            },
+            {
+              "id": "D",
+              "text": "Bezugsquellendatei"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Externe Quellen liegen außerhalb des Unternehmens, zum Beispiel Internet, Adressverzeichnisse, Messen, Vertreter und Fachzeitschriften.",
+          "learningObjective": "Externe Informationsquellen nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:1c47fb9797"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Beispiele gehören zu den ökonomischen Kriterien der Lieferantenauswahl? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Günstiger Preis"
+            },
+            {
+              "id": "B",
+              "text": "Umweltzertifikat"
+            },
+            {
+              "id": "C",
+              "text": "Rabatte"
+            },
+            {
+              "id": "D",
+              "text": "Lieferzeit"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Ökonomische Kriterien betreffen das günstige Einkaufen: Preis, Rabatte und Lieferzeit. Das Umweltzertifikat ist ein ökologisches Kriterium.",
+          "learningObjective": "Ökonomische Kriterien erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:909ae51dba"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugsquellen-ermitteln-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Warum müssen Informationen über Bezugsquellen laufend gesammelt und aktualisiert werden? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Märkte und Produkte ändern sich ständig."
+            },
+            {
+              "id": "B",
+              "text": "Lieferanten dürfen nur einmal im Jahr gewechselt werden."
+            },
+            {
+              "id": "C",
+              "text": "Informationen zu Ware, Beschaffungsmarkt und Lieferanten veralten."
+            },
+            {
+              "id": "D",
+              "text": "Eine Bezugsquelle ist ein Kunde, der Waren bestellt."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Märkte, Produkte und Lieferanten verändern sich. Eine Bezugsquelle ist ein Lieferant, bei dem Waren beschafft werden können.",
+          "learningObjective": "Bedeutung aktueller Bezugsquelleninformationen begründen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:0acf910896",
+            "quiz-10-ehp-lf06-bezugsquellen-ermitteln:baef5329da"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bq-01",
+            "card-lf06-bq-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "anfrage",
+      "title": "Anfrage",
+      "id": "quiz-10-ehp-lf06-anfrage",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "anfrage"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche rechtliche Bedeutung hat eine Anfrage?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sie ist eine verbindliche Bestellung."
+            },
+            {
+              "id": "B",
+              "text": "Sie ist unverbindlich und verpflichtet nicht zum Kauf."
+            },
+            {
+              "id": "C",
+              "text": "Der Lieferer muss auf jeden Fall ein Angebot abgeben."
+            },
+            {
+              "id": "D",
+              "text": "Durch sie kommt ein Kaufvertrag zustande."
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Die Anfrage ist unverbindlich. Sie verpflichtet weder den Anfragenden zum Kauf noch den Lieferer zu einem Angebot.",
+          "learningObjective": "Rechtliche Wirkung der Anfrage erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:605a0e2efd"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Form muss eine Anfrage haben?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Nur Brief mit Unterschrift"
+            },
+            {
+              "id": "B",
+              "text": "Nur schriftlich per E-Mail"
+            },
+            {
+              "id": "C",
+              "text": "Keine bestimmte Form, sie ist formfrei"
+            },
+            {
+              "id": "D",
+              "text": "Nur persönlich im Geschäft"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Eine Anfrage kann schriftlich, mündlich, elektronisch oder telefonisch erfolgen.",
+          "learningObjective": "Formfreiheit der Anfrage kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:526ffd8b5b"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welches Beispiel ist eine allgemeine Anfrage?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Bitte um Katalog und Preisliste"
+            },
+            {
+              "id": "B",
+              "text": "Anfrage nach 100 Paar Laufschuhen mit Preis und Lieferzeit"
+            },
+            {
+              "id": "C",
+              "text": "Anfrage nach Güte, Menge und Zahlungsbedingungen eines Artikels"
+            },
+            {
+              "id": "D",
+              "text": "Bestellung von 100 Paar Laufschuhen"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Die allgemeine Anfrage bittet um Katalog, Preisliste, Muster oder einen Vertreterbesuch. Fragen zu bestimmten Waren gehören zur bestimmten Anfrage.",
+          "learningObjective": "Allgemeine und bestimmte Anfrage unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:95559570e5",
+            "quiz-10-ehp-lf06-anfrage:57340785c5",
+            "quiz-10-ehp-lf06-anfrage:4c5770c0d9",
+            "quiz-10-ehp-lf06-anfrage:a6222b63e8"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-05",
+            "card-lf06-af-06",
+            "card-lf06-af-07",
+            "card-lf06-af-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wann stellt ein Kaufmann eine bestimmte Anfrage?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Wenn er einen Vertreterbesuch vereinbaren möchte"
+            },
+            {
+              "id": "B",
+              "text": "Wenn er sich einen Überblick über neue Lieferanten verschaffen will"
+            },
+            {
+              "id": "C",
+              "text": "Wenn er nur eine Preisliste benötigt"
+            },
+            {
+              "id": "D",
+              "text": "Wenn der Bedarf konkret ist und er nach Güte, Menge, Preis und Bedingungen fragt"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Die bestimmte Anfrage richtet sich auf bestimmte Waren, zum Beispiel 100 Paar Laufschuhe, und fragt gezielt nach Konditionen.",
+          "learningObjective": "Einsatz der bestimmten Anfrage begründen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:a6222b63e8",
+            "quiz-10-ehp-lf06-anfrage:752ae965ca"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-08",
+            "card-lf06-af-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zur Anfrage sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sie bahnt die Geschäftsbeziehung an."
+            },
+            {
+              "id": "B",
+              "text": "Sie verpflichtet zur Abnahme der Ware."
+            },
+            {
+              "id": "C",
+              "text": "Sie kann bei beliebig vielen Lieferanten gestellt werden."
+            },
+            {
+              "id": "D",
+              "text": "Sie muss immer schriftlich erfolgen."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Die Anfrage ist unverbindlich und formfrei. Man kann bei beliebig vielen Lieferanten anfragen, um Angebote zu vergleichen.",
+          "learningObjective": "Eigenschaften der Anfrage erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:4f2344ad88",
+            "quiz-10-ehp-lf06-anfrage:605a0e2efd",
+            "quiz-10-ehp-lf06-anfrage:40441ffb41"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-02",
+            "card-lf06-af-03",
+            "card-lf06-af-10"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Angaben können Gegenstand einer bestimmten Anfrage sein? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Güte der Ware"
+            },
+            {
+              "id": "B",
+              "text": "Zahlungsbedingungen"
+            },
+            {
+              "id": "C",
+              "text": "Das Jahresergebnis des Lieferanten"
+            },
+            {
+              "id": "D",
+              "text": "Lieferbedingungen"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B",
+            "D"
+          ],
+          "explanation": "Bei der bestimmten Anfrage werden Güte, Menge, Preis sowie Liefer- und Zahlungsbedingungen erfragt.",
+          "learningObjective": "Inhalte der bestimmten Anfrage nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:a6222b63e8"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-anfrage-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Bestandteile gehören zu einer Anfrage nach DIN 5008? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Datum"
+            },
+            {
+              "id": "B",
+              "text": "Rechnungsnummer"
+            },
+            {
+              "id": "C",
+              "text": "Anrede"
+            },
+            {
+              "id": "D",
+              "text": "Zahlungsaufforderung"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Zur Anfrage gehören Briefkopf, Empfängeranschrift, Datum, Betreff, Anrede, Anfragetext, Grußformel und Unterschrift.",
+          "learningObjective": "Bestandteile eines Geschäftsbriefs nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-anfrage:9805e633c3"
+          ],
+          "sourceCardIds": [
+            "card-lf06-af-11"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "angebot",
+      "title": "Angebot",
+      "id": "quiz-10-ehp-lf06-angebot",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "angebot"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-angebot-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Maßnahme ist rechtlich kein Angebot, sondern eine Anpreisung?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ein verbindlicher Angebotsbrief an einen bestimmten Händler"
+            },
+            {
+              "id": "B",
+              "text": "Eine Schaufensterauslage mit Preisschild"
+            },
+            {
+              "id": "C",
+              "text": "Eine mündliche Offerte gegenüber einem bestimmten Kunden"
+            },
+            {
+              "id": "D",
+              "text": "Ein persönliches Angebot per E-Mail an einen Stammkunden"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Anzeigen, Kataloge, Preislisten und Schaufensterauslagen richten sich an die Allgemeinheit und sind unverbindliche Anpreisungen.",
+          "learningObjective": "Angebot und Anpreisung abgrenzen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:80a4c6ed4d",
+            "quiz-10-ehp-lf06-angebot:bc2cdbf2ab"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-01",
+            "card-lf06-an-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie lange ist der Anbieter an einen Angebotsbrief ohne Fristangabe gebunden?",
+          "options": [
+            {
+              "id": "A",
+              "text": "24 Stunden"
+            },
+            {
+              "id": "B",
+              "text": "Nur so lange, wie das Gespräch dauert"
+            },
+            {
+              "id": "C",
+              "text": "Etwa eine Woche"
+            },
+            {
+              "id": "D",
+              "text": "Einen Monat"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Schriftliche Angebote werden mit Zugang bindend. Bei einem Brief beträgt die Bindungsfrist gewöhnlich etwa eine Woche.",
+          "learningObjective": "Bindungsfrist bei Angebotsbriefen kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:1dbfd7ffaf"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie lange ist der Anbieter an ein Angebot per E-Mail ohne Fristangabe gebunden?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Etwa 24 Stunden"
+            },
+            {
+              "id": "B",
+              "text": "Etwa eine Woche"
+            },
+            {
+              "id": "C",
+              "text": "Bis Monatsende"
+            },
+            {
+              "id": "D",
+              "text": "Unbegrenzt"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Bei E-Mail oder Fax ist die Zustellung schneller, daher beträgt die Annahmefrist etwa 24 Stunden.",
+          "learningObjective": "Bindungsfrist bei E-Mail kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:bc5f170a9d"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-06"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was bedeutet die Klausel „Preise freibleibend“?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Das gesamte Angebot ist unverbindlich."
+            },
+            {
+              "id": "B",
+              "text": "Die Menge ist unverbindlich."
+            },
+            {
+              "id": "C",
+              "text": "Die Lieferzeit ist unverbindlich."
+            },
+            {
+              "id": "D",
+              "text": "Der Preis ist unverbindlich."
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "„Preise freibleibend“ ist eine Freizeichnungsklausel, die nur den Preis unverbindlich macht. „Ohne Gewähr“ macht das ganze Angebot unverbindlich.",
+          "learningObjective": "Freizeichnungsklausel deuten.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:9cb703605b",
+            "quiz-10-ehp-lf06-angebot:6d61a8bf03"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-08",
+            "card-lf06-an-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "In welchen Fällen erlischt die Bindung an ein Angebot? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Empfänger lehnt das Angebot ab."
+            },
+            {
+              "id": "B",
+              "text": "Die Bestellung geht rechtzeitig ein."
+            },
+            {
+              "id": "C",
+              "text": "Die Bestellung trifft zu spät beim Lieferer ein."
+            },
+            {
+              "id": "D",
+              "text": "Die Bestellung entspricht dem Angebot."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Die Bindung erlischt bei Ablehnung, verspäteter oder abweichender Bestellung und bei rechtzeitigem Widerruf des Anbieters.",
+          "learningObjective": "Erlöschen der Angebotsbindung erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:9e9929125a"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-10"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Ein Lieferer sendet einem Kaufmann ohne bestehende Geschäftsbeziehung unbestellte Ware. Welche Aussagen sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Das Schweigen gilt als Annahme."
+            },
+            {
+              "id": "B",
+              "text": "Die Ware muss aufbewahrt werden."
+            },
+            {
+              "id": "C",
+              "text": "Die Ware muss nicht zurückgesendet werden."
+            },
+            {
+              "id": "D",
+              "text": "Der Kaufmann muss die Ware bezahlen."
+            }
+          ],
+          "correctIds": [
+            "B",
+            "C"
+          ],
+          "explanation": "Ohne Geschäftsbeziehung gilt Schweigen als Ablehnung. Der Empfänger muss die Ware nur aufbewahren, nicht zurücksenden.",
+          "learningObjective": "Umgang mit unbestellter Ware beurteilen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:2296e5f2dc"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-12"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebot-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zum Angebot sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es ist eine verbindliche Willenserklärung."
+            },
+            {
+              "id": "B",
+              "text": "Es richtet sich an die Allgemeinheit."
+            },
+            {
+              "id": "C",
+              "text": "Es ist formfrei."
+            },
+            {
+              "id": "D",
+              "text": "Freizeichnungsklauseln können die Verbindlichkeit ganz oder teilweise ausschließen."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Das Angebot ist verbindlich und formfrei, richtet sich aber an eine bestimmte Person. Freizeichnungsklauseln können die Bindung einschränken.",
+          "learningObjective": "Wesen des Angebots beschreiben.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebot:80a4c6ed4d",
+            "quiz-10-ehp-lf06-angebot:5c23af54e9",
+            "quiz-10-ehp-lf06-angebot:9cb703605b"
+          ],
+          "sourceCardIds": [
+            "card-lf06-an-01",
+            "card-lf06-an-03",
+            "card-lf06-an-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "angebotsinhalte",
+      "title": "Angebotsinhalte",
+      "id": "quiz-10-ehp-lf06-angebotsinhalte",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "angebotsinhalte"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Im Angebot fehlen Angaben zur Güte der Ware. Welche Ware muss geliefert werden?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ware bester Güte"
+            },
+            {
+              "id": "B",
+              "text": "Ware mittlerer Art und Güte"
+            },
+            {
+              "id": "C",
+              "text": "Ware schlechtester Güte"
+            },
+            {
+              "id": "D",
+              "text": "Ware, die der Käufer später bestimmt"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Nach § 243 BGB ist Ware mittlerer Art und Güte zu liefern, wenn nichts anderes vereinbart wurde.",
+          "learningObjective": "Gesetzliche Regelung zur Güte kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:ae8b0350c1"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was ist ein Skonto?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ein sofortiger Abzug vom Listenpreis"
+            },
+            {
+              "id": "B",
+              "text": "Eine nachträgliche Gutschrift am Jahresende"
+            },
+            {
+              "id": "C",
+              "text": "Ein Nachlass für den Kauf großer Mengen"
+            },
+            {
+              "id": "D",
+              "text": "Ein Nachlass bei Zahlung innerhalb einer bestimmten Frist"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Skonto ist ein Preisnachlass für schnelle Zahlung, zum Beispiel 3 % bei Zahlung innerhalb von 10 Tagen.",
+          "learningObjective": "Skonto definieren.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:7adac982e4"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was ist ein Bonus?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ein nachträglicher Nachlass, zum Beispiel am Jahresende bei Erreichen eines Mindestumsatzes"
+            },
+            {
+              "id": "B",
+              "text": "Ein sofortiger Abzug vom Listenpreis"
+            },
+            {
+              "id": "C",
+              "text": "Ein Nachlass für Zahlung innerhalb von 10 Tagen"
+            },
+            {
+              "id": "D",
+              "text": "Eine kostenlose Zugabe zur bestellten Ware"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Ein Bonus wird nachträglich als Gutschrift gewährt. Rabatt wird sofort abgezogen, Skonto bei schneller Zahlung.",
+          "learningObjective": "Bonus von Rabatt und Skonto unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:bb2c9314d1",
+            "quiz-10-ehp-lf06-angebotsinhalte:9316b56f2f",
+            "quiz-10-ehp-lf06-angebotsinhalte:7adac982e4"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-04",
+            "card-lf06-ai-06",
+            "card-lf06-ai-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wer trägt die Beförderungskosten bei der Vereinbarung „frei Haus“?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Käufer trägt sämtliche Kosten."
+            },
+            {
+              "id": "B",
+              "text": "Der Käufer trägt nur die Fracht."
+            },
+            {
+              "id": "C",
+              "text": "Der Verkäufer trägt sämtliche Beförderungskosten."
+            },
+            {
+              "id": "D",
+              "text": "Der Verkäufer trägt nur die Anfuhr."
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Bei „frei Haus“ oder „frei Lager“ übernimmt der Verkäufer alle Beförderungskosten.",
+          "learningObjective": "Lieferbedingung „frei Haus“ anwenden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:7e7c9a2745"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-13"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Bei welchen Vereinbarungen trägt der Käufer sämtliche Beförderungskosten? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "ab Werk"
+            },
+            {
+              "id": "B",
+              "text": "frei Haus"
+            },
+            {
+              "id": "C",
+              "text": "ab Lager"
+            },
+            {
+              "id": "D",
+              "text": "frei Lager"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "„Ab Werk“, „ab Lager“ und „ab Fabrik“ bedeuten, dass der Käufer alle Beförderungskosten trägt. „Frei Haus“ und „frei Lager“ übernimmt der Verkäufer.",
+          "learningObjective": "Lieferklauseln unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:9ad9fde262",
+            "quiz-10-ehp-lf06-angebotsinhalte:7e7c9a2745"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-10",
+            "card-lf06-ai-13"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Gründe für einen Rabatt gibt es? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Abnahme größerer Mengen"
+            },
+            {
+              "id": "B",
+              "text": "Zahlung innerhalb einer bestimmten Frist"
+            },
+            {
+              "id": "C",
+              "text": "Treue von Stammkunden"
+            },
+            {
+              "id": "D",
+              "text": "Einführung eines neuen Produkts"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Rabatt wird zum Beispiel für Mengen, Stammkunden oder Produkteinführungen gewährt. Ein Nachlass für schnelle Zahlung ist dagegen Skonto.",
+          "learningObjective": "Rabattgründe nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:bb2c9314d1",
+            "quiz-10-ehp-lf06-angebotsinhalte:470a9097af"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-04",
+            "card-lf06-ai-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-angebotsinhalte-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zur Vereinbarung „unfrei“ bzw. „ab hier“ sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sie entspricht der gesetzlichen Regelung."
+            },
+            {
+              "id": "B",
+              "text": "Der Käufer trägt alle Kosten außer der Anfuhr zum Versandort."
+            },
+            {
+              "id": "C",
+              "text": "Der Verkäufer trägt alle Beförderungskosten."
+            },
+            {
+              "id": "D",
+              "text": "Der Verkäufer übernimmt zusätzlich die Fracht."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B"
+          ],
+          "explanation": "Nach § 269 BGB sind Warenschulden Holschulden. Gesetzlich trägt der Käufer die Beförderungskosten ohne die Anfuhr zum Versandort.",
+          "learningObjective": "Gesetzliche Regelung der Versandkosten kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-angebotsinhalte:f8cd0fa5c1",
+            "quiz-10-ehp-lf06-angebotsinhalte:8765da78fc"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ai-08",
+            "card-lf06-ai-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "bezugskalkulation",
+      "title": "Bezugskalkulation",
+      "id": "quiz-10-ehp-lf06-bezugskalkulation",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "bezugskalkulation"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie lautet das richtige Schema der Bezugskalkulation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "LEP − Liefererskonto = BEP − Liefererrabatt = ZEP + Bezugskosten = Bezugspreis"
+            },
+            {
+              "id": "B",
+              "text": "LEP − Liefererrabatt = ZEP − Liefererskonto = BEP + Bezugskosten = Bezugspreis"
+            },
+            {
+              "id": "C",
+              "text": "LEP + Bezugskosten − Liefererrabatt = ZEP − Liefererskonto = Bezugspreis"
+            },
+            {
+              "id": "D",
+              "text": "LEP − Liefererrabatt = BEP + Bezugskosten − Liefererskonto = Bezugspreis"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Vom Listeneinkaufspreis wird zuerst der Rabatt abgezogen (Zieleinkaufspreis), dann das Skonto (Bareinkaufspreis). Danach kommen die Bezugskosten hinzu.",
+          "learningObjective": "Kalkulationsschema in die richtige Reihenfolge bringen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:7424e26502"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "LEP 500,00 €, Rabatt 20 %, Skonto 3 %, Transportkosten 25,00 €. Wie hoch ist der Bezugspreis?",
+          "options": [
+            {
+              "id": "A",
+              "text": "388,00 €"
+            },
+            {
+              "id": "B",
+              "text": "400,00 €"
+            },
+            {
+              "id": "C",
+              "text": "413,00 €"
+            },
+            {
+              "id": "D",
+              "text": "425,00 €"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "500,00 − 100,00 = 400,00 € (ZEP); 400,00 − 12,00 = 388,00 € (BEP); 388,00 + 25,00 = 413,00 € Bezugspreis.",
+          "learningObjective": "Bezugspreis berechnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:799eb8d503",
+            "quiz-10-ehp-lf06-bezugskalkulation:7424e26502"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-02",
+            "card-lf06-bk-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "LEP 800,00 €, Rabatt 10 %, Skonto 2 %, Bezugskosten 40,00 €. Wie hoch ist der Bezugspreis?",
+          "options": [
+            {
+              "id": "A",
+              "text": "745,60 €"
+            },
+            {
+              "id": "B",
+              "text": "744,00 €"
+            },
+            {
+              "id": "C",
+              "text": "760,00 €"
+            },
+            {
+              "id": "D",
+              "text": "705,60 €"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "800,00 − 80,00 = 720,00 € (ZEP); Skonto 2 % von 720,00 = 14,40 € → BEP 705,60 €; + 40,00 € = 745,60 € Bezugspreis.",
+          "learningObjective": "Bezugspreis mit Rabatt, Skonto und Bezugskosten berechnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:7424e26502"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wird die Umsatzsteuer in die Bezugskalkulation einbezogen?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Ja, immer"
+            },
+            {
+              "id": "B",
+              "text": "Ja, aber nur 7 %"
+            },
+            {
+              "id": "C",
+              "text": "Nur bei Lieferung ins Ausland"
+            },
+            {
+              "id": "D",
+              "text": "Nein, es wird mit Nettowerten gerechnet"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Die Umsatzsteuer gehört nicht zum Bezugspreis. In der Bezugskalkulation werden jeweils Nettowerte angesetzt.",
+          "learningObjective": "Umsatzsteuer in der Kalkulation einordnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:799eb8d503"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Positionen gehören zu den Bezugskosten? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Fracht"
+            },
+            {
+              "id": "B",
+              "text": "Liefererrabatt"
+            },
+            {
+              "id": "C",
+              "text": "Verpackung"
+            },
+            {
+              "id": "D",
+              "text": "Liefererskonto"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Bezugskosten sind Kosten für Transport und Verpackung. Rabatt und Skonto sind Preisnachlässe.",
+          "learningObjective": "Bezugskosten erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:bb9c4d6c9a"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zum Bezugspreis sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Er ist der Preis, den der Käufer nach Abzug der Nachlässe inklusive Bezugskosten tatsächlich bezahlt."
+            },
+            {
+              "id": "B",
+              "text": "Er wird auch Einstandspreis genannt."
+            },
+            {
+              "id": "C",
+              "text": "Er ist die Grundlage des quantitativen Angebotsvergleichs."
+            },
+            {
+              "id": "D",
+              "text": "Er enthält die Umsatzsteuer."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B",
+            "C"
+          ],
+          "explanation": "Bezugspreis und Einstandspreis sind dasselbe. Er wird ohne Umsatzsteuer berechnet und bildet die Grundlage für den quantitativen Angebotsvergleich.",
+          "learningObjective": "Begriff Bezugspreis erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:c29e59dbd7",
+            "quiz-10-ehp-lf06-bezugskalkulation:799eb8d503"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-01",
+            "card-lf06-bk-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bezugskalkulation-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Warum genügt der Vergleich der Listenpreise nicht? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Die Rabatte unterscheiden sich je Lieferer."
+            },
+            {
+              "id": "B",
+              "text": "Skonto und Bezugskosten unterscheiden sich je Lieferer."
+            },
+            {
+              "id": "C",
+              "text": "Listenpreise sind bei allen Lieferern gleich."
+            },
+            {
+              "id": "D",
+              "text": "Erst der Bezugspreis macht die Angebote vergleichbar."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B",
+            "D"
+          ],
+          "explanation": "Rabatt, Skonto und Bezugskosten unterscheiden sich je Angebot. Erst der Bezugspreis macht sie vergleichbar.",
+          "learningObjective": "Notwendigkeit der Bezugskalkulation begründen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bezugskalkulation:7c423a8ade"
+          ],
+          "sourceCardIds": [
+            "card-lf06-bk-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "qualitativer-angebotsvergleich",
+      "title": "Angebotsvergleich",
+      "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [
+        "Qualitativer Angebotsvergleich"
+      ],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "qualitativer-angebotsvergleich"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welches Kriterium ist quantitativ?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Umweltzertifikat"
+            },
+            {
+              "id": "B",
+              "text": "Lieferzeit in Tagen"
+            },
+            {
+              "id": "C",
+              "text": "Kulanz bei Reklamationen"
+            },
+            {
+              "id": "D",
+              "text": "Bio-Material"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Quantitative Kriterien sind messbar, zum Beispiel Preis, Rabatt, Skonto, Transportkosten und Lieferzeit.",
+          "learningObjective": "Quantitative Kriterien erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:88deee7835",
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:5fb2aa4e62"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-01",
+            "card-lf06-qa-03"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welches Kriterium ist qualitativ?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Skonto"
+            },
+            {
+              "id": "B",
+              "text": "Transportkosten"
+            },
+            {
+              "id": "C",
+              "text": "Serviceleistungen und Kulanz"
+            },
+            {
+              "id": "D",
+              "text": "Rabatt"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Qualitative Kriterien lassen sich nicht direkt in Zahlen messen, zum Beispiel Service, Qualität, Umweltzertifikat und Arbeitsbedingungen.",
+          "learningObjective": "Qualitative Kriterien erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:1fc9c02584",
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:9d8c404f22"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-02",
+            "card-lf06-qa-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Kriterien: Einstandspreis 50, Umwelt 35, Service 15. Müller: 2/4/3 Punkte, Huber: 5/1/3, Berger: 4/2/2. Welches Angebot erhält den Zuschlag?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Huber mit 330 Punkten"
+            },
+            {
+              "id": "B",
+              "text": "Berger mit 300 Punkten"
+            },
+            {
+              "id": "C",
+              "text": "Müller mit 285 Punkten"
+            },
+            {
+              "id": "D",
+              "text": "Müller mit 330 Punkten"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Müller: 100 + 140 + 45 = 285. Huber: 250 + 35 + 45 = 330. Berger: 200 + 70 + 30 = 300. Die höchste Punktzahl hat Huber.",
+          "learningObjective": "Nutzwertanalyse berechnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:a701d2b495"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wie viel muss die Summe aller Gewichtungsfaktoren in der Nutzwertanalyse ergeben?",
+          "options": [
+            {
+              "id": "A",
+              "text": "50"
+            },
+            {
+              "id": "B",
+              "text": "10"
+            },
+            {
+              "id": "C",
+              "text": "1.000"
+            },
+            {
+              "id": "D",
+              "text": "100"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Die Gewichtung wird auf insgesamt 100 verteilt. Punkte werden von 1 (schlecht erfüllt) bis 5 (sehr gut erfüllt) vergeben.",
+          "learningObjective": "Regeln der Gewichtung kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:a701d2b495"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zur Nutzwertanalyse sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Die Kriterien werden nach ihrer Bedeutung gewichtet."
+            },
+            {
+              "id": "B",
+              "text": "Pro Kriterium werden 1 bis 5 Punkte vergeben, 5 bedeutet sehr gut erfüllt."
+            },
+            {
+              "id": "C",
+              "text": "Das Angebot mit der niedrigsten Punktzahl wird gewählt."
+            },
+            {
+              "id": "D",
+              "text": "Die Gewichtung ist beliebig, die Summe ist unwichtig."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B"
+          ],
+          "explanation": "Nach Festlegung und Gewichtung der Kriterien werden Punkte vergeben, mit dem Faktor multipliziert und summiert. Gewählt wird die höchste Punktzahl.",
+          "learningObjective": "Ablauf der Nutzwertanalyse beschreiben.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:a701d2b495"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Das Leitbild eines Unternehmens betont bestimmte Anforderungen an Lieferanten. Welche sind qualitative Kriterien? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sichere Arbeitsbedingungen"
+            },
+            {
+              "id": "B",
+              "text": "Schadstoffgeprüfte Textilien (Umweltschutz)"
+            },
+            {
+              "id": "C",
+              "text": "Höhe des Rabatts"
+            },
+            {
+              "id": "D",
+              "text": "Umfangreiche Serviceleistungen"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B",
+            "D"
+          ],
+          "explanation": "Arbeitsbedingungen, Umweltschutz und Service sind qualitative Kriterien. Die Rabatthöhe ist ein quantitatives Kriterium.",
+          "learningObjective": "Qualitative Kriterien aus einem Leitbild ableiten.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:9d8c404f22"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-qualitativer-angebotsvergleich-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Ein Angebot nennt: Listenpreis 10,99 €, Treuerabatt 8 %, 3 % Skonto, 100 % Bio-Baumwolle, Gütesiegel für Qualitäts-, Umwelt- und Sozialstandards. Was ist qualitativ? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "100 % Bio-Baumwolle"
+            },
+            {
+              "id": "B",
+              "text": "Treuerabatt von 8 %"
+            },
+            {
+              "id": "C",
+              "text": "Gütesiegel für Qualitäts-, Umwelt- und Sozialstandards"
+            },
+            {
+              "id": "D",
+              "text": "Skonto von 3 %"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Material und Gütesiegel beschreiben Eigenschaften, die nicht in Zahlen messbar sind. Rabatt und Skonto sind quantitativ.",
+          "learningObjective": "Qualitative und quantitative Angaben im Angebot unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:5fb2aa4e62",
+            "quiz-10-ehp-lf06-qualitativer-angebotsvergleich:9d8c404f22"
+          ],
+          "sourceCardIds": [
+            "card-lf06-qa-03",
+            "card-lf06-qa-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "bestellung-und-bestellungsannahme",
+      "title": "Bestellung und Bestellungsannahme",
+      "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [
+        "Bestellung"
+      ],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "bestellung-und-bestellungsannahme"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche rechtliche Wirkung hat eine Bestellung?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sie ist eine unverbindliche Anfrage."
+            },
+            {
+              "id": "B",
+              "text": "Sie ist eine Anpreisung."
+            },
+            {
+              "id": "C",
+              "text": "Sie ist eine verbindliche Willenserklärung des Käufers."
+            },
+            {
+              "id": "D",
+              "text": "Sie ist ein bloßes Informationsschreiben."
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Die Bestellung ist eine Willenserklärung des Käufers, eine bestimmte Ware zu bestimmten Bedingungen zu kaufen. Bestellungen sind grundsätzlich verbindlich.",
+          "learningObjective": "Rechtliche Wirkung der Bestellung erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:fef8ba4177"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Wann ist der Widerruf einer Bestellung wirksam?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Wenn er spätestens gleichzeitig mit der Bestellung beim Verkäufer eingeht"
+            },
+            {
+              "id": "B",
+              "text": "Jederzeit bis zur Lieferung"
+            },
+            {
+              "id": "C",
+              "text": "Innerhalb von 14 Tagen nach der Lieferung"
+            },
+            {
+              "id": "D",
+              "text": "Ein Widerruf ist nie möglich."
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Der Widerruf muss rechtzeitig sein, also spätestens gleichzeitig mit der Bestellung beim Verkäufer eingehen.",
+          "learningObjective": "Widerruf der Bestellung beurteilen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:da1d50bc9d"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-06"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Ein Lieferer macht am Vormittag ein Angebot per E-Mail. Der Händler bestellt am Abend desselben Tages per E-Mail unverändert. Was gilt?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es kommt kein Vertrag zustande, weil E-Mails nur eine Stunde gelten."
+            },
+            {
+              "id": "B",
+              "text": "Es kommt kein Vertrag zustande, weil die Bestellung schriftlich erfolgen muss."
+            },
+            {
+              "id": "C",
+              "text": "Der Vertrag kommt nur mit Bestellungsannahme zustande."
+            },
+            {
+              "id": "D",
+              "text": "Es kommt ein Kaufvertrag zustande, weil die Bestellung rechtzeitig und unverändert erfolgt ist."
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Bei E-Mail beträgt die Annahmefrist etwa 24 Stunden. Antrag (Angebot) und Annahme (Bestellung) stimmen überein.",
+          "learningObjective": "Zustandekommen des Kaufvertrags prüfen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:fef8ba4177",
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:2b52e7cd63"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-04",
+            "card-lf06-be-05"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Ein Händler bestellt ohne vorausgegangenes Angebot. Wann kommt der Kaufvertrag zustande?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Sofort mit der Bestellung"
+            },
+            {
+              "id": "B",
+              "text": "Erst durch die rechtzeitige Bestellungsannahme des Lieferanten"
+            },
+            {
+              "id": "C",
+              "text": "Gar nicht, die Bestellung ist wirkungslos"
+            },
+            {
+              "id": "D",
+              "text": "Erst mit der Zahlung"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Ohne Angebot ist die Bestellung nur ein Antrag. Der Vertrag kommt erst durch die Bestellungsannahme zustande.",
+          "learningObjective": "Notwendigkeit der Bestellungsannahme erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:89f32c83e4",
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:b54e30a202"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-07",
+            "card-lf06-be-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Angaben soll eine Bestellung enthalten? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Genaue Warenbezeichnung"
+            },
+            {
+              "id": "B",
+              "text": "Gewinnspanne des Käufers"
+            },
+            {
+              "id": "C",
+              "text": "Genaue Menge"
+            },
+            {
+              "id": "D",
+              "text": "Zahlungsbedingungen"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Eine Bestellung enthält Warenbezeichnung, Menge, Preis und Preisabzüge sowie Liefer- und Zahlungsbedingungen.",
+          "learningObjective": "Inhalt einer Bestellung nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:6bea6ae57f"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-01"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "In welchen Fällen kommt der Kaufvertrag erst durch die Bestellungsannahme zustande? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Die Bestellung erfolgte ohne vorausgegangenes Angebot."
+            },
+            {
+              "id": "B",
+              "text": "Die Bestellung entspricht unverändert einem verbindlichen Angebot."
+            },
+            {
+              "id": "C",
+              "text": "Das Angebot war freibleibend."
+            },
+            {
+              "id": "D",
+              "text": "Die Bestellung weicht vom Angebot ab."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Bei Bestellung ohne Angebot, nach freibleibendem Angebot oder bei abweichender Bestellung bedarf es der Bestellungsannahme.",
+          "learningObjective": "Fälle der Bestellungsannahme unterscheiden.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:b54e30a202",
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:23aeb4bf05",
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:8e7d30dae9"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-09",
+            "card-lf06-be-10",
+            "card-lf06-be-11"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Wie kann ein Lieferant eine Bestellung annehmen? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Durch eine Bestellungsannahme (Auftragsbestätigung)"
+            },
+            {
+              "id": "B",
+              "text": "Durch sofortige Lieferung der Ware (schlüssiges Handeln)"
+            },
+            {
+              "id": "C",
+              "text": "Durch Schweigen in jedem Fall"
+            },
+            {
+              "id": "D",
+              "text": "Durch Ignorieren der Bestellung"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B"
+          ],
+          "explanation": "Die Bestellungsannahme ist formfrei. Sie kann ausdrücklich bestätigt werden oder durch sofortige Lieferung erfolgen.",
+          "learningObjective": "Formen der Bestellungsannahme kennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:89f32c83e4",
+            "quiz-10-ehp-lf06-bestellung-und-bestellungsannahme:ebbfe8f62d"
+          ],
+          "sourceCardIds": [
+            "card-lf06-be-07",
+            "card-lf06-be-08"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "kaufvertragsarten",
+      "title": "Kaufvertragsarten",
+      "id": "quiz-10-ehp-lf06-kaufvertragsarten",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "kaufvertragsarten"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Welche Aussage zum Gattungskauf ist richtig?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Es wird eine einmalige, nicht ersetzbare Sache gekauft."
+            },
+            {
+              "id": "B",
+              "text": "Es gilt immer die beste Qualität."
+            },
+            {
+              "id": "C",
+              "text": "Die Ware wird nur der Gattung nach bestimmt; ohne Regelung gilt mittlere Qualität."
+            },
+            {
+              "id": "D",
+              "text": "Die Ware darf nur gegen Vorkasse geliefert werden."
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Beim Gattungskauf wird vertretbare Ware nur der Gattung nach bestimmt. Fehlt eine Regelung, gilt mittlere Qualität.",
+          "learningObjective": "Gattungskauf erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:845e6a5807",
+            "quiz-10-ehp-lf06-kaufvertragsarten:7505a6aa16"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-05",
+            "card-lf06-kv-06"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Der Käufer darf die Ware zurückgeben, wenn sie ihm nicht gefällt. Meldet er sich innerhalb der Frist nicht, gilt der Kauf als vollzogen. Welche Kaufvertragsart liegt vor?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Kauf auf Probe"
+            },
+            {
+              "id": "B",
+              "text": "Kauf zur Probe"
+            },
+            {
+              "id": "C",
+              "text": "Kauf nach Probe"
+            },
+            {
+              "id": "D",
+              "text": "Bestimmungskauf"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Beim Kauf auf Probe gilt der Vertrag erst, wenn die Ware gefällt. Schweigen innerhalb der Frist gilt als Kauf.",
+          "learningObjective": "Kauf auf Probe erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:8b442f81f3",
+            "quiz-10-ehp-lf06-kaufvertragsarten:9f41473254",
+            "quiz-10-ehp-lf06-kaufvertragsarten:58adde204c"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-07",
+            "card-lf06-kv-08",
+            "card-lf06-kv-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Preis und Qualität sind für ein halbes Jahr vereinbart, Abnahmemenge und Liefertermine bleiben offen. Welche Vertragsart ist das?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Fixkauf"
+            },
+            {
+              "id": "B",
+              "text": "Teillieferungskauf"
+            },
+            {
+              "id": "C",
+              "text": "Kauf auf Abruf"
+            },
+            {
+              "id": "D",
+              "text": "Rahmenvertrag"
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Beim Rahmenvertrag werden Qualität, Konditionen und evtl. Preis für einen Zeitraum festgelegt, Menge und Termine bleiben offen.",
+          "learningObjective": "Rahmenvertrag erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:09bb51b760"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-16"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Eine Privatperson kauft als Verbraucher bei einem Unternehmer ein Fahrrad. Welche Kaufvertragsart liegt vor?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Handelskauf"
+            },
+            {
+              "id": "B",
+              "text": "Verbrauchsgüterkauf"
+            },
+            {
+              "id": "C",
+              "text": "Bürgerlicher Kauf"
+            },
+            {
+              "id": "D",
+              "text": "Kommissionskauf"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Der Verbrauchsgüterkauf ist der Kauf einer beweglichen Sache durch einen Verbraucher von einem Unternehmer. Es gelten besondere Verbraucherschutzvorschriften.",
+          "learningObjective": "Verbrauchsgüterkauf erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:c80bf3b30c",
+            "quiz-10-ehp-lf06-kaufvertragsarten:5fcc63620b",
+            "quiz-10-ehp-lf06-kaufvertragsarten:5879a09f15",
+            "quiz-10-ehp-lf06-kaufvertragsarten:d50aa14d68"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-01",
+            "card-lf06-kv-02",
+            "card-lf06-kv-03",
+            "card-lf06-kv-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Kaufvertragsarten richten sich nach der Lieferzeit? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Fixkauf"
+            },
+            {
+              "id": "B",
+              "text": "Barkauf"
+            },
+            {
+              "id": "C",
+              "text": "Terminkauf"
+            },
+            {
+              "id": "D",
+              "text": "Ratenkauf"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Nach der Lieferzeit unterscheidet man Sofortkauf, Terminkauf, Fixkauf, Teillieferungskauf, Kauf auf Abruf und Rahmenvertrag. Barkauf und Ratenkauf betreffen die Zahlung.",
+          "learningObjective": "Kaufverträge nach Lieferzeit zuordnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:11fab8ec27",
+            "quiz-10-ehp-lf06-kaufvertragsarten:3474a7431b",
+            "quiz-10-ehp-lf06-kaufvertragsarten:71b63c24da"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-11",
+            "card-lf06-kv-12",
+            "card-lf06-kv-13"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Kaufvertragsarten richten sich nach dem Zahlungszeitpunkt? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Barkauf"
+            },
+            {
+              "id": "B",
+              "text": "Terminkauf"
+            },
+            {
+              "id": "C",
+              "text": "Ratenkauf"
+            },
+            {
+              "id": "D",
+              "text": "Kommissionskauf"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Nach dem Zahlungszeitpunkt unterscheidet man Barkauf, Zielkauf, Ratenkauf, Kauf gegen Anzahlung und Kommissionskauf. Der Terminkauf richtet sich nach der Lieferzeit.",
+          "learningObjective": "Kaufverträge nach Zahlungszeitpunkt zuordnen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:bbf22d8b3a",
+            "quiz-10-ehp-lf06-kaufvertragsarten:f3d90bdb02",
+            "quiz-10-ehp-lf06-kaufvertragsarten:8137d37263"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-17",
+            "card-lf06-kv-19",
+            "card-lf06-kv-21"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kaufvertragsarten-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zu Teillieferungskauf und Kauf auf Abruf sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Beim Teillieferungskauf sind Teilmengen und Termine im Vertrag festgelegt."
+            },
+            {
+              "id": "B",
+              "text": "Beim Kauf auf Abruf bestimmt der Käufer Teilmengen und Termine."
+            },
+            {
+              "id": "C",
+              "text": "Beim Teillieferungskauf bestimmt der Käufer die Termine später."
+            },
+            {
+              "id": "D",
+              "text": "Beim Kauf auf Abruf sind alle Teilmengen im Vertrag fest."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B"
+          ],
+          "explanation": "Beim Teillieferungskauf stehen Teilmengen und Termine fest, beim Kauf auf Abruf bestimmt der Käufer sie nachträglich.",
+          "learningObjective": "Teillieferungskauf und Kauf auf Abruf abgrenzen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kaufvertragsarten:5aae9ac8c6",
+            "quiz-10-ehp-lf06-kaufvertragsarten:7ea66d47e9"
+          ],
+          "sourceCardIds": [
+            "card-lf06-kv-14",
+            "card-lf06-kv-15"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "gradeId": "10",
+      "subjectId": "ehp",
+      "fieldId": "lf06",
+      "flashcardTopicId": "kooperationen-im-einzelhandel",
+      "title": "Kooperationen im Einzelhandel",
+      "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel",
+      "subjectName": "Einzelhandelsprozesse (EHP)",
+      "fieldName": "Lernfeld 06: Waren beschaffen",
+      "aliases": [],
+      "materialVersion": "2026-12-16.1",
+      "materialReferences": [
+        {
+          "file": "public/flashcards.json",
+          "gradeId": "10",
+          "subjectId": "ehp",
+          "fieldId": "lf06",
+          "topicId": "kooperationen-im-einzelhandel"
+        }
+      ],
+      "reviewNotes": [],
+      "questions": [
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-001",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was versteht man unter einer Kooperation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Die Verschmelzung zweier Unternehmen zu einem Unternehmen"
+            },
+            {
+              "id": "B",
+              "text": "Die vertragliche Zusammenarbeit rechtlich und wirtschaftlich selbstständig bleibender Unternehmen"
+            },
+            {
+              "id": "C",
+              "text": "Die Übernahme eines Konkurrenten"
+            },
+            {
+              "id": "D",
+              "text": "Die Auflösung eines Unternehmens"
+            }
+          ],
+          "correctIds": [
+            "B"
+          ],
+          "explanation": "Bei einer Kooperation bleiben die Unternehmen selbstständig und arbeiten vertraglich zusammen, um wettbewerbsfähiger zu werden.",
+          "learningObjective": "Kooperation definieren.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:6368fd62dc"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-01"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-002",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was kennzeichnet eine horizontale Kooperation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Zusammenarbeit unterschiedlicher Wirtschaftsstufen"
+            },
+            {
+              "id": "B",
+              "text": "Zusammenarbeit unterschiedlicher Branchen und Stufen"
+            },
+            {
+              "id": "C",
+              "text": "Zusammenarbeit auf gleicher Wirtschaftsstufe in derselben Branche"
+            },
+            {
+              "id": "D",
+              "text": "Zusammenarbeit nur zwischen Herstellern und Kunden"
+            }
+          ],
+          "correctIds": [
+            "C"
+          ],
+          "explanation": "Horizontal bedeutet: gleiche Wirtschaftsstufe und Branche, zum Beispiel Einzelhändler untereinander.",
+          "learningObjective": "Horizontale Kooperation erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:d962f087a0"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-02"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-003",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was kennzeichnet eine vertikale Kooperation?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Zusammenarbeit unterschiedlicher Stufen, zum Beispiel Einzelhandel und Großhandel"
+            },
+            {
+              "id": "B",
+              "text": "Zusammenarbeit gleicher Stufen derselben Branche"
+            },
+            {
+              "id": "C",
+              "text": "Zusammenarbeit von Unternehmen unterschiedlicher Branchen und Stufen"
+            },
+            {
+              "id": "D",
+              "text": "Zusammenarbeit nur innerhalb eines Unternehmens"
+            }
+          ],
+          "correctIds": [
+            "A"
+          ],
+          "explanation": "Vertikal bedeutet: Unternehmen unterschiedlicher Wirtschaftsstufen, zum Beispiel Einzelhandel und Großhandel oder Hersteller, kooperieren.",
+          "learningObjective": "Vertikale Kooperation erkennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:8aa0984f8d",
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:e851b95fd9"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-03",
+            "card-lf06-ko-04"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-004",
+          "revision": 1,
+          "mode": "single",
+          "question": "Was versteht man unter Rack Jobbing?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Händler verkauft unter der Marke eines Franchisegebers."
+            },
+            {
+              "id": "B",
+              "text": "Ein Hersteller zahlt dem Händler eine Franchisegebühr."
+            },
+            {
+              "id": "C",
+              "text": "Der Einzelhändler trägt das gesamte Absatzrisiko."
+            },
+            {
+              "id": "D",
+              "text": "Großhändler oder Hersteller mieten Regalflächen im Einzelhandel; der Händler erhält eine Provision und trägt kein Absatzrisiko."
+            }
+          ],
+          "correctIds": [
+            "D"
+          ],
+          "explanation": "Beim Rack Jobbing (Regalgroßhandel) verkauft der Großhändler oder Hersteller selbst auf gemieteter Regalfläche. Der Einzelhändler erhält eine Provision.",
+          "learningObjective": "Rack Jobbing erklären.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:6858be8694"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-10"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-005",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zum Franchising sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Der Franchisenehmer zahlt eine Gebühr und eine Umsatzprovision."
+            },
+            {
+              "id": "B",
+              "text": "Der Franchisegeber übernimmt die Werbung."
+            },
+            {
+              "id": "C",
+              "text": "Der Franchisenehmer verkauft unter seiner eigenen Marke."
+            },
+            {
+              "id": "D",
+              "text": "Es besteht keine vertragliche Bindung."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "B"
+          ],
+          "explanation": "Beim Franchising verkauft der Franchisenehmer vertraglich unter Namen und Warenzeichen des Franchisegebers, der Werbung und Know-how liefert.",
+          "learningObjective": "Franchising beschreiben.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:b128bfe536",
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:95886c4114",
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:5f78c1a4b2"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-05",
+            "card-lf06-ko-06",
+            "card-lf06-ko-07"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-006",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Aussagen zum Vertragshändler sind richtig? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Er verkauft im eigenen Namen und auf eigene Rechnung."
+            },
+            {
+              "id": "B",
+              "text": "Er zahlt Gebühren wie beim Franchising."
+            },
+            {
+              "id": "C",
+              "text": "Er verkauft nach der Konzeption eines Herstellers."
+            },
+            {
+              "id": "D",
+              "text": "Er erhält meist Gebietsschutz (Exklusivvertrieb)."
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C",
+            "D"
+          ],
+          "explanation": "Vertragshändler binden sich lockerer als Franchisenehmer und zahlen keine Gebühren an den Hersteller.",
+          "learningObjective": "Vertragshändler beschreiben.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:04bfa7e4fc",
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:e96e6f3f93"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-08",
+            "card-lf06-ko-09"
+          ],
+          "origin": "prepared",
+          "reviewStatus": "awaiting_teacher_review",
+          "sources": []
+        },
+        {
+          "id": "quiz-10-ehp-lf06-kooperationen-im-einzelhandel-007",
+          "revision": 1,
+          "mode": "multiple",
+          "question": "Welche Ziele verfolgen Einzelhändler mit einer Kooperation? Wähle alle richtigen Antworten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Marktbehauptung des mittelständischen Einzelhandels"
+            },
+            {
+              "id": "B",
+              "text": "Höhere Einkaufspreise"
+            },
+            {
+              "id": "C",
+              "text": "Günstigere Einkaufskonditionen"
+            },
+            {
+              "id": "D",
+              "text": "Aufgabe der rechtlichen Selbstständigkeit"
+            }
+          ],
+          "correctIds": [
+            "A",
+            "C"
+          ],
+          "explanation": "Kooperationen sollen den mittelständischen Einzelhandel am Markt behaupten und günstigere Einkaufskonditionen ermöglichen. Die Unternehmen bleiben selbstständig.",
+          "learningObjective": "Ziele von Kooperationen nennen.",
+          "conceptIds": [
+            "quiz-10-ehp-lf06-kooperationen-im-einzelhandel:6368fd62dc"
+          ],
+          "sourceCardIds": [
+            "card-lf06-ko-01"
           ],
           "origin": "prepared",
           "reviewStatus": "awaiting_teacher_review",

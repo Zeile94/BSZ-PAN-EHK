@@ -3632,6 +3632,10 @@ const unread = Object.fromEntries(
 
 const pending = new Set();
 
+// Anfragen, bei denen keine Schreibanzeige im Chat erscheinen soll
+// (zum Beispiel die nächste Quizfrage; dort zeigt der Aufgabenkasten den Ladekreis).
+const silentPending = new Set();
+
 const pendingStatus = Object.fromEntries(
   Object.keys(profiles).map(id => [id, ""])
 );
@@ -6202,7 +6206,10 @@ function renderMessages(person) {
   }
 
   if (
-    (pending.has(person) || autoGreetingTimers.has(person)) &&
+    (
+      (pending.has(person) && !silentPending.has(person)) ||
+      autoGreetingTimers.has(person)
+    ) &&
     !messages.some(item => item.isStreaming)
   ) {
     const status = pendingStatus[person];
@@ -9354,6 +9361,9 @@ async function requestLearning(
 
   lastLearningTopic = topic;
   pending.add(person);
+
+  if (continuesQuiz) silentPending.add(person);
+
   renderMessages(person);
   updateComposer();
 
@@ -9568,6 +9578,7 @@ async function requestLearning(
     return false;
   } finally {
     clearTimeout(timer);
+    silentPending.delete(person);
 
     if (conversationEpoch[person] !== epoch) return false;
 
