@@ -26,6 +26,7 @@ import {
 
 import quizHandler from "./api/quiz.js";
 import flashcardsHandler from "./api/flashcards.js";
+import quizTopicsHandler from "./api/quiz-topics.js";
 
 
 const app = express();
@@ -3673,6 +3674,7 @@ ${materialHint}
  */
 app.post("/api/quiz", quizHandler);
 app.post("/api/flashcards", flashcardsHandler);
+app.get("/api/quiz-topics", quizTopicsHandler);
 
 
 function storedCardContext(vocabulary = false) {

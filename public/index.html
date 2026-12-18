@@ -1618,6 +1618,59 @@ button:disabled {
 .learning-dialog select { background-image: none; }
 .learning-dialog .learning-actions { margin-top: 20px; }
 
+.learning-section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  transition: opacity 0.2s ease;
+}
+
+.learning-section > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.learning-section > legend + * { clear: both; }
+
+.learning-section.is-inactive {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.learning-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 20px;
+  color: var(--dim);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.learning-or::before,
+.learning-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--learning-border);
+}
+
+.learning-hint {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.learning-dialog #learningCustomTopic { margin-top: 12px; }
+
 .learning-dialog-feedback {
   margin: 12px 0;
   padding: 12px;
@@ -3367,59 +3420,67 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
 
     <div id="learningDialogFeedback" class="learning-dialog-feedback" role="status" hidden></div>
 
-    <div id="learningGradeRow">
-      <label for="learningGrade">Jahrgangsstufe</label>
+    <fieldset id="learningPresetSection" class="learning-section">
+      <legend id="learningPresetLegend">Vorgefertigte Lernkarten</legend>
 
-      <select id="learningGrade" required>
-        <option value="" disabled selected>Jahrgangsstufe auswählen …</option>
-      </select>
-    </div>
+      <div id="learningGradeRow">
+        <label for="learningGrade">Jahrgangsstufe</label>
 
-    <div id="learningSubjectRow" hidden>
-      <label for="learningSubject">Fach</label>
-
-      <select id="learningSubject" required>
-        <option value="" disabled selected>Fach auswählen …</option>
-      </select>
-    </div>
-
-    <div id="learningFieldRow" hidden>
-      <label for="learningField">Lernfeld</label>
-
-      <select id="learningField" required>
-        <option value="" disabled selected>Lernfeld auswählen …</option>
-      </select>
-    </div>
-
-    <div id="learningTopicRow" hidden>
-      <label for="learningTopicSelect">Thema</label>
-
-      <select id="learningTopicSelect" hidden>
-        <option value="" disabled selected>Thema auswählen …</option>
-      </select>
-
-      <div id="learningCardDirectionPicker" class="vocabulary-language-picker" hidden>
-        <div class="vocabulary-language-column">
-          <span>Eingabe</span>
-          <div id="learningCardInputFlags" class="vocabulary-flag-row" role="group" aria-label="Eingabesprache"></div>
-        </div>
-
-        <div class="vocabulary-language-column">
-          <span>Ausgabe</span>
-          <div id="learningCardOutputFlags" class="vocabulary-flag-row" role="group" aria-label="Ausgabesprache"></div>
-        </div>
-
-        <div id="learningCardDirectionStatus" class="vocabulary-language-status" role="status"></div>
+        <select id="learningGrade" required>
+          <option value="" disabled selected>Jahrgangsstufe auswählen …</option>
+        </select>
       </div>
 
-      <input id="learningTopic" type="text" maxlength="500" hidden placeholder="Thema eingeben …" autocomplete="off" />
-    </div>
+      <div id="learningSubjectRow" hidden>
+        <label for="learningSubject">Fach</label>
 
-    <div id="learningQuizTopicRow" hidden>
-      <label for="learningQuizTopic">Thema</label>
+        <select id="learningSubject" required>
+          <option value="" disabled selected>Fach auswählen …</option>
+        </select>
+      </div>
 
-      <input id="learningQuizTopic" type="text" maxlength="500" placeholder="Thema eingeben …" autocomplete="off" />
-    </div>
+      <div id="learningFieldRow" hidden>
+        <label for="learningField">Lernfeld</label>
+
+        <select id="learningField" required>
+          <option value="" disabled selected>Lernfeld auswählen …</option>
+        </select>
+      </div>
+
+      <div id="learningTopicRow" hidden>
+        <label for="learningTopicSelect">Thema</label>
+
+        <select id="learningTopicSelect" hidden>
+          <option value="" disabled selected>Thema auswählen …</option>
+        </select>
+
+        <div id="learningCardDirectionPicker" class="vocabulary-language-picker" hidden>
+          <div class="vocabulary-language-column">
+            <span>Eingabe</span>
+            <div id="learningCardInputFlags" class="vocabulary-flag-row" role="group" aria-label="Eingabesprache"></div>
+          </div>
+
+          <div class="vocabulary-language-column">
+            <span>Ausgabe</span>
+            <div id="learningCardOutputFlags" class="vocabulary-flag-row" role="group" aria-label="Ausgabesprache"></div>
+          </div>
+
+          <div id="learningCardDirectionStatus" class="vocabulary-language-status" role="status"></div>
+        </div>
+
+        <input id="learningTopic" type="text" maxlength="500" hidden placeholder="Thema eingeben …" autocomplete="off" />
+      </div>
+    </fieldset>
+
+    <div class="learning-or" role="separator" aria-label="oder"><span>oder</span></div>
+
+    <fieldset id="learningCustomSection" class="learning-section">
+      <legend id="learningCustomLegend">Eigene Lernkarten</legend>
+
+      <input id="learningCustomTopic" type="text" maxlength="500" placeholder="Eigenes Thema für Lernkarten eingeben" aria-label="Eigenes Thema für Lernkarten eingeben" autocomplete="off" />
+
+      <p id="learningCustomHint" class="learning-hint"></p>
+    </fieldset>
 
     <div class="learning-actions">
       <button id="learningCancel" class="learning-button" type="button">Abbrechen</button>
@@ -6154,6 +6215,7 @@ function renderMessages(person) {
             {
               topic: message.learningRetry.topic,
               count: message.learningRetry.count,
+              custom: message.learningRetry.custom === true,
               feedback: message.text
             }
           );
@@ -9376,7 +9438,7 @@ async function requestLearning(
      * keine künstlichen Wartezeiten. Der Aufgabenkasten zeigt stattdessen
      * den Ladekreis (state.loadingNext).
      */
-    if (mode === "quiz" && !continuesQuiz) {
+    if (mode === "quiz" && !continuesQuiz && !options.quizPool) {
       const label = await learningLabel(mode, topic);
 
       if (conversationEpoch[person] !== epoch) return false;
@@ -9410,7 +9472,7 @@ async function requestLearning(
       quizResult = await loadQuizData(person, topic, {
         allowGeneration: true,
         signal: controller.signal,
-        pool: quizPoolOf(options.currentQuizMessage)
+        pool: options.quizPool || quizPoolOf(options.currentQuizMessage)
       });
 
       if (conversationEpoch[person] !== epoch) return false;
@@ -9423,7 +9485,8 @@ async function requestLearning(
         signal: controller.signal,
         body: JSON.stringify({
           topic,
-          count
+          count,
+          custom: options.custom === true
         })
       });
 
@@ -9457,7 +9520,9 @@ async function requestLearning(
     if (data.quiz) data.quiz.topic = topic;
 
     if (data.deck) {
-      data.deck.topic = topic;
+      if (!(options.custom === true && data.deck.topic)) {
+        data.deck.topic = topic;
+      }
 
       if (options.direction) {
         data.deck.direction = options.direction;
@@ -9558,7 +9623,8 @@ async function requestLearning(
         mode,
         topic,
         count,
-        code: error.code || ""
+        code: error.code || "",
+        custom: options.custom === true
       }
     };
 
@@ -9594,6 +9660,14 @@ async function requestLearning(
 
 let learningCardDirection = "de-en";
 let LEARNING_STRUCTURE = {};
+let QUIZ_STRUCTURE = {};
+let quizTopicIndex = new Map();
+
+function learningStructure() {
+  return learningDialogMode === "quiz"
+    ? QUIZ_STRUCTURE
+    : LEARNING_STRUCTURE;
+}
 let learningCatalogLoaded = false;
 
 function buildLearningCardDirectionPicker() {
@@ -9682,6 +9756,7 @@ function buildLearningCatalog(data, labels = {}) {
           .filter(topic => (topic.cards || []).length > 0)
           .map(topic => ({
             id: topic.id,
+            fieldId: field.id,
             title: topic.title,
             displayTitle:
               labels[
@@ -9765,11 +9840,85 @@ async function loadLearningCatalog(force = false) {
   }
 }
 
+/*
+ * Quiz: Es werden nur Themen angeboten, zu denen vorgefertigte
+ * Aufgaben im Quizpool liegen. Die Zuordnung zu den Themen der
+ * Lernkartendatei erfolgt über Jahrgang, Fach, Lernfeld und Themen-ID.
+ */
+async function loadQuizCatalog() {
+  try {
+    const response = await fetch("/api/quiz-topics", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Quizthemen nicht verfügbar");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data?.topics)) {
+      throw new Error("Ungültige Quizthemen");
+    }
+
+    const index = new Map();
+
+    for (const topic of data.topics) {
+      if (!topic?.id) continue;
+
+      index.set(
+        [
+          topic.gradeId,
+          topic.subjectId,
+          topic.fieldId,
+          topic.flashcardTopicId
+        ].join("|"),
+        topic.id
+      );
+    }
+
+    const structure = {};
+
+    for (const [gradeId, grade] of Object.entries(LEARNING_STRUCTURE)) {
+      const subjects = {};
+
+      for (const [subjectId, subject] of Object.entries(grade.subjects || {})) {
+        const fields = [];
+
+        for (const field of subject.fields || []) {
+          const topics = (field.topics || []).filter(topic =>
+            index.has([gradeId, subjectId, field.id, topic.id].join("|"))
+          );
+
+          if (topics.length) fields.push({ ...field, topics });
+        }
+
+        if (fields.length) subjects[subjectId] = { ...subject, fields };
+      }
+
+      if (Object.keys(subjects).length) {
+        structure[gradeId] = { ...grade, subjects };
+      }
+    }
+
+    quizTopicIndex = index;
+    QUIZ_STRUCTURE = structure;
+
+    return true;
+  } catch (error) {
+    console.error("Quiz-Katalog:", error);
+
+    quizTopicIndex = new Map();
+    QUIZ_STRUCTURE = {};
+
+    return false;
+  }
+}
+
 function resetLearningSelections() {
   $("learningSubjectRow").hidden = true;
   $("learningFieldRow").hidden = true;
   $("learningTopicRow").hidden = true;
-  $("learningQuizTopicRow").hidden = true;
 
   $("learningSubject").replaceChildren();
   $("learningField").replaceChildren();
@@ -9777,7 +9926,6 @@ function resetLearningSelections() {
   $("learningTopicSelect").hidden = true;
   $("learningTopic").value = "";
   $("learningTopic").hidden = true;
-  $("learningQuizTopic").value = "";
 
   const subjectPlaceholder = document.createElement("option");
   subjectPlaceholder.value = "";
@@ -9813,7 +9961,7 @@ function updateLearningGrades() {
   placeholder.selected = true;
   gradeSelect.appendChild(placeholder);
 
-  const availableGrades = Object.entries(LEARNING_STRUCTURE)
+  const availableGrades = Object.entries(learningStructure())
     .filter(([, grade]) =>
       Object.values(grade.subjects || {}).some(
         subject => subject.available === true
@@ -9831,7 +9979,7 @@ function updateLearningGrades() {
 
 function updateLearningSubjects() {
   const grade = $("learningGrade").value;
-  const structure = LEARNING_STRUCTURE[grade];
+  const structure = learningStructure()[grade];
 
   resetLearningSelections();
 
@@ -9870,7 +10018,7 @@ function subjectNeedsFieldSelection(subject, grade) {
 function updateLearningFields() {
   const grade = $("learningGrade").value;
   const subjectId = $("learningSubject").value;
-  const subject = LEARNING_STRUCTURE[grade]?.subjects[subjectId];
+  const subject = learningStructure()[grade]?.subjects[subjectId];
 
   $("learningFieldRow").hidden = true;
   $("learningTopicRow").hidden = true;
@@ -9918,7 +10066,7 @@ function updateLearningFields() {
 function updateLearningCardDirectionPicker() {
   const grade = $("learningGrade").value;
   const subjectId = $("learningSubject").value;
-  const subject = LEARNING_STRUCTURE[grade]?.subjects[subjectId];
+  const subject = learningStructure()[grade]?.subjects[subjectId];
   const directionPicker = $("learningCardDirectionPicker");
 
   if (!directionPicker) return;
@@ -9938,7 +10086,7 @@ function updateLearningTopics() {
   const grade = $("learningGrade").value;
   const subjectId = $("learningSubject").value;
   const fieldId = $("learningField").value;
-  const subject = LEARNING_STRUCTURE[grade]?.subjects[subjectId];
+  const subject = learningStructure()[grade]?.subjects[subjectId];
 
   $("learningTopicRow").hidden = true;
   $("learningTopicSelect").hidden = true;
@@ -9976,6 +10124,7 @@ function updateLearningTopics() {
       option.value = topic.id;
       option.textContent = topic.displayTitle || topic.title;
       option.dataset.title = topic.title;
+      option.dataset.fieldId = topic.fieldId || "";
       $("learningTopicSelect").appendChild(option);
     }
 
@@ -9990,6 +10139,51 @@ function updateLearningTopics() {
   $("learningTopicRow").hidden = true;
 }
 
+function setLearningPresetsDisabled(disabled) {
+  for (const id of [
+    "learningGrade",
+    "learningSubject",
+    "learningField",
+    "learningTopicSelect"
+  ]) {
+    $(id).disabled = disabled;
+  }
+
+  $("learningPresetSection").classList.toggle("is-inactive", disabled);
+}
+
+/*
+ * Vorgefertigte Auswahl und eigenes Thema schließen sich aus: Sobald ein
+ * eigenes Thema eingetippt ist, wird die Auswahl ausgegraut und ignoriert.
+ */
+function syncLearningSections() {
+  const custom = Boolean($("learningCustomTopic").value.trim());
+
+  setLearningPresetsDisabled(custom);
+}
+
+function applyLearningDialogTexts(mode) {
+  const quiz = mode === "quiz";
+  const placeholder = quiz
+    ? "Eigenes Thema für Quiz eingeben"
+    : "Eigenes Thema für Lernkarten eingeben";
+
+  $("learningPresetLegend").textContent = quiz
+    ? "Vorgefertigte Quizaufgaben"
+    : "Vorgefertigte Lernkarten";
+
+  $("learningCustomLegend").textContent = quiz
+    ? "Eigenes Quiz"
+    : "Eigene Lernkarten";
+
+  $("learningCustomTopic").placeholder = placeholder;
+  $("learningCustomTopic").setAttribute("aria-label", placeholder);
+
+  $("learningCustomHint").textContent = quiz
+    ? "Zu deinem Thema werden passende Aufgaben gesucht oder mit KI erstellt."
+    : "Passende vorhandene Lernkarten werden gesucht und bei Bedarf mit KI ergänzt (5 bis 9 Karten).";
+}
+
 async function openLearningDialog(mode, options = {}) {
   try {
     learningDialogMode = mode;
@@ -9998,11 +10192,19 @@ async function openLearningDialog(mode, options = {}) {
       ? "Quiz erstellen"
       : "Lernkarten erstellen";
 
+    applyLearningDialogTexts(mode);
+
     $("learningGrade").value = "";
     resetLearningSelections();
+    $("learningCustomTopic").value = "";
+    setLearningPresetsDisabled(false);
 
     const feedback = $("learningDialogFeedback");
-    const catalogLoaded = await loadLearningCatalog();
+    let catalogLoaded = await loadLearningCatalog();
+
+    if (catalogLoaded && mode === "quiz") {
+      catalogLoaded = await loadQuizCatalog();
+    }
 
     updateLearningGrades();
 
@@ -10010,39 +10212,24 @@ async function openLearningDialog(mode, options = {}) {
       ? typeof options.feedback === "string"
         ? options.feedback
         : ""
-      : "Die Lernkarten konnten gerade nicht geladen werden. Bitte später erneut versuchen.";
+      : mode === "quiz"
+        ? "Die vorgefertigten Quizthemen konnten gerade nicht geladen werden. Du kannst trotzdem ein eigenes Thema eingeben."
+        : "Die Lernkarten konnten gerade nicht geladen werden. Du kannst trotzdem ein eigenes Thema eingeben.";
 
     feedback.hidden = !feedback.textContent;
 
-    if (mode === "quiz") {
-      $("learningGradeRow")?.classList.add("hidden-element");
-      $("learningSubjectRow").hidden = true;
-      $("learningFieldRow").hidden = true;
-      $("learningTopicRow").hidden = true;
+    $("learningGradeRow")?.classList.remove("hidden-element");
 
-      $("learningGrade").required = false;
-      $("learningSubject").required = false;
-      $("learningField").required = false;
-      $("learningTopicSelect").required = false;
+    $("learningGrade").required = true;
+    $("learningSubject").required = true;
+    $("learningField").required = true;
+    $("learningTopicSelect").required = true;
 
-      const quizRow = $("learningQuizTopicRow");
-      const quizInput = $("learningQuizTopic");
-
-      if (quizRow) quizRow.hidden = false;
-
-      if (quizInput) {
-        quizInput.required = true;
-        quizInput.focus({ preventScroll: true });
-      }
-    } else {
-      $("learningGradeRow")?.classList.remove("hidden-element");
-
-      $("learningGrade").required = true;
-      $("learningSubject").required = true;
-      $("learningField").required = true;
-      $("learningTopicSelect").required = true;
-      $("learningQuizTopic").required = false;
+    if (options.custom && typeof options.topic === "string") {
+      $("learningCustomTopic").value = options.topic.slice(0, 500);
     }
+
+    syncLearningSections();
 
     stopRecording();
     blurActive();
@@ -10067,21 +10254,23 @@ function handleLearningTopicChange() {
 $("learningTopicSelect").addEventListener("change", handleLearningTopicChange);
 $("learningTopicSelect").addEventListener("input", handleLearningTopicChange);
 
+$("learningCustomTopic").addEventListener("input", syncLearningSections);
+
 $("learningCancel").addEventListener("click", () => learningDialog.close());
 
 $("learningForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  if (learningDialogMode === "quiz") {
-    const quizTopic = $("learningQuizTopic").value.trim();
+  const customTopic = $("learningCustomTopic").value.trim();
 
-    if (!quizTopic) {
-      $("learningQuizTopic").reportValidity();
-      return;
-    }
-
+  if (customTopic) {
     learningDialog.close();
-    requestLearning("quiz", quizTopic, 1);
+
+    if (learningDialogMode === "quiz") {
+      requestLearning("quiz", customTopic, 1, { custom: true });
+    } else {
+      requestLearning("flashcards", customTopic, 0, { custom: true });
+    }
 
     return;
   }
@@ -10089,7 +10278,7 @@ $("learningForm").addEventListener("submit", event => {
   const grade = $("learningGrade").value;
   const subjectId = $("learningSubject").value;
   const fieldId = $("learningField").value;
-  const subject = LEARNING_STRUCTURE[grade]?.subjects[subjectId];
+  const subject = learningStructure()[grade]?.subjects[subjectId];
 
   if (!grade || !subject || subject.available !== true) {
     $("learningGrade").reportValidity();
@@ -10119,6 +10308,30 @@ $("learningForm").addEventListener("submit", event => {
 
   if (!topicId || !topicTitle) {
     $("learningTopicSelect").reportValidity();
+    return;
+  }
+
+  if (learningDialogMode === "quiz") {
+    const topicFieldId =
+      selectedTopicOption?.dataset.fieldId ||
+      selectedField?.id ||
+      "";
+
+    const poolTopicId = quizTopicIndex.get(
+      [grade, subjectId, topicFieldId, topicId].join("|")
+    );
+
+    if (!poolTopicId) {
+      $("learningTopicSelect").reportValidity();
+      return;
+    }
+
+    learningDialog.close();
+
+    requestLearning("quiz", topicTitle, 1, {
+      quizPool: { topicId: poolTopicId, topicQuery: "" }
+    });
+
     return;
   }
 

@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 
 import { topicUnitLabel } from "../lib/material-units.js";
 
+import {
+  createCustomFlashcards,
+  LearningError
+} from "../lib/learning-materials.js";
+
 
 const filename = fileURLToPath(import.meta.url);
 const directory = path.dirname(filename);
@@ -15,7 +20,7 @@ let cacheTime = 0;
 const CACHE_MS = 60 * 1000;
 
 
-export const config = { maxDuration: 30 };
+export const config = { maxDuration: 120 };
 
 
 function normalize(value) {
@@ -129,6 +134,73 @@ function findTopic(data, requestedTopic) {
 }
 
 
+/*
+ * Alle vorhandenen Karten in einer flachen Liste für die Suche nach
+ * eigenen Themen. Jede Karte kennt ihr Thema und ihre Quellenangabe.
+ */
+function flattenCards(data) {
+  const cards = [];
+
+  for (const grade of data.grades || []) {
+    for (const subject of grade.subjects || []) {
+      for (const field of subject.fields || []) {
+        const topics = field.topics || [];
+
+        for (let index = 0; index < topics.length; index++) {
+          const topic = topics[index];
+          const label = sourceLabel(grade, subject, field, topic, index);
+
+          for (const card of topic.cards || []) {
+            const front = String(card.front || card.question || "").trim();
+            const back = String(card.back || card.answer || "").trim();
+
+            if (!front || !back) continue;
+
+            cards.push({
+              id: card.id || `${topic.id}-${cards.length + 1}`,
+              front,
+              back,
+              topicId: topic.id,
+              topicTitle: topic.title,
+              label
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return cards;
+}
+
+
+async function handleCustom(res, topic, data) {
+  try {
+    const result = await createCustomFlashcards({
+      requestedTopic: topic,
+      storedCards: flattenCards(data),
+      signal: AbortSignal.timeout(100000)
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    const known = error instanceof LearningError;
+
+    console.error(
+      "Eigene Lernkarten:",
+      known ? error.code : error?.name || "UNEXPECTED_ERROR"
+    );
+
+    return res.status(known ? error.status : 500).json({
+      error: known
+        ? error.message
+        : "Die Lernkarten konnten gerade nicht erstellt werden. Bitte später erneut versuchen.",
+      code: known ? error.code : "UNEXPECTED_ERROR"
+    });
+  }
+}
+
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
@@ -161,6 +233,13 @@ export default async function handler(req, res) {
 
   try {
     const data = await loadCards();
+
+
+    if (body?.custom === true) {
+      return await handleCustom(res, topic, data);
+    }
+
+
     const match = findTopic(data, topic);
     const found = match?.topic;
 
