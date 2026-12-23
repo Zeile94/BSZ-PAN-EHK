@@ -1735,7 +1735,7 @@ button:disabled {
   left: 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   height: 44px;
   visibility: hidden;
   pointer-events: none;
@@ -1745,6 +1745,8 @@ button:disabled {
 .wa-topbar-left { transition: opacity 180ms ease; }
 
 .chat-search-field {
+  display: flex;
+  align-items: center;
   opacity: 0;
   /* Zuerst ist nur der Kreis mit der Lupe zu sehen, dann rollt er sich aus. */
   clip-path: inset(0 calc(100% - 44px) 0 0 round 22px);
@@ -1768,6 +1770,10 @@ button:disabled {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
+}
+
+.chat-search-arrows,
+.chat-search-close {
   opacity: 0;
   transform: scale(0.6);
   transition: opacity 180ms ease, transform 260ms ease;
@@ -1795,7 +1801,7 @@ button:disabled {
 
 .wa-chat-topbar.is-searching .search-lens { transform: none; }
 
-.wa-chat-topbar.is-searching .chat-search-close {
+.wa-chat-topbar.is-searching :is(.chat-search-arrows, .chat-search-close) {
   opacity: 1;
   transform: none;
   transition-delay: 140ms;
@@ -1813,6 +1819,7 @@ html:not(.tablet-layout) .is-search-below :is(
   .chat-search-bar,
   .chat-search-field,
   .search-lens,
+  .chat-search-arrows,
   .chat-search-close
 ) { transition: none; }
 
@@ -1829,29 +1836,59 @@ html:not(.tablet-layout) .is-search-below :is(
   transition: opacity 140ms ease;
 }
 
-.chat-search-nav {
-  display: none;
-  flex: 1;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-  min-height: 40px;
+/* Während der Suche entfällt die untere Leiste, damit mehr vom Chat zu sehen ist. */
+.wa-composer.is-searching { display: none; }
+
+#chatWindowView:has(.wa-chat-topbar.is-searching) .scroll-bottom-btn {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
-.wa-composer.is-searching > * { display: none; }
-.wa-composer.is-searching > .chat-search-nav { display: flex; }
+/* Suchfeld im Chat: Eingabe, Trefferzahl und Löschkreuz nebeneinander. */
+.chat-search-field input {
+  position: static;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0 6px 0 44px;
+}
+
+.chat-search-field input:placeholder-shown { padding-right: 0; }
+
+.chat-search-count {
+  flex-shrink: 0;
+  color: var(--dim);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chat-search-count:not(:empty) { padding-right: 2px; }
+
+.chat-search-field .search-clear {
+  position: static;
+  flex: 0 0 36px;
+  width: 36px;
+}
+
+.chat-search-field .search-clear svg { margin: 12px 8px; }
+
+/* Auf sehr schmalen Handys braucht die Eingabe den Platz des Löschkreuzes. */
+@media (max-width: 350px) {
+  .chat-search-field .search-clear { display: none; }
+  .chat-search-count:not(:empty) { padding-right: 12px; }
+}
 
 .chat-search-arrows {
   display: flex;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface);
 }
 
 .chat-search-arrows button {
-  width: 48px;
-  height: 40px;
+  width: 37px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1859,19 +1896,9 @@ html:not(.tablet-layout) .is-search-below :is(
   cursor: pointer;
 }
 
-.chat-search-arrows button:focus-visible { outline-offset: -3px; border-radius: 20px; }
+.chat-search-arrows button:focus-visible { outline-offset: -3px; border-radius: 22px; }
 .chat-search-arrows button:disabled { opacity: 0.3; }
-.chat-search-arrows svg { display: block; width: 24px; height: 24px; margin: 8px auto; }
-
-.chat-search-count {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--dim);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+.chat-search-arrows svg { display: block; width: 22px; height: 22px; margin: 11px auto; }
 
 mark.chat-hit {
   margin: 0 -2px;
@@ -4053,10 +4080,24 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
 
           <input id="chatSearchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Im Chat suchen" aria-label="Im Chat suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
 
+          <span id="chatSearchCount" class="chat-search-count" aria-hidden="true"></span>
+
           <button id="chatSearchClear" class="search-clear" type="button" aria-label="Suchbegriff löschen" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
           </button>
         </div>
+
+        <div id="chatSearchNav" class="chat-search-arrows" role="group" aria-label="Suchergebnisse">
+          <button id="chatSearchOlder" type="button" aria-label="Älteres Ergebnis" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg>
+          </button>
+
+          <button id="chatSearchNewer" type="button" aria-label="Neueres Ergebnis" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+          </button>
+        </div>
+
+        <span id="chatSearchStatus" class="menu-status" role="status"></span>
 
         <button id="chatSearchClose" class="chat-search-close" type="button" aria-label="Suche schließen">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -4181,20 +4222,6 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
     </button>
 
     <span id="composerMenuStatus" class="menu-status" role="status"></span>
-  </div>
-
-  <div id="chatSearchNav" class="chat-search-nav" role="group" aria-label="Suchergebnisse">
-    <div class="chat-search-arrows">
-      <button id="chatSearchOlder" type="button" aria-label="Älteres Ergebnis" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg>
-      </button>
-
-      <button id="chatSearchNewer" type="button" aria-label="Neueres Ergebnis" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
-      </button>
-    </div>
-
-    <span id="chatSearchCount" class="chat-search-count" role="status"></span>
   </div>
 
   <input id="fileInput" class="hidden-element" type="file" accept="image/*,.pdf,.docx,.txt" />
@@ -6030,14 +6057,18 @@ function positionComposer(viewport, width, left, keyboardOpen) {
     composer.style.bottom = `${COMPOSER_BOTTOM_GAP}px`;
   }
 
-  if (!composer.hidden && contentVisible) {
+  // Während der Suche ist die Leiste ausgeblendet und hat keine Höhe.
+  if (!composer.hidden && composer.offsetHeight && contentVisible) {
     const phoneRect = phone.getBoundingClientRect();
     const composerRect = composer.getBoundingClientRect();
     const overlap = Math.max(0, phoneRect.bottom - composerRect.top);
 
     messagesDiv.style.setProperty("--composer-reserve", `${overlap + 12}px`);
   } else {
-    messagesDiv.style.setProperty("--composer-reserve", "12px");
+    messagesDiv.style.setProperty(
+      "--composer-reserve",
+      keyboardOpen ? "12px" : "max(12px, env(safe-area-inset-bottom, 0px))"
+    );
   }
 }
 
@@ -11576,6 +11607,7 @@ const chatSearchBar = $("chatSearchBar");
 const chatSearchInput = $("chatSearchInput");
 const chatSearchClear = $("chatSearchClear");
 const chatSearchCount = $("chatSearchCount");
+const chatSearchStatus = $("chatSearchStatus");
 const chatSearchOlder = $("chatSearchOlder");
 const chatSearchNewer = $("chatSearchNewer");
 
@@ -11781,10 +11813,13 @@ function paintChatSearchState() {
 
   if (!chatSearch.query.trim()) {
     chatSearchCount.textContent = "";
+    chatSearchStatus.textContent = "";
   } else if (!total) {
-    chatSearchCount.textContent = "Keine Ergebnisse";
+    chatSearchCount.textContent = "0";
+    chatSearchStatus.textContent = "Keine Ergebnisse";
   } else {
-    chatSearchCount.textContent =
+    chatSearchCount.textContent = `${position}/${total}`;
+    chatSearchStatus.textContent =
       `${position} von ${total} ${total === 1 ? "Ergebnis" : "Ergebnisse"}`;
   }
 }
@@ -11932,6 +11967,7 @@ function flySearchField(source, sourceView, target, targetView, duration) {
   flight.removeAttribute("role");
   flight.setAttribute("aria-hidden", "true");
   flight.setAttribute("inert", "");
+  flight.querySelector(".chat-search-count")?.remove();
   flight.querySelector("input").value = source.querySelector("input").value;
 
   for (const element of [flight, ...flight.querySelectorAll("[id]")]) {
