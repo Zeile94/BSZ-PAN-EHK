@@ -4866,23 +4866,48 @@ function loadProfile() {
   );
 }
 
+/* Durchsuchbarer Text einer Nachricht: nur Inhalte, keine Beschriftungen der App. */
+function searchableMessageText(message) {
+  const { quiz, quizState } = message;
+  const deck = message.flashcards || message.vocabulary;
+
+  if (quiz) {
+    return [
+      shortTopic(quiz.topic),
+      quiz.question,
+      ...(quiz.options || []).map(option => option.text),
+      quizState?.solved || quizState?.skipped ? quiz.explanation : ""
+    ].join("\n");
+  }
+
+  if (deck) {
+    return [
+      shortTopic(deck.topic),
+      ...(deck.cards || []).flatMap(card => [
+        card.question,
+        card.answer,
+        card.de,
+        card.en
+      ])
+    ].filter(Boolean).join("\n");
+  }
+
+  return message.text || message.caption || message.fileName || "";
+}
+
+/* Name, Aufgabe und Vorschauzeile der Chatpartner zählen bewusst nicht mit. */
 function applyChatListFilter() {
   const query = normalizeSearch(searchInput.value);
 
   for (const item of items.querySelectorAll(".wa-chat-item")) {
     const person = item.dataset.person;
-    const profile = profiles[person];
 
-    const value = normalizeSearch([
-      profile.name,
-      profile.role,
-      profile.desc,
-      // Ohne Sternchen, sonst fehlen Wörter mit teilweisem Fettdruck.
-      ...histories[person].map(message =>
-        (message.text || message.caption || message.fileName || "").replace(/\*/g, "")
-      ),
-      $("preview-" + person)?.textContent || ""
-    ].join(" "));
+    // Ohne Sternchen, sonst fehlen Wörter mit teilweisem Fettdruck.
+    const value = query
+      ? normalizeSearch(
+          histories[person].map(searchableMessageText).join("\n").replace(/\*/g, "")
+        )
+      : "";
 
     const allowed =
       validProfile(userProfile) &&
@@ -11678,7 +11703,11 @@ function collectSearchBlocks() {
     }
 
     current.nodes.push({ node, start: current.text.length });
-    current.text += node.data;
+
+    // Die feste Beschriftung in der Kopfzeile einer Karte ist kein Treffer.
+    current.text += node.parentElement.closest(".learning-topic")
+      ? node.data.replace(/^(?:Quiz|Lernkarten|Vokabeln)(?= ")/, label => "\0".repeat(label.length))
+      : node.data;
   }
 
   return blocks;
