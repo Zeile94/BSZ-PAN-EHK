@@ -6,12 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="CWE Chat" />
+<meta name="theme-color" id="themeColorMeta" />
 <title>CWE Chat</title>
 <link rel="preload" as="image" href="Startbildschirm.png" />
 <link rel="preload" as="image" href="Logo-sw.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 
+<script>
+/* Gewählten Modus vor dem ersten Anzeigen setzen, damit nichts aufblitzt. */
+try {
+  if (localStorage.getItem("cwe_theme_v1") === "light") {
+    document.documentElement.dataset.theme = "light";
+  }
+} catch {}
+</script>
 <style>
 :root {
   --header-extra-top: 24px;
@@ -36,6 +45,318 @@
   --learning-action-text: #111111;
   --learning-selected-bg: rgba(0, 122, 255, 0.12);
   --learning-selected-border: var(--blue);
+
+  /* Weitere Farben des Nachtmodus (Standard) */
+  --learning-action-active: #cfcfd2;
+  --ink-rgb: 255, 255, 255;
+  --hairline: #1c1c1e;
+  --surface: #1c1c1e;
+  --raised: #2c2c2e;
+  --card: #202222;
+  --card-line: #3c3c40;
+  --card-border: #1e2833;
+  --pill: #161616;
+  --track: #242426;
+  --remove-bg: #333338;
+  --thumb-bg: rgba(0, 0, 0, .18);
+  --scroll-track: #000000;
+  --correct-line: #a7a7ad;
+  --label: #dedee3;
+  --source-text: #c9c9d1;
+  --source-head: #b9b9c2;
+  --source-title: #9a9aa4;
+  --source-item: #c4c4ca;
+  --table-text: #e5e5ea;
+  --percent-text: #dddddf;
+  --icon-soft: #c6c6cc;
+  --restart-text: #d5d5da;
+  --citation: #9ccaff;
+  --link: #8fb8dd;
+  --link-hover: #a9c9e8;
+  --notice: #ffd59a;
+  --danger-text: #ff7068;
+  --focus-soft: #8dc5ff;
+  --veil: rgba(10, 10, 10, 0.55);
+  --backdrop: rgba(0, 0, 0, 0.76);
+  --menu: #3a3a3c;
+  --menu-shadow: rgba(0, 0, 0, .45);
+  --hit: rgba(190, 138, 60, .38);
+  --hit-active: #a87a35;
+  --hit-active-text: #ffffff;
+  --upload-track: #1f4a4c;
+  --upload-fill: #a8dcd9;
+  --gate-veil: rgba(0, 0, 0, 0.45);
+  --image-filter: none;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --theme-duration: 380ms;
+}
+
+/* Tagmodus: gleiche Oberfläche, helle Farben */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --chat: #f2f2f7;
+  --profile: #eef1f5;
+  --input: #ededf2;
+  --user: #cfe5ff;
+  --bot: #ffffff;
+  --text: #111114;
+  --dim: #66666c;
+  --ticks: #0a78d6;
+  --learning-border: #d1d1d8;
+  --learning-muted: #56565c;
+  --learning-action-bg: #1c1c1e;
+  --learning-action-text: #ffffff;
+  --learning-action-active: #48484a;
+  --ink-rgb: 0, 0, 0;
+  --hairline: #d9d9de;
+  --surface: #ededf2;
+  --raised: #e2e2e8;
+  --card: #f7f7fa;
+  --card-line: #d1d1d8;
+  --card-border: #d5dbe2;
+  --pill: #e2e2e8;
+  --track: #dcdce2;
+  --remove-bg: #ffffff;
+  --thumb-bg: rgba(0, 0, 0, .07);
+  --scroll-track: #e6e6eb;
+  --correct-line: #6e6e73;
+  --label: #3a3a3e;
+  --source-text: #48484d;
+  --source-head: #56565c;
+  --source-title: #66666c;
+  --source-item: #48484d;
+  --table-text: #242428;
+  --percent-text: #3a3a3e;
+  --icon-soft: #56565c;
+  --restart-text: #3a3a3e;
+  --citation: #0060c0;
+  --link: #0060c0;
+  --link-hover: #004a94;
+  --notice: #8a5200;
+  --danger-text: #c4271d;
+  --focus-soft: #007aff;
+  --veil: rgba(255, 255, 255, 0.6);
+  --backdrop: rgba(0, 0, 0, 0.4);
+  --menu: #dde1e8;
+  --menu-shadow: rgba(0, 0, 0, .2);
+  --hit: rgba(255, 190, 60, .42);
+  --hit-active: #f2a92c;
+  --hit-active-text: #111114;
+  --upload-track: #bfe0de;
+  --upload-fill: #14827c;
+  --gate-veil: rgba(0, 0, 0, 0.12);
+  --image-filter: invert(1);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2366666c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Weiße Grafiken (Schullogo, Startbild) im Tagmodus dunkel zeigen */
+.header-logo-group img,
+#splashGraphic,
+#tabletEmptyState img { filter: var(--image-filter); }
+
+/* Umschalter für Tag- und Nachtmodus */
+.wa-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.wa-search-row .wa-search-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-toggle {
+  position: relative;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 36px;
+  align-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+/* Pill Glide: Die vordere Kante läuft zuerst, die hintere zieht nach. */
+.theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  right: 33px;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #111114;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition:
+    left 230ms cubic-bezier(0.3, 0.7, 0.3, 1),
+    right 260ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+
+html[data-theme="light"] .theme-toggle-knob {
+  left: 33px;
+  right: 3px;
+  transition:
+    right 230ms cubic-bezier(0.3, 0.7, 0.3, 1),
+    left 260ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+
+.theme-toggle-knob svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 200ms ease 90ms;
+}
+
+.theme-toggle-sun { opacity: 0; }
+html[data-theme="light"] .theme-toggle-sun { opacity: 1; }
+html[data-theme="light"] .theme-toggle-moon { opacity: 0; }
+
+/* Weicher Übergang der gesamten Oberfläche: Die Farbwerte selbst laufen um.
+   Es liegt kein Standbild über der Seite, deshalb bleiben gedrehte Lernkarten
+   richtig stehen und der Schalter bleibt jederzeit bedienbar. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0a0a0a; }
+@property --chat { syntax: "<color>"; inherits: true; initial-value: #101010; }
+@property --profile { syntax: "<color>"; inherits: true; initial-value: #18222c; }
+@property --input { syntax: "<color>"; inherits: true; initial-value: #282828; }
+@property --user { syntax: "<color>"; inherits: true; initial-value: #04488f; }
+@property --bot { syntax: "<color>"; inherits: true; initial-value: #242625; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --dim { syntax: "<color>"; inherits: true; initial-value: #8e8e93; }
+@property --ticks { syntax: "<color>"; inherits: true; initial-value: #34b7f1; }
+@property --learning-border { syntax: "<color>"; inherits: true; initial-value: #363638; }
+@property --learning-muted { syntax: "<color>"; inherits: true; initial-value: #b8b8bd; }
+@property --learning-action-bg { syntax: "<color>"; inherits: true; initial-value: #ededed; }
+@property --learning-action-text { syntax: "<color>"; inherits: true; initial-value: #111111; }
+@property --learning-action-active { syntax: "<color>"; inherits: true; initial-value: #cfcfd2; }
+@property --ink-rgb { syntax: "<number>#"; inherits: true; initial-value: 255, 255, 255; }
+@property --hairline { syntax: "<color>"; inherits: true; initial-value: #1c1c1e; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #1c1c1e; }
+@property --raised { syntax: "<color>"; inherits: true; initial-value: #2c2c2e; }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #202222; }
+@property --card-line { syntax: "<color>"; inherits: true; initial-value: #3c3c40; }
+@property --card-border { syntax: "<color>"; inherits: true; initial-value: #1e2833; }
+@property --pill { syntax: "<color>"; inherits: true; initial-value: #161616; }
+@property --track { syntax: "<color>"; inherits: true; initial-value: #242426; }
+@property --remove-bg { syntax: "<color>"; inherits: true; initial-value: #333338; }
+@property --thumb-bg { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, .18); }
+@property --scroll-track { syntax: "<color>"; inherits: true; initial-value: #000000; }
+@property --correct-line { syntax: "<color>"; inherits: true; initial-value: #a7a7ad; }
+@property --label { syntax: "<color>"; inherits: true; initial-value: #dedee3; }
+@property --source-text { syntax: "<color>"; inherits: true; initial-value: #c9c9d1; }
+@property --source-head { syntax: "<color>"; inherits: true; initial-value: #b9b9c2; }
+@property --source-title { syntax: "<color>"; inherits: true; initial-value: #9a9aa4; }
+@property --source-item { syntax: "<color>"; inherits: true; initial-value: #c4c4ca; }
+@property --table-text { syntax: "<color>"; inherits: true; initial-value: #e5e5ea; }
+@property --percent-text { syntax: "<color>"; inherits: true; initial-value: #dddddf; }
+@property --icon-soft { syntax: "<color>"; inherits: true; initial-value: #c6c6cc; }
+@property --restart-text { syntax: "<color>"; inherits: true; initial-value: #d5d5da; }
+@property --citation { syntax: "<color>"; inherits: true; initial-value: #9ccaff; }
+@property --link { syntax: "<color>"; inherits: true; initial-value: #8fb8dd; }
+@property --link-hover { syntax: "<color>"; inherits: true; initial-value: #a9c9e8; }
+@property --notice { syntax: "<color>"; inherits: true; initial-value: #ffd59a; }
+@property --danger-text { syntax: "<color>"; inherits: true; initial-value: #ff7068; }
+@property --focus-soft { syntax: "<color>"; inherits: true; initial-value: #8dc5ff; }
+@property --veil { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 10, 0.55); }
+@property --backdrop { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.76); }
+@property --menu { syntax: "<color>"; inherits: true; initial-value: #3a3a3c; }
+@property --menu-shadow { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, .45); }
+@property --hit { syntax: "<color>"; inherits: true; initial-value: rgba(190, 138, 60, .38); }
+@property --hit-active { syntax: "<color>"; inherits: true; initial-value: #a87a35; }
+@property --hit-active-text { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --upload-track { syntax: "<color>"; inherits: true; initial-value: #1f4a4c; }
+@property --upload-fill { syntax: "<color>"; inherits: true; initial-value: #a8dcd9; }
+@property --gate-veil { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.45); }
+
+html.theme-fade {
+  transition:
+    --bg var(--theme-duration) ease-in-out,
+    --chat var(--theme-duration) ease-in-out,
+    --profile var(--theme-duration) ease-in-out,
+    --input var(--theme-duration) ease-in-out,
+    --user var(--theme-duration) ease-in-out,
+    --bot var(--theme-duration) ease-in-out,
+    --text var(--theme-duration) ease-in-out,
+    --dim var(--theme-duration) ease-in-out,
+    --ticks var(--theme-duration) ease-in-out,
+    --learning-border var(--theme-duration) ease-in-out,
+    --learning-muted var(--theme-duration) ease-in-out,
+    --learning-action-bg var(--theme-duration) ease-in-out,
+    --learning-action-text var(--theme-duration) ease-in-out,
+    --learning-action-active var(--theme-duration) ease-in-out,
+    --ink-rgb var(--theme-duration) ease-in-out,
+    --hairline var(--theme-duration) ease-in-out,
+    --surface var(--theme-duration) ease-in-out,
+    --raised var(--theme-duration) ease-in-out,
+    --card var(--theme-duration) ease-in-out,
+    --card-line var(--theme-duration) ease-in-out,
+    --card-border var(--theme-duration) ease-in-out,
+    --pill var(--theme-duration) ease-in-out,
+    --track var(--theme-duration) ease-in-out,
+    --remove-bg var(--theme-duration) ease-in-out,
+    --thumb-bg var(--theme-duration) ease-in-out,
+    --scroll-track var(--theme-duration) ease-in-out,
+    --correct-line var(--theme-duration) ease-in-out,
+    --label var(--theme-duration) ease-in-out,
+    --source-text var(--theme-duration) ease-in-out,
+    --source-head var(--theme-duration) ease-in-out,
+    --source-title var(--theme-duration) ease-in-out,
+    --source-item var(--theme-duration) ease-in-out,
+    --table-text var(--theme-duration) ease-in-out,
+    --percent-text var(--theme-duration) ease-in-out,
+    --icon-soft var(--theme-duration) ease-in-out,
+    --restart-text var(--theme-duration) ease-in-out,
+    --citation var(--theme-duration) ease-in-out,
+    --link var(--theme-duration) ease-in-out,
+    --link-hover var(--theme-duration) ease-in-out,
+    --notice var(--theme-duration) ease-in-out,
+    --danger-text var(--theme-duration) ease-in-out,
+    --focus-soft var(--theme-duration) ease-in-out,
+    --veil var(--theme-duration) ease-in-out,
+    --backdrop var(--theme-duration) ease-in-out,
+    --menu var(--theme-duration) ease-in-out,
+    --menu-shadow var(--theme-duration) ease-in-out,
+    --hit var(--theme-duration) ease-in-out,
+    --hit-active var(--theme-duration) ease-in-out,
+    --hit-active-text var(--theme-duration) ease-in-out,
+    --upload-track var(--theme-duration) ease-in-out,
+    --upload-fill var(--theme-duration) ease-in-out,
+    --gate-veil var(--theme-duration) ease-in-out;
+}
+
+/* Eigene Farbanimationen würden sonst sichtbar nachhinken. */
+html.theme-fade .wa-chat-item,
+html.theme-fade .wa-chat-item::before { transition: none !important; }
+
+html.theme-fade .header-logo-group img,
+html.theme-fade #splashGraphic,
+html.theme-fade #tabletEmptyState img { transition: filter var(--theme-duration) ease-in-out; }
+
+/* Als App auf dem iPhone ist die Schrift der Statusleiste immer weiß.
+   Im Tagmodus bleibt sie durch einen dunklen Verlauf lesbar. */
+@media (display-mode: standalone) {
+  html[data-theme="light"] body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1500;
+    height: env(safe-area-inset-top, 0px);
+    background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0));
+    pointer-events: none;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -227,7 +548,7 @@ select:focus-visible {
   display: block;
   width: 32px;
   height: 32px;
-  fill: #ffffff;
+  fill: var(--text);
 }
 
 .wa-search-box {
@@ -236,7 +557,7 @@ select:focus-visible {
   gap: 8px;
   padding: 8px 12px;
   border-radius: 10px;
-  background: #1c1c1e;
+  background: var(--surface);
 }
 
 .wa-search-box svg {
@@ -272,7 +593,7 @@ select:focus-visible {
   gap: 12px;
   padding: 12px 16px;
   border: none;
-  border-bottom: 0.5px solid #1c1c1e;
+  border-bottom: 0.5px solid var(--hairline);
   background: transparent;
   color: var(--text);
   text-align: left;
@@ -281,7 +602,7 @@ select:focus-visible {
 }
 
 .wa-chat-item.selected-tap,
-.wa-chat-item:active { background: #2c2c2e; }
+.wa-chat-item:active { background: var(--raised); }
 
 .avatar-wrap {
   width: 54px;
@@ -294,7 +615,7 @@ select:focus-visible {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: #2c2c2e;
+  background: var(--raised);
 }
 
 .info {
@@ -366,7 +687,7 @@ select:focus-visible {
   justify-content: space-between;
   gap: 10px;
   padding: var(--header-top-padding) 12px 10px;
-  border-bottom: 0.5px solid #1c1c1e;
+  border-bottom: 0.5px solid var(--hairline);
   background: var(--bg);
 }
 
@@ -387,7 +708,7 @@ select:focus-visible {
   flex-shrink: 0;
   padding: 0;
   border-radius: 50%;
-  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(var(--ink-rgb), 0.08);
   background: var(--profile);
   cursor: pointer;
 }
@@ -395,7 +716,7 @@ select:focus-visible {
 .wa-back-btn svg {
   width: 22px;
   height: 22px;
-  fill: #ffffff;
+  fill: var(--text);
 }
 
 .wa-topbar-profile {
@@ -406,7 +727,7 @@ select:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 4px 14px 4px 4px;
-  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(var(--ink-rgb), 0.08);
   border-radius: 24px;
   background: var(--profile);
 }
@@ -417,7 +738,7 @@ select:focus-visible {
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: #2c2c2e;
+  background: var(--raised);
 }
 
 .wa-topbar-info { min-width: 0; }
@@ -462,10 +783,10 @@ select:focus-visible {
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
   border-radius: 50%;
   background: var(--bot);
-  color: #ffffff;
+  color: var(--text);
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   opacity: 0;
@@ -493,7 +814,7 @@ select:focus-visible {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--text);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -518,7 +839,7 @@ select:focus-visible {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--text);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -530,7 +851,7 @@ select:focus-visible {
   padding: 5px 12px;
   margin: 10px 0;
   border-radius: 8px;
-  background: #161616;
+  background: var(--pill);
   font-size: 12px;
   font-weight: 600;
 }
@@ -606,7 +927,7 @@ select:focus-visible {
 .wa-formula-fallback {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #ffd59a;
+  color: var(--notice);
 }
 
 .formula-scrollbar {
@@ -645,7 +966,7 @@ select:focus-visible {
 }
 
 .formula-scrollbar:focus-visible {
-  outline: 2px solid #8dc5ff;
+  outline: 2px solid var(--focus-soft);
   outline-offset: 3px;
 }
 
@@ -656,7 +977,7 @@ select:focus-visible {
   gap: 3px;
   margin-top: 2px;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(var(--ink-rgb), 0.65);
 }
 
 .wa-msg-bubble.bot .wa-msg-meta { color: var(--dim); }
@@ -679,7 +1000,7 @@ select:focus-visible {
 
 .web-citation {
   display: inline;
-  color: #9ccaff;
+  color: var(--citation);
   font-size: 0.85em;
   text-decoration: none;
   white-space: nowrap;
@@ -689,15 +1010,15 @@ select:focus-visible {
   margin-top: 10px;
   padding: 8px 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  color: #c9c9d1;
+  background: rgba(var(--ink-rgb), 0.06);
+  border: 1px solid rgba(var(--ink-rgb), 0.10);
+  color: var(--source-text);
 }
 
 .sources-details.learning {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c9c9d1;
+  background: rgba(var(--ink-rgb), 0.05);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  color: var(--source-text);
 }
 
 .sources-details summary {
@@ -705,7 +1026,7 @@ select:focus-visible {
   align-items: center;
   gap: 6px;
   width: 100%;
-  color: #b9b9c2;
+  color: var(--source-head);
   font-size: 12px;
   font-weight: 400;
   cursor: pointer;
@@ -722,7 +1043,7 @@ select:focus-visible {
   width: 20px;
   height: 20px;
   margin-left: auto;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 20px 20px;
@@ -735,7 +1056,7 @@ select:focus-visible {
 .web-sources {
   font-weight: 400;
   font-size: 12px;
-  color: #b9b9c2;
+  color: var(--source-head);
 }
 
 .web-sources-title {
@@ -744,13 +1065,13 @@ select:focus-visible {
   gap: 6px;
   font-weight: 400;
   font-size: 12px;
-  color: #9a9aa4;
+  color: var(--source-title);
   margin-bottom: 4px;
 }
 
 .material-citation {
   display: inline;
-  color: #9ccaff;
+  color: var(--citation);
   font-size: 0.85em;
   white-space: nowrap;
 }
@@ -758,7 +1079,7 @@ select:focus-visible {
 .material-source {
   display: block;
   margin-bottom: 3px;
-  color: #c4c4ca;
+  color: var(--source-item);
   font-size: 12px;
   font-weight: 400;
   overflow-wrap: anywhere;
@@ -768,13 +1089,13 @@ select:focus-visible {
   display: block;
   font-weight: 400;
   font-size: 12px;
-  color: #8fb8dd;
+  color: var(--link);
   text-decoration: none;
   margin-bottom: 3px;
 }
 
 .web-sources a:hover {
-  color: #a9c9e8;
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
@@ -784,8 +1105,8 @@ select:focus-visible {
   gap: 6px;
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c4c4ca;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.12);
+  color: var(--source-item);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
@@ -803,9 +1124,9 @@ select:focus-visible {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--ink-rgb), 0.04);
 }
 
 .wa-table {
@@ -819,19 +1140,19 @@ select:focus-visible {
 .wa-table th,
 .wa-table td {
   padding: 9px 11px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.10);
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
 .wa-table th {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: rgba(var(--ink-rgb), 0.08);
+  color: var(--text);
   font-weight: 600;
 }
 
-.wa-table td { color: #e5e5ea; }
+.wa-table td { color: var(--table-text); }
 
 .wa-table tbody tr:last-child td { border-bottom: 0; }
 
@@ -909,7 +1230,7 @@ select:focus-visible {
 
 .technical-warning {
   margin-top: 8px;
-  color: #ffd59a;
+  color: var(--notice);
   font-size: 12px;
   white-space: pre-wrap;
 }
@@ -995,7 +1316,7 @@ select:focus-visible {
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: rgba(10, 10, 10, 0.55);
+  background: var(--veil);
 }
 
 .quiz-loading-overlay-inner {
@@ -1014,7 +1335,7 @@ select:focus-visible {
   width: 52px;
   height: 52px;
   box-sizing: border-box;
-  border: 5px solid rgba(255, 255, 255, 0.16);
+  border: 5px solid rgba(var(--ink-rgb), 0.16);
   border-top-color: var(--blue);
   border-radius: 50%;
   animation: quizSpin 0.9s linear infinite;
@@ -1043,7 +1364,7 @@ select:focus-visible {
   align-items: flex-end;
   gap: 8px;
   padding: 10px;
-  border-top: 0.5px solid #1c1c1e;
+  border-top: 0.5px solid var(--hairline);
   background: var(--bg);
   pointer-events: none;
   visibility: hidden;
@@ -1059,7 +1380,6 @@ select:focus-visible {
 .wa-composer .wa-input-pill,
 .wa-composer .input-field { pointer-events: inherit; }
 
-.wa-action-icon-btn,
 .wa-mic-btn,
 .wa-send-btn {
   width: 38px;
@@ -1071,17 +1391,6 @@ select:focus-visible {
   border: none;
   padding: 0;
   cursor: pointer;
-}
-
-.wa-action-icon-btn {
-  background: transparent;
-  color: var(--dim);
-}
-
-.wa-action-icon-btn svg {
-  width: 26px;
-  height: 26px;
-  fill: currentColor;
 }
 
 .wa-mic-btn,
@@ -1150,6 +1459,461 @@ button:disabled {
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* =========================================================
+   Plus-Menü: Bild/Datei hochladen, im Chat suchen, Chat löschen
+   ========================================================= */
+
+.goo-defs { position: absolute; pointer-events: none; }
+
+.composer-menu {
+  --item: 46px;
+  --radius: 78px;
+  --menu-ease: cubic-bezier(0.3, 1.25, 0.5, 1);
+  position: relative;
+  z-index: 3;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+
+/* Rundes Plus in der Mitte, die Kreise liegen auf einem Viertelbogen darum. */
+.menu-blob.upload,
+.menu-item.upload { --x: 0px; --y: calc(var(--radius) * -1); }
+
+.menu-blob.search,
+.menu-item.search { --x: calc(var(--radius) * 0.7071); --y: calc(var(--radius) * -0.7071); }
+
+.menu-blob.delete,
+.menu-item.delete { --x: var(--radius); --y: 0px; }
+
+.menu-goo {
+  position: absolute;
+  top: -110px;
+  left: -30px;
+  width: 200px;
+  height: 178px;
+  pointer-events: none;
+}
+
+.composer-menu.is-moving .menu-goo { filter: url(#gooFilter); }
+
+.menu-blob {
+  position: absolute;
+  top: 106px;
+  left: 26px;
+  width: var(--item);
+  height: var(--item);
+  border-radius: 50%;
+  background: var(--menu);
+  transform: scale(0.6);
+  transition:
+    transform 380ms var(--menu-ease),
+    opacity 120ms ease;
+}
+
+.menu-blob.plus {
+  top: 110px;
+  left: 30px;
+  width: 38px;
+  height: 38px;
+  transform: none;
+}
+
+.menu-items { position: absolute; inset: 0; }
+
+.menu-item {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: var(--item);
+  height: var(--item);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 23px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+  transition:
+    transform 380ms var(--menu-ease),
+    opacity 160ms ease,
+    visibility 0s linear 380ms,
+    width 340ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    height 260ms ease,
+    top 260ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.menu-item svg {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.menu-item svg,
+.menu-button svg,
+.chat-search-bar svg,
+.chat-search-arrows svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.composer-menu.is-open .menu-blob:not(.plus) { transform: translate(var(--x), var(--y)); }
+
+.composer-menu.is-open .menu-item {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--x), var(--y));
+  transition-delay: 0s;
+}
+
+.composer-menu.is-open .menu-item:disabled { opacity: 0.4; }
+
+.composer-menu.is-open .menu-blob.search,
+.composer-menu.is-open .menu-item.search { transition-delay: 45ms; }
+.composer-menu.is-open .menu-blob.delete,
+.composer-menu.is-open .menu-item.delete { transition-delay: 90ms; }
+
+.composer-menu.is-open.is-confirming .menu-item,
+.composer-menu.is-open.is-uploading .menu-item { transition-delay: 0s; }
+
+.menu-button {
+  position: absolute;
+  inset: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-button svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 7px;
+  transition: transform 320ms var(--menu-ease);
+}
+
+.composer-menu.is-open .menu-button svg { transform: rotate(135deg); }
+
+.menu-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Bei geöffnetem Menü tritt das Eingabefeld zurück. */
+.wa-composer .wa-input-pill { transition: opacity 220ms ease; }
+.wa-composer.menu-open .wa-input-pill { opacity: 0.25; }
+
+/* Nur die gewählte Funktion bleibt stehen. */
+.composer-menu.is-confirming .menu-item:not(.delete),
+.composer-menu.is-uploading .menu-item:not(.upload) {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.4);
+}
+
+.composer-menu.is-confirming .menu-blob:not(.plus),
+.composer-menu.is-uploading .menu-blob:not(.plus) { opacity: 0; }
+
+.composer-menu.is-confirming .menu-blob:not(.plus, .delete),
+.composer-menu.is-uploading .menu-blob:not(.plus, .upload) { transform: scale(0.6); }
+
+/* Chat löschen: gedrückt halten */
+.hold-fill,
+.upload-fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.hold-fill { background: #d5383f; }
+
+.hold-label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.composer-menu.is-confirming .menu-item.delete {
+  width: 202px;
+  background: #3a1a22;
+  color: #ffd3d5;
+  box-shadow: inset 0 0 0 1px #8b2f38;
+  touch-action: none;
+}
+
+.composer-menu.is-confirming .hold-fill { opacity: 1; }
+.composer-menu.is-confirming .hold-label { opacity: 1; transition-delay: 140ms; }
+
+/* Hochladen: Der Knopf wird zum Ladebalken und wieder zurück. */
+.upload-fill { background: var(--upload-fill); border-radius: 5px; }
+
+.composer-menu.is-uploading .menu-item.upload {
+  top: 8px;
+  width: 190px;
+  height: 10px;
+  background: var(--upload-track);
+  opacity: 1;
+  cursor: default;
+}
+
+.composer-menu.is-uploading .menu-item.upload svg { opacity: 0; }
+.composer-menu.is-uploading .upload-fill { opacity: 1; }
+
+.upload-percent {
+  position: absolute;
+  top: calc(24px - var(--radius));
+  left: 91px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: var(--menu);
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.composer-menu.is-uploading .upload-percent { opacity: 1; transition-delay: 160ms; }
+
+/* =========================================================
+   Suche im Chat
+   ========================================================= */
+
+.chat-search-bar {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 340ms;
+}
+
+.wa-topbar-left { transition: opacity 180ms ease; }
+
+.chat-search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--surface);
+  opacity: 0;
+  /* Zuerst ist nur der Kreis mit der Lupe zu sehen, dann rollt er sich aus. */
+  clip-path: inset(0 calc(100% - 44px) 0 0 round 22px);
+  transition:
+    clip-path 340ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 120ms ease 220ms;
+}
+
+.chat-search-lens {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  color: var(--dim);
+  transform: rotate(-120deg);
+  transition: transform 340ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.chat-search-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 46px 0 44px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--blue);
+  font-size: 16px;
+}
+
+.chat-search-field input::placeholder { color: var(--dim); opacity: 1; }
+
+.chat-search-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.chat-search-clear svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 12px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--text);
+  stroke-width: 2.4;
+}
+
+.chat-search-close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 180ms ease, transform 260ms ease;
+}
+
+.chat-search-close svg { display: block; width: 24px; height: 24px; margin: 10px; }
+
+.wa-chat-topbar.is-searching .wa-topbar-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wa-chat-topbar.is-searching .chat-search-bar {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.wa-chat-topbar.is-searching .chat-search-field {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 22px);
+  transition-delay: 60ms, 0s;
+}
+
+.wa-chat-topbar.is-searching .chat-search-lens { transform: none; }
+
+.wa-chat-topbar.is-searching .chat-search-close {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.chat-search-nav {
+  display: none;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 40px;
+}
+
+.wa-composer.is-searching > * { display: none; }
+.wa-composer.is-searching > .chat-search-nav { display: flex; }
+
+.chat-search-arrows {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.chat-search-arrows button {
+  width: 48px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chat-search-arrows button:focus-visible { outline-offset: -3px; border-radius: 20px; }
+.chat-search-arrows button:disabled { opacity: 0.3; }
+.chat-search-arrows svg { display: block; width: 24px; height: 24px; margin: 8px auto; }
+
+.chat-search-count {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dim);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+mark.chat-hit {
+  margin: 0 -2px;
+  padding: 1px 2px;
+  border-radius: 5px;
+  background: var(--hit);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+mark.chat-hit.is-active {
+  background: var(--hit-active);
+  color: var(--hit-active-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-menu *,
+  .chat-search-bar,
+  .chat-search-bar *,
+  .wa-topbar-left,
+  .wa-composer .wa-input-pill {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 .drift-sparks-wrap { position: relative; display: inline; }
@@ -1228,7 +1992,7 @@ button:disabled {
   max-width: 320px;
   margin: auto;
   padding: 24px 20px;
-  border: 1px solid #1e2833;
+  border: 1px solid var(--card-border);
   border-radius: 16px;
   background: var(--bg);
 }
@@ -1246,9 +2010,9 @@ button:disabled {
 .wa-prompt-select {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #1e2833;
+  border: 1px solid var(--card-border);
   border-radius: 10px;
-  background: #282828;
+  background: var(--input);
   color: var(--text);
   font-size: 16px;
 }
@@ -1265,7 +2029,7 @@ button:disabled {
 }
 
 .prompt-error {
-  color: #ff7068;
+  color: var(--danger-text);
   font-size: 14px;
 }
 
@@ -1280,12 +2044,12 @@ button:disabled {
 .input-field,
 .wa-prompt-container,
 .learning-dialog {
-  scrollbar-color: var(--blue) #000000;
+  scrollbar-color: var(--blue) var(--scroll-track);
   scrollbar-width: thin;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
 ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
 
 .wa-msg-bubble.hakan-welcome {
@@ -1307,10 +2071,10 @@ button:disabled {
   min-width: 0;
   min-height: 46px;
   padding: 11px 10px;
-  border: 1px solid #ededed;
+  border: 1px solid var(--learning-action-bg);
   border-radius: 24px;
-  background: #ededed;
-  color: #111111;
+  background: var(--learning-action-bg);
+  color: var(--learning-action-text);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
@@ -1319,8 +2083,8 @@ button:disabled {
 }
 
 .learning-entry-button:not(:disabled):active {
-  border-color: #cfcfd2;
-  background: #cfcfd2;
+  border-color: var(--learning-action-active);
+  background: var(--learning-action-active);
 }
 
 .wa-msg-bubble.learning-bubble {
@@ -1338,7 +2102,7 @@ button:disabled {
   margin-bottom: 16px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: #1c1c1e;
+  background: var(--surface);
   color: var(--learning-muted);
   font-size: 13px;
   font-weight: 600;
@@ -1392,8 +2156,8 @@ button:disabled {
 }
 
 .learning-button.primary:not(:disabled):active {
-  border-color: #cfcfd2;
-  background: #cfcfd2;
+  border-color: var(--learning-action-active);
+  background: var(--learning-action-active);
 }
 
 .learning-actions {
@@ -1432,7 +2196,7 @@ button:disabled {
 }
 
 .quiz-option.reviewed { cursor: default; }
-.quiz-option.correct { border-color: #a7a7ad; }
+.quiz-option.correct { border-color: var(--correct-line); }
 .quiz-option.incorrect { border-style: dashed; }
 
 .quiz-option input {
@@ -1474,7 +2238,7 @@ button:disabled {
 }
 
 .quiz-retry {
-  color: #ffd59a;
+  color: var(--notice);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -1492,8 +2256,8 @@ button:disabled {
   flex-shrink: 0;
   padding: 3px 9px;
   border-radius: 14px;
-  background: #1c1c1e;
-  color: #dddddf;
+  background: var(--surface);
+  color: var(--percent-text);
 }
 
 .flash-progress {
@@ -1504,11 +2268,11 @@ button:disabled {
   overflow: hidden;
   border: 0;
   border-radius: 6px;
-  background: #242426;
+  background: var(--track);
   accent-color: var(--blue);
 }
 
-.flash-progress::-webkit-progress-bar { border-radius: 6px; background: #242426; }
+.flash-progress::-webkit-progress-bar { border-radius: 6px; background: var(--track); }
 .flash-progress::-webkit-progress-value { border-radius: 6px; background: var(--blue); }
 .flash-progress::-moz-progress-bar { border-radius: 6px; background: var(--blue); }
 
@@ -1526,7 +2290,7 @@ button:disabled {
   width: 30px;
   height: 30px;
   margin-bottom: 14px;
-  color: #c6c6cc;
+  color: var(--icon-soft);
 }
 
 .flash-icon svg {
@@ -1571,7 +2335,7 @@ button:disabled {
   width: 100%;
   margin-top: 12px;
   border-color: transparent;
-  color: #d5d5da;
+  color: var(--restart-text);
 }
 
 .learning-dialog {
@@ -1586,13 +2350,13 @@ button:disabled {
   color: var(--text);
 }
 
-.learning-dialog::backdrop { background: rgba(0, 0, 0, 0.76); }
+.learning-dialog::backdrop { background: var(--backdrop); }
 .learning-dialog h2 { margin: 0 0 18px; font-size: 21px; }
 
 .learning-dialog label {
   display: block;
   margin: 14px 0 7px;
-  color: #dedee3;
+  color: var(--label);
   font-size: 14px;
 }
 
@@ -1676,7 +2440,7 @@ button:disabled {
   padding: 12px;
   border: 1px solid var(--learning-border);
   border-radius: 10px;
-  color: #dedee3;
+  color: var(--label);
   font-size: 14px;
   line-height: 1.45;
   white-space: pre-wrap;
@@ -1690,7 +2454,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--gate-veil);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -1702,7 +2466,7 @@ button:disabled {
   width: 100%;
   max-width: 340px;
   padding: 24px 20px;
-  border: 1px solid #1e2833;
+  border: 1px solid var(--card-border);
   border-radius: 18px;
   background: var(--bg);
 }
@@ -1848,9 +2612,9 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   height: 240px;
   min-height: 0;
   padding: 12px;
-  border: 1px solid #3c3c40;
+  border: 1px solid var(--card-line);
   border-radius: 14px;
-  background: #202222;
+  background: var(--card);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
@@ -1858,6 +2622,13 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 }
 
 .learning-card .flash-side-back { transform: rotateY(180deg); }
+
+/* Nach dem Umdrehen ist die abgewandte Seite ganz ausgeblendet. */
+.flash-side[inert] {
+  visibility: hidden;
+  transition: visibility 0s linear 560ms;
+}
+
 .flash-side .flash-icon { width: 22px; height: 22px; margin-bottom: 6px; flex-shrink: 0; }
 .flash-side .flash-label { font-size: 17px; margin: 0 0 8px; flex-shrink: 0; }
 
@@ -1966,7 +2737,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   width: 1px;
   height: 42px;
   flex: 0 0 1px;
-  background: rgba(255, 255, 255, .16);
+  background: rgba(var(--ink-rgb), .16);
 }
 
 .quiz-option-content {
@@ -2099,11 +2870,9 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   fill: currentColor;
 }
 
-.chat-settings-btn { margin-left: auto; }
-
 #gateRole {
   padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 20px 20px;
@@ -2156,7 +2925,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   padding: 8px 10px;
   border: 1px solid var(--learning-border);
   border-radius: 10px;
-  background: #2c2c2e;
+  background: var(--raised);
   color: var(--text);
   font-size: 13px;
   line-height: 1.35;
@@ -2171,30 +2940,6 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   opacity: 1;
   visibility: visible;
 }
-
-.chat-settings-icon {
-  display: block;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.chat-settings-dialog {
-  width: calc(100% - 40px);
-  max-width: 340px;
-  border: 1px solid var(--learning-border);
-  border-radius: 18px;
-  padding: 20px;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.chat-settings-dialog::backdrop { background: rgba(0, 0, 0, .7); }
-.chat-settings-dialog h2 { margin: 0 0 12px; font-size: 19px; }
-.chat-settings-dialog p { color: var(--dim); font-size: 14px; line-height: 1.45; }
 
 .flash-navigation-bar {
   display: grid !important;
@@ -2266,21 +3011,12 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   fill: currentColor;
 }
 
-.chat-settings-dialog button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 14px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.settings-delete { background: #a51d25; color: #fff; }
-.settings-cancel { background: var(--input); color: var(--text); }
-
 @media (prefers-reduced-motion: reduce) {
-  .flash-flip-rotor { transition: none; }
+  .flash-flip-rotor,
+  .flash-side[inert] { transition: none; }
+
+  .theme-toggle-knob,
+  .theme-toggle-knob svg { transition: none !important; }
 }
 
 .flash-click-to-flip {
@@ -2345,7 +3081,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   min-width: 0;
   padding: 10px 14px 8px;
   background: var(--chat);
-  border-bottom: 0.5px solid #1c1c1e;
+  border-bottom: 0.5px solid var(--hairline);
 }
 
 .hakan-actions-bar.hidden-element,
@@ -2375,7 +3111,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.76);
+  background: var(--backdrop);
   overflow-y: auto;
 }
 
@@ -2395,7 +3131,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 }
 
 .vocabulary-dialog h2 { margin: 0; font-size: 21px; }
-.vocabulary-dialog label { color: #dedee3; font-size: 14px; }
+.vocabulary-dialog label { color: var(--label); font-size: 14px; }
 
 .vocabulary-dialog input,
 .vocabulary-dialog select {
@@ -2418,9 +3154,9 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 
 .vocabulary-feedback {
   padding: 12px;
-  border: 1px solid #ff7068;
+  border: 1px solid var(--danger-text);
   border-radius: 10px;
-  color: #ff7068;
+  color: var(--danger-text);
   font-size: 14px;
 }
 
@@ -2533,7 +3269,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   padding: 24px 16px;
   border: 1px solid var(--learning-border);
   border-radius: 14px;
-  background: #202222;
+  background: var(--card);
 }
 
 .vocab-done-text {
@@ -2760,7 +3496,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
-  color: #fff;
+  color: var(--text);
   padding: 10px 4px;
   font-family: inherit;
   font-size: 14px;
@@ -2837,22 +3573,11 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   line-height: normal;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 20px 20px;
   cursor: pointer;
-}
-
-#chatSettingsDialog button,
-#chatSettingsDialog button:hover,
-#chatSettingsDialog button:focus,
-#chatSettingsDialog button:focus-visible,
-#chatSettingsDialog button:active {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  text-decoration: none !important;
 }
 
 .learning-card .study-repeat-actions,
@@ -2886,12 +3611,12 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   height: 54px;
   min-height: 54px;
   padding: 4px 2px;
-  border: 1px solid rgba(255, 255, 255, .22) !important;
+  border: 1px solid rgba(var(--ink-rgb), .22) !important;
   border-radius: 8px;
   background: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
-  color: #fff;
+  color: var(--text);
   font-size: 12px;
   font-weight: 400;
   line-height: 1.2;
@@ -2949,7 +3674,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   min-width: 0;
   margin-bottom: 8px;
   padding: 2px 0 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid rgba(var(--ink-rgb), .12);
 }
 
 .composer-attachment-thumb {
@@ -2961,7 +3686,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   width: 64px;
   height: 64px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, .18);
+  background: var(--thumb-bg);
 }
 
 .composer-attachment-thumb img {
@@ -2988,10 +3713,10 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   height: 24px;
   min-height: 0;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, .25);
+  border: 1px solid rgba(var(--ink-rgb), .25);
   border-radius: 50%;
-  background: #333338;
-  color: #fff;
+  background: var(--remove-bg);
+  color: var(--text);
   font-size: 19px;
   line-height: 1;
   cursor: pointer;
@@ -3041,7 +3766,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
   line-height: normal;
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: var(--chevron);
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 20px 20px;
@@ -3148,7 +3873,7 @@ html.tablet-layout .phone { max-width: none; }
 html.tablet-layout #chatListView {
   right: auto;
   width: var(--sidebar-width);
-  border-right: 1px solid #1c1c1e;
+  border-right: 1px solid var(--hairline);
   transform: none;
   opacity: 1;
   transition: none;
@@ -3218,7 +3943,7 @@ html.tablet-layout .wa-chat-item::before {
 }
 
 html.tablet-layout .wa-chat-item.is-open::before,
-html.tablet-layout .wa-chat-item:active::before { background: #2c2c2e; }
+html.tablet-layout .wa-chat-item:active::before { background: var(--raised); }
 
 html.tablet-layout .wa-msg-bubble { max-width: min(92%, 600px); }
 
@@ -3274,12 +3999,29 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
         </div>
       </div>
 
-      <div class="wa-search-box">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-        </svg>
+      <div class="wa-search-row">
+        <div class="wa-search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
 
-        <input id="searchInput" type="search" placeholder="Suchen" aria-label="Chats durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input id="searchInput" type="search" placeholder="Suchen" aria-label="Chats durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Tagmodus">
+          <span class="theme-toggle-knob" aria-hidden="true">
+            <svg class="theme-toggle-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+            </svg>
+
+            <svg class="theme-toggle-moon" viewBox="0 0 24 24">
+              <path d="M12.5 4.5a8 8 0 1 0 6.8 12.2A8.6 8.6 0 0 1 12.5 4.5z" />
+              <path d="M17.2 6.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" stroke-width="1.1" />
+              <path d="M20.8 2.6l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" stroke-width="0.9" />
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
 
@@ -3313,9 +4055,24 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
         </div>
       </div>
 
-      <button id="chatSettingsBtn" class="wa-back-btn chat-settings-btn" type="button" aria-label="Einstellungen" aria-haspopup="dialog">
-        <img class="chat-settings-icon" src="/Einstellungen.png" alt="" width="26" height="26" draggable="false" aria-hidden="true">
-      </button>
+      <div id="chatSearchBar" class="chat-search-bar" role="search" aria-hidden="true" inert>
+        <div class="chat-search-field">
+          <svg class="chat-search-lens" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.2" />
+            <path d="m15.2 15.2 5 5" />
+          </svg>
+
+          <input id="chatSearchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Im Chat suchen" aria-label="Im Chat suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+
+          <button id="chatSearchClear" class="chat-search-clear" type="button" aria-label="Suchbegriff löschen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </button>
+        </div>
+
+        <button id="chatSearchClose" class="chat-search-close" type="button" aria-label="Suche schließen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
     </div>
 
     <div id="hakanActionsBar" class="hakan-actions-bar hidden-element" hidden></div>
@@ -3375,12 +4132,71 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
   </div>
 </div>
 
+<!-- Verschmelzende Kreise des Plus-Menüs -->
+<svg class="goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="gooFilter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+    <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" />
+  </filter>
+</svg>
+
 <div id="composerBar" class="wa-composer hidden-element" hidden inert>
-  <button id="uploadBtn" class="wa-action-icon-btn" type="button" aria-label="Datei anhängen">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M19 7v3h-2V7h-3V5h3V2h2v3h3v2h-3zM13 5v4h4v3h2v7c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2h8zM5 19h12l-4-5-3 4-2-3-3 4z"/>
-    </svg>
-  </button>
+  <div id="composerMenu" class="composer-menu">
+    <div class="menu-goo" aria-hidden="true">
+      <span class="menu-blob upload"></span>
+      <span class="menu-blob search"></span>
+      <span class="menu-blob delete"></span>
+      <span class="menu-blob plus"></span>
+    </div>
+
+    <div id="composerMenuItems" class="menu-items" role="group" aria-label="Weitere Funktionen" inert>
+      <button id="uploadBtn" class="menu-item upload" type="button" aria-label="Bild oder Datei hochladen">
+        <span class="upload-fill" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+          <circle cx="8.6" cy="9.4" r="1.5" />
+          <path d="m4 17 4.8-4.6 3.4 3.2 3.2-3.4 4.8 4.6" />
+        </svg>
+      </button>
+
+      <button id="chatSearchBtn" class="menu-item search" type="button" aria-label="Im Chat suchen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.2" />
+          <path d="m15.2 15.2 5 5" />
+        </svg>
+      </button>
+
+      <button id="deleteChatBtn" class="menu-item delete" type="button" aria-label="Chat löschen">
+        <span class="hold-fill" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 6.8h15M9.2 6.5V4.6c0-.6.5-1.1 1.1-1.1h3.4c.6 0 1.1.5 1.1 1.1v1.9M6.4 6.8l.8 12c.1 1 .8 1.7 1.8 1.7h6c1 0 1.7-.7 1.8-1.7l.8-12M10 10.7v6M14 10.7v6" />
+        </svg>
+        <span class="hold-label" aria-hidden="true">Zum Löschen halten</span>
+      </button>
+
+      <span id="uploadPercent" class="upload-percent" aria-hidden="true">0 %</span>
+    </div>
+
+    <button id="menuBtn" class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="composerMenuItems">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+
+    <span id="composerMenuStatus" class="menu-status" role="status"></span>
+  </div>
+
+  <div id="chatSearchNav" class="chat-search-nav" role="group" aria-label="Suchergebnisse">
+    <div class="chat-search-arrows">
+      <button id="chatSearchOlder" type="button" aria-label="Älteres Ergebnis" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7" /></svg>
+      </button>
+
+      <button id="chatSearchNewer" type="button" aria-label="Neueres Ergebnis" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+      </button>
+    </div>
+
+    <span id="chatSearchCount" class="chat-search-count" role="status"></span>
+  </div>
 
   <input id="fileInput" class="hidden-element" type="file" accept="image/*,.pdf,.docx,.txt" />
 
@@ -3487,16 +4303,6 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
       <button class="learning-button primary" type="submit">Starten</button>
     </div>
   </form>
-</dialog>
-
-<dialog id="chatSettingsDialog" class="chat-settings-dialog" aria-labelledby="chatSettingsTitle">
-  <h2 id="chatSettingsTitle">Chat-Einstellungen</h2>
-
-  <p>Möchtest du den Chat mit <span id="deleteChatPerson"></span> löschen?</p>
-  <p>Der gesamte Verlauf dieses Chats wird dauerhaft entfernt.</p>
-
-  <button id="deleteConversationBtn" class="settings-delete" type="button">Chat löschen</button>
-  <button id="cancelChatSettingsBtn" class="settings-cancel" type="button">Abbrechen</button>
 </dialog>
 
 <script>
@@ -3665,6 +4471,7 @@ const inputPill = $("inputPill");
 const micButton = $("micBtn");
 const sendButton = $("sendBtn");
 const uploadButton = $("uploadBtn");
+const menuButton = $("menuBtn");
 const fileInput = $("fileInput");
 const searchInput = $("searchInput");
 const learningDialog = $("learningDialog");
@@ -3763,6 +4570,55 @@ const learningLabels = new Map();
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const standaloneDisplay = matchMedia("(display-mode: standalone)");
+
+/* Tag- und Nachtmodus */
+const THEME_STORAGE_KEY = "cwe_theme_v1";
+const THEME_FADE_MS = 380;
+const themeToggle = $("themeToggle");
+const themeColorMeta = $("themeColorMeta");
+let themeFadeTimer = null;
+
+function applyTheme(light) {
+  const root = document.documentElement;
+
+  if (light) {
+    root.dataset.theme = "light";
+    themeColorMeta.setAttribute("content", "#ffffff");
+  } else {
+    delete root.dataset.theme;
+    themeColorMeta.removeAttribute("content");
+  }
+
+  themeToggle.setAttribute("aria-checked", String(light));
+}
+
+function switchTheme() {
+  const root = document.documentElement;
+  const light = root.dataset.theme !== "light";
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, light ? "light" : "dark");
+  } catch {}
+
+  clearTimeout(themeFadeTimer);
+
+  if (reducedMotion.matches) {
+    applyTheme(light);
+    return;
+  }
+
+  root.classList.add("theme-fade");
+  void root.offsetWidth;
+  applyTheme(light);
+
+  themeFadeTimer = setTimeout(
+    () => root.classList.remove("theme-fade"),
+    THEME_FADE_MS + 40
+  );
+}
+
+applyTheme(document.documentElement.dataset.theme === "light");
+themeToggle.addEventListener("click", switchTheme);
 
 const micPath =
   "M12 14c1.66 0 3-1.34 3-3V5a3 3 0 0 0-6 0v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z";
@@ -6510,6 +7366,7 @@ function updateComposer() {
   micButton.disabled = busy || !currentPerson;
   sendButton.disabled = busy || !currentPerson || (!hasText && !composerAttachments[currentPerson]);
   uploadButton.disabled = busy || !currentPerson;
+  menuButton.disabled = !currentPerson;
   fileInput.disabled = busy || !currentPerson;
 
   micButton.classList.toggle("recording", recording || speechStarting);
@@ -6630,6 +7487,8 @@ function leaveOpenChatForSwitch() {
   if (leavingPerson) cancelAutoGreeting(leavingPerson);
 
   stopRecording();
+  closeComposerMenu();
+  closeChatSearch();
 
   if (leavingPerson) drafts[leavingPerson] = input.innerText;
 
@@ -6797,6 +7656,8 @@ function beginClose({
   if (leavingPerson) cancelAutoGreeting(leavingPerson);
 
   stopRecording();
+  closeComposerMenu();
+  closeChatSearch();
 
   if (leavingPerson) drafts[leavingPerson] = input.innerText;
 
@@ -8615,22 +9476,7 @@ function deleteCurrentConversation() {
   updateComposer();
   applyChatListFilter();
   persistChatState();
-  $("chatSettingsDialog").close();
 }
-
-$("chatSettingsBtn").addEventListener("click", () => {
-  if (!currentPerson) return;
-
-  $("deleteChatPerson").textContent = profiles[currentPerson].name;
-  $("chatSettingsDialog").showModal();
-  focusWithoutScroll($("cancelChatSettingsBtn"));
-});
-
-$("cancelChatSettingsBtn").addEventListener("click", () => {
-  $("chatSettingsDialog").close();
-});
-
-$("deleteConversationBtn").addEventListener("click", deleteCurrentConversation);
 
 function quizIsCorrect(quiz, selected) {
   return (
@@ -10456,7 +11302,193 @@ input.addEventListener("paste", event => {
   input.dispatchEvent(new Event("input"));
 });
 
+/* =========================================================
+   Plus-Menü neben dem Eingabefeld
+   ========================================================= */
+const HOLD_TO_DELETE_MS = 2500;
+const HOLD_RETURN_MS = 450;
+const DELETE_COLLAPSE_MS = 1100;
+const UPLOAD_MIN_MS = 900;
+const MENU_MOTION_MS = 540;
+
+const composerMenu = $("composerMenu");
+const composerMenuItems = $("composerMenuItems");
+const composerMenuStatus = $("composerMenuStatus");
+const deleteChatButton = $("deleteChatBtn");
+const deleteFill = deleteChatButton.querySelector(".hold-fill");
+const uploadFill = uploadButton.querySelector(".upload-fill");
+const uploadPercent = $("uploadPercent");
+
+let menuMotionTimer = null;
+let uploadJob = null;
+
+function menuIsOpen() {
+  return composerMenu.classList.contains("is-open");
+}
+
+/* Der Verschmelz-Effekt läuft nur während der Bewegung. */
+function playMenuMotion() {
+  clearTimeout(menuMotionTimer);
+
+  if (reducedMotion.matches) return;
+
+  composerMenu.classList.add("is-moving");
+
+  menuMotionTimer = setTimeout(
+    () => composerMenu.classList.remove("is-moving"),
+    MENU_MOTION_MS
+  );
+}
+
+function setMenuOpen(open) {
+  if (open === menuIsOpen()) return;
+
+  playMenuMotion();
+  composerMenu.classList.toggle("is-open", open);
+  composer.classList.toggle("menu-open", open);
+  composerMenuItems.toggleAttribute("inert", !open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+}
+
+function closeComposerMenu() {
+  cancelUpload();
+  leaveDeleteConfirm();
+  setMenuOpen(false);
+}
+
+menuButton.addEventListener("click", () => {
+  if (menuIsOpen()) {
+    closeComposerMenu();
+  } else {
+    stopRecording();
+    composerMenuStatus.textContent = "";
+    setMenuOpen(true);
+  }
+});
+
+// Die Tastatur bleibt offen, wenn sie beim Antippen bereits offen war.
+composerMenu.addEventListener("mousedown", event => {
+  if (document.activeElement === input) event.preventDefault();
+});
+
+document.addEventListener("pointerdown", event => {
+  if (menuIsOpen() && !uploadJob && !composerMenu.contains(event.target)) {
+    closeComposerMenu();
+  }
+}, true);
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !menuIsOpen()) return;
+
+  closeComposerMenu();
+  focusWithoutScroll(menuButton);
+});
+
+/* ---------- Bild oder Datei hochladen ---------- */
+
+function paintUpload(fraction) {
+  const percent = Math.round(fraction * 100);
+
+  uploadFill.style.transform = `translateX(${percent - 100}%)`;
+  uploadPercent.textContent = `${percent} %`;
+}
+
+function cancelUpload() {
+  const job = uploadJob;
+
+  if (!job) return;
+
+  uploadJob = null;
+  cancelAnimationFrame(job.frame);
+
+  if (job.reader.readyState === FileReader.LOADING) job.reader.abort();
+
+  composerMenu.classList.remove("is-uploading");
+}
+
+/*
+ * Liest die Datei ein und zeigt den Fortschritt an. Sehr kleine Dateien sind
+ * sofort gelesen; der Balken läuft dann trotzdem sichtbar durch.
+ */
+function startUpload(file, person) {
+  cancelUpload();
+  leaveDeleteConfirm();
+
+  if (file.size > 15 * 1024 * 1024) {
+    alert("Bitte eine Datei unter 15 MB verwenden.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  const job = {
+    reader,
+    frame: 0,
+    loaded: 0,
+    done: false,
+    startedAt: performance.now()
+  };
+
+  uploadJob = job;
+  setMenuOpen(true);
+  paintUpload(0);
+  composerMenu.classList.add("is-uploading");
+  composerMenuStatus.textContent = "Datei wird geladen.";
+
+  reader.addEventListener("progress", event => {
+    if (event.lengthComputable && event.total) {
+      job.loaded = event.loaded / event.total;
+    }
+  });
+
+  reader.addEventListener("load", () => {
+    job.loaded = 1;
+    job.done = true;
+  });
+
+  reader.addEventListener("error", () => {
+    if (uploadJob !== job) return;
+
+    closeComposerMenu();
+    alert("Die Datei konnte nicht gelesen werden. Bitte versuche es noch einmal.");
+  });
+
+  const step = now => {
+    if (uploadJob !== job) return;
+
+    const elapsed = Math.max(0, now - job.startedAt) / UPLOAD_MIN_MS;
+
+    paintUpload(Math.min(1, elapsed, job.loaded));
+
+    if (!job.done || elapsed < 1) {
+      job.frame = requestAnimationFrame(step);
+      return;
+    }
+
+    // Kurz bei 100 % stehen bleiben, dann wird der Balken wieder zum Knopf.
+    setTimeout(() => {
+      if (uploadJob !== job) return;
+
+      uploadJob = null;
+      composerMenu.classList.remove("is-uploading");
+      composerMenuStatus.textContent = "Datei angehängt.";
+
+      if (currentPerson === person) stageComposerAttachment(file, person);
+
+      setTimeout(() => {
+        if (!uploadJob) closeComposerMenu();
+      }, reducedMotion.matches ? 0 : 420);
+    }, 220);
+  };
+
+  job.frame = requestAnimationFrame(step);
+  reader.readAsArrayBuffer(file);
+}
+
 uploadButton.addEventListener("click", () => {
+  if (uploadJob) return;
+
   stopRecording();
   filePickerPerson = currentPerson;
   fileInput.click();
@@ -10469,8 +11501,509 @@ fileInput.addEventListener("change", () => {
   filePickerPerson = null;
   fileInput.value = "";
 
-  if (file && person) stageComposerAttachment(file, person);
+  if (file && person && person === currentPerson) startUpload(file, person);
 });
+
+/* ---------- Chat löschen: 2,5 Sekunden halten ---------- */
+
+const hold = { active: false, progress: 0, frame: 0, last: 0, collapseTimer: null };
+
+function deleteConfirmOpen() {
+  return composerMenu.classList.contains("is-confirming");
+}
+
+function paintHold() {
+  deleteFill.style.transform = `translateX(${(hold.progress - 1) * 100}%)`;
+}
+
+function leaveDeleteConfirm() {
+  clearTimeout(hold.collapseTimer);
+  cancelAnimationFrame(hold.frame);
+  hold.active = false;
+  hold.frame = 0;
+  hold.progress = 0;
+  paintHold();
+  composerMenu.classList.remove("is-confirming");
+  deleteChatButton.setAttribute("aria-label", "Chat löschen");
+}
+
+function stepHold(now) {
+  const delta = Math.max(0, now - hold.last);
+  hold.last = now;
+
+  hold.progress = hold.active
+    ? Math.min(1, hold.progress + delta / HOLD_TO_DELETE_MS)
+    : Math.max(0, hold.progress - delta / HOLD_RETURN_MS);
+
+  paintHold();
+
+  if (hold.progress >= 1) {
+    closeComposerMenu();
+    deleteCurrentConversation();
+    composerMenuStatus.textContent = "Chat gelöscht.";
+    return;
+  }
+
+  hold.frame = hold.active || hold.progress > 0
+    ? requestAnimationFrame(stepHold)
+    : 0;
+}
+
+function startHold() {
+  if (!deleteConfirmOpen() || hold.active) return;
+
+  clearTimeout(hold.collapseTimer);
+  hold.active = true;
+  hold.last = performance.now();
+
+  if (!hold.frame) hold.frame = requestAnimationFrame(stepHold);
+}
+
+function endHold() {
+  if (!hold.active) return;
+
+  hold.active = false;
+
+  // Kurz nach dem Loslassen erscheinen wieder alle drei Funktionen.
+  clearTimeout(hold.collapseTimer);
+  hold.collapseTimer = setTimeout(leaveDeleteConfirm, DELETE_COLLAPSE_MS);
+}
+
+function openDeleteConfirm() {
+  if (!menuIsOpen() || deleteConfirmOpen() || !currentPerson) return;
+
+  composerMenu.classList.add("is-confirming");
+
+  deleteChatButton.setAttribute(
+    "aria-label",
+    `Chat mit ${profiles[currentPerson].name} löschen: zum Bestätigen 2,5 Sekunden halten`
+  );
+}
+
+deleteChatButton.addEventListener("click", openDeleteConfirm);
+
+deleteChatButton.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+
+  // Mit der Maus beginnt das Löschen sofort beim ersten Drücken. Auf dem
+  // Touchscreen öffnet das erste Antippen nur das Feld.
+  if (event.pointerType === "mouse") openDeleteConfirm();
+
+  if (!deleteConfirmOpen()) return;
+
+  try {
+    deleteChatButton.setPointerCapture(event.pointerId);
+  } catch {}
+
+  startHold();
+});
+
+// Rutscht der Finger deutlich vom Knopf, gilt das als Loslassen.
+deleteChatButton.addEventListener("pointermove", event => {
+  if (!hold.active) return;
+
+  const box = deleteChatButton.getBoundingClientRect();
+
+  if (
+    event.clientX < box.left - 24 ||
+    event.clientX > box.right + 24 ||
+    event.clientY < box.top - 24 ||
+    event.clientY > box.bottom + 24
+  ) {
+    endHold();
+  }
+});
+
+for (const name of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) {
+  deleteChatButton.addEventListener(name, endHold);
+}
+
+window.addEventListener("blur", endHold);
+document.addEventListener("visibilitychange", endHold);
+
+// Auf dem iPhone sonst: Textauswahl und Kontextmenü bei langem Druck.
+deleteChatButton.addEventListener("touchstart", event => {
+  if (deleteConfirmOpen() && event.cancelable) event.preventDefault();
+}, { passive: false });
+
+deleteChatButton.addEventListener("contextmenu", event => event.preventDefault());
+
+deleteChatButton.addEventListener("keydown", event => {
+  if (![" ", "Enter"].includes(event.key) || !deleteConfirmOpen()) return;
+
+  event.preventDefault();
+
+  if (!event.repeat) startHold();
+});
+
+deleteChatButton.addEventListener("keyup", event => {
+  if ([" ", "Enter"].includes(event.key)) endHold();
+});
+
+/* =========================================================
+   Suche im geöffneten Chat
+   ========================================================= */
+const chatTopbar = document.querySelector(".wa-chat-topbar");
+const chatSearchBar = $("chatSearchBar");
+const chatSearchInput = $("chatSearchInput");
+const chatSearchClear = $("chatSearchClear");
+const chatSearchCount = $("chatSearchCount");
+const chatSearchOlder = $("chatSearchOlder");
+const chatSearchNewer = $("chatSearchNewer");
+
+const CHAT_SEARCH_SKIP = [
+  ".katex",
+  ".wa-date-pill",
+  ".wa-msg-meta",
+  ".wa-typing",
+  ".wa-caret",
+  "[inert]",
+  "[hidden]",
+  ".hidden-element",
+  "button:not(.quiz-option)",
+  "select",
+  "textarea",
+  "style",
+  "script",
+  "svg"
+].join(", ");
+
+// "hits" enthält je Treffer die zugehörigen Markierungen, älteste zuerst.
+const chatSearch = { open: false, query: "", hits: [], index: -1, frame: 0 };
+
+const chatSearchObserver = new MutationObserver(() => {
+  if (chatSearch.frame) return;
+
+  chatSearch.frame = requestAnimationFrame(() => {
+    chatSearch.frame = 0;
+    if (chatSearch.open) runChatSearch(false);
+  });
+});
+
+function watchChatForSearch() {
+  chatSearchObserver.observe(messagesDiv, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["inert", "hidden", "open"]
+  });
+}
+
+/* Kleinschreibung und Umlaute angleichen, dabei die Textstellen merken. */
+function foldForSearch(text) {
+  const replacements = { "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss" };
+  const positions = [];
+  let folded = "";
+
+  for (let index = 0; index < text.length; index++) {
+    let char = text[index].toLowerCase();
+
+    char = replacements[char] || (/\s/.test(char) ? " " : char);
+
+    for (const part of char) {
+      folded += part;
+      positions.push(index);
+    }
+  }
+
+  return { folded, positions };
+}
+
+function clearChatHits() {
+  const parents = new Set();
+
+  messagesDiv.querySelectorAll("mark.chat-hit").forEach(mark => {
+    parents.add(mark.parentNode);
+    mark.replaceWith(...mark.childNodes);
+  });
+
+  parents.forEach(parent => parent.normalize());
+
+  chatSearch.hits = [];
+  chatSearch.index = -1;
+}
+
+/* Zusammenhängende Textblöcke sammeln, auch über Fettdruck hinweg. */
+function collectSearchBlocks() {
+  const blocks = [];
+  let current = null;
+
+  const walker = document.createTreeWalker(
+    messagesDiv,
+    NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return NodeFilter.FILTER_ACCEPT;
+        if (node.matches(CHAT_SEARCH_SKIP)) {
+          current = null;
+          return NodeFilter.FILTER_REJECT;
+        }
+
+        const details = node.parentElement?.closest("details:not([open])");
+
+        return details && !node.closest("summary")
+          ? NodeFilter.FILTER_REJECT
+          : NodeFilter.FILTER_ACCEPT;
+      }
+    }
+  );
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+
+    if (node.nodeType !== Node.TEXT_NODE) {
+      if (node.tagName === "BR") current = null;
+      continue;
+    }
+
+    if (!node.data) continue;
+
+    let block = node.parentElement;
+
+    while (
+      block !== messagesDiv &&
+      getComputedStyle(block).display.startsWith("inline")
+    ) {
+      block = block.parentElement;
+    }
+
+    if (!current || current.block !== block) {
+      current = { block, nodes: [], text: "" };
+      blocks.push(current);
+    }
+
+    current.nodes.push({ node, start: current.text.length });
+    current.text += node.data;
+  }
+
+  return blocks;
+}
+
+function markChatHits(query) {
+  const needle = foldForSearch(query.trim()).folded;
+  const hits = [];
+
+  if (!needle) return hits;
+
+  for (const block of collectSearchBlocks()) {
+    const { folded, positions } = foldForSearch(block.text);
+    const ranges = [];
+    let at = folded.indexOf(needle);
+
+    while (at !== -1) {
+      ranges.push({
+        start: positions[at],
+        end: positions[at + needle.length - 1] + 1,
+        marks: []
+      });
+
+      at = folded.indexOf(needle, at + needle.length);
+    }
+
+    // Von hinten nach vorn, damit die Textstellen gültig bleiben.
+    for (const range of [...ranges].reverse()) {
+      for (const { node, start } of [...block.nodes].reverse()) {
+        const from = Math.max(0, range.start - start);
+        const to = Math.min(node.data.length, range.end - start);
+
+        if (from >= to) continue;
+
+        const part = from ? node.splitText(from) : node;
+
+        if (to - from < part.data.length) part.splitText(to - from);
+
+        const mark = document.createElement("mark");
+        mark.className = "chat-hit";
+        part.replaceWith(mark);
+        mark.appendChild(part);
+        range.marks.unshift(mark);
+
+        if (!from) {
+          const entry = block.nodes.find(item => item.node === node);
+          entry.node = document.createTextNode("");
+        }
+      }
+    }
+
+    hits.push(...ranges.filter(range => range.marks.length).map(range => range.marks));
+  }
+
+  return hits;
+}
+
+function paintChatSearchState() {
+  const total = chatSearch.hits.length;
+  const position = total - chatSearch.index;
+
+  chatSearch.hits.forEach((marks, index) => {
+    marks.forEach(mark =>
+      mark.classList.toggle("is-active", index === chatSearch.index)
+    );
+  });
+
+  chatSearchOlder.disabled = !total || chatSearch.index === 0;
+  chatSearchNewer.disabled = !total || chatSearch.index === total - 1;
+  chatSearchClear.hidden = !chatSearchInput.value;
+
+  if (!chatSearch.query.trim()) {
+    chatSearchCount.textContent = "";
+  } else if (!total) {
+    chatSearchCount.textContent = "Keine Ergebnisse";
+  } else {
+    chatSearchCount.textContent =
+      `${position} von ${total} ${total === 1 ? "Ergebnis" : "Ergebnisse"}`;
+  }
+}
+
+function scrollToChatHit(smooth) {
+  const mark = chatSearch.hits[chatSearch.index]?.[0];
+
+  if (!mark) return;
+
+  // Erst innere Bereiche (z. B. Lernkarten) verschieben, dann den Chat.
+  for (
+    let area = mark.parentElement;
+    area && area !== messagesDiv;
+    area = area.parentElement
+  ) {
+    const style = getComputedStyle(area);
+    const box = area.getBoundingClientRect();
+    const target = mark.getBoundingClientRect();
+
+    if (/(auto|scroll)/.test(style.overflowY) && area.scrollHeight > area.clientHeight + 1) {
+      area.scrollTop += target.top - box.top - (area.clientHeight - target.height) / 2;
+    }
+
+    if (/(auto|scroll)/.test(style.overflowX) && area.scrollWidth > area.clientWidth + 1) {
+      area.scrollLeft += target.left - box.left - (area.clientWidth - target.width) / 2;
+    }
+  }
+
+  const box = messagesDiv.getBoundingClientRect();
+  const target = mark.getBoundingClientRect();
+  const reserve = parseFloat(getComputedStyle(messagesDiv).paddingBottom) || 0;
+  const visibleHeight = messagesDiv.clientHeight - reserve;
+
+  followBottom = false;
+
+  messagesDiv.scrollTo({
+    top:
+      messagesDiv.scrollTop +
+      target.top - box.top -
+      (visibleHeight - target.height) / 2,
+    behavior: smooth && !reducedMotion.matches ? "smooth" : "auto"
+  });
+}
+
+/* Neue Eingaben springen zum neuesten Treffer, sonst bleibt die Position. */
+function runChatSearch(jump) {
+  const previousPosition = chatSearch.hits.length - chatSearch.index;
+
+  chatSearchObserver.disconnect();
+  clearChatHits();
+  chatSearch.hits = markChatHits(chatSearch.query);
+
+  const total = chatSearch.hits.length;
+
+  chatSearch.index = jump
+    ? total - 1
+    : Math.max(0, Math.min(total - 1, total - previousPosition));
+
+  if (!total) chatSearch.index = -1;
+
+  paintChatSearchState();
+  watchChatForSearch();
+
+  if (jump) scrollToChatHit(false);
+}
+
+function moveChatSearch(step) {
+  const next = chatSearch.index + step;
+
+  if (next < 0 || next >= chatSearch.hits.length) return;
+
+  chatSearch.index = next;
+  paintChatSearchState();
+  scrollToChatHit(true);
+}
+
+function openChatSearch() {
+  if (!currentPerson || chatSearch.open) return;
+
+  stopRecording();
+  closeComposerMenu();
+
+  chatSearch.open = true;
+  chatSearch.query = "";
+  chatSearchInput.value = "";
+  chatTopbar.classList.add("is-searching");
+  composer.classList.add("is-searching");
+  chatSearchBar.removeAttribute("inert");
+  chatSearchBar.setAttribute("aria-hidden", "false");
+
+  paintChatSearchState();
+  watchChatForSearch();
+
+  // Direkt im Antippen fokussieren, sonst öffnet iOS die Tastatur nicht.
+  focusWithoutScroll(chatSearchInput);
+  settleViewport();
+}
+
+function closeChatSearch() {
+  if (!chatSearch.open) return;
+
+  chatSearch.open = false;
+  chatSearch.query = "";
+  chatSearchObserver.disconnect();
+  cancelAnimationFrame(chatSearch.frame);
+  chatSearch.frame = 0;
+  clearChatHits();
+
+  chatSearchInput.blur();
+  chatTopbar.classList.remove("is-searching");
+  composer.classList.remove("is-searching");
+  chatSearchBar.setAttribute("inert", "");
+  chatSearchBar.setAttribute("aria-hidden", "true");
+  settleViewport();
+}
+
+$("chatSearchBtn").addEventListener("click", openChatSearch);
+$("chatSearchClose").addEventListener("click", closeChatSearch);
+
+chatSearchInput.addEventListener("input", () => {
+  chatSearch.query = chatSearchInput.value;
+  runChatSearch(true);
+});
+
+chatSearchClear.addEventListener("click", () => {
+  chatSearchInput.value = "";
+  chatSearch.query = "";
+  runChatSearch(false);
+  focusWithoutScroll(chatSearchInput);
+});
+
+chatSearchOlder.addEventListener("click", () => moveChatSearch(-1));
+chatSearchNewer.addEventListener("click", () => moveChatSearch(1));
+
+// Die Tastatur soll beim Tippen auf Pfeile und Löschkreuz offen bleiben.
+for (const element of [$("chatSearchNav"), chatSearchClear]) {
+  element.addEventListener("mousedown", event => event.preventDefault());
+}
+
+chatSearchInput.addEventListener("keydown", event => {
+  if (event.isComposing) return;
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+    moveChatSearch(event.shiftKey ? 1 : -1);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeChatSearch();
+    focusWithoutScroll(menuButton);
+  }
+});
+
 
 function normalizeSearch(text) {
   return String(text || "")
