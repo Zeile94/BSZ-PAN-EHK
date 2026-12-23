@@ -78,13 +78,10 @@ try {
   --focus-soft: #8dc5ff;
   --veil: rgba(10, 10, 10, 0.55);
   --backdrop: rgba(0, 0, 0, 0.76);
-  --menu: #3a3a3c;
   --menu-shadow: rgba(0, 0, 0, .45);
   --hit: rgba(190, 138, 60, .38);
   --hit-active: #a87a35;
   --hit-active-text: #ffffff;
-  --upload-track: #1f4a4c;
-  --upload-fill: #a8dcd9;
   --gate-veil: rgba(0, 0, 0, 0.45);
   --image-filter: none;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23b6b6bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -138,13 +135,10 @@ html[data-theme="light"] {
   --focus-soft: #007aff;
   --veil: rgba(255, 255, 255, 0.6);
   --backdrop: rgba(0, 0, 0, 0.4);
-  --menu: #dde1e8;
   --menu-shadow: rgba(0, 0, 0, .2);
   --hit: rgba(255, 190, 60, .42);
   --hit-active: #f2a92c;
   --hit-active-text: #111114;
-  --upload-track: #bfe0de;
-  --upload-fill: #14827c;
   --gate-veil: rgba(0, 0, 0, 0.12);
   --image-filter: invert(1);
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2366666c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -158,24 +152,18 @@ html[data-theme="light"] {
 /* Umschalter für Tag- und Nachtmodus */
 .wa-search-row {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 10px;
-}
-
-.wa-search-row .wa-search-box {
-  flex: 1;
-  min-width: 0;
 }
 
 .theme-toggle {
   position: relative;
-  flex: 0 0 66px;
-  width: 66px;
-  height: 36px;
-  align-self: center;
+  flex: 0 0 74px;
+  width: 74px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: 22px;
   background: var(--surface);
   cursor: pointer;
 }
@@ -187,7 +175,7 @@ html[data-theme="light"] {
   bottom: 3px;
   left: 3px;
   right: 33px;
-  border-radius: 15px;
+  border-radius: 19px;
   background: #ffffff;
   color: #111114;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
@@ -270,13 +258,10 @@ html[data-theme="light"] .theme-toggle-moon { opacity: 0; }
 @property --focus-soft { syntax: "<color>"; inherits: true; initial-value: #8dc5ff; }
 @property --veil { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 10, 0.55); }
 @property --backdrop { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.76); }
-@property --menu { syntax: "<color>"; inherits: true; initial-value: #3a3a3c; }
 @property --menu-shadow { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, .45); }
 @property --hit { syntax: "<color>"; inherits: true; initial-value: rgba(190, 138, 60, .38); }
 @property --hit-active { syntax: "<color>"; inherits: true; initial-value: #a87a35; }
 @property --hit-active-text { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
-@property --upload-track { syntax: "<color>"; inherits: true; initial-value: #1f4a4c; }
-@property --upload-fill { syntax: "<color>"; inherits: true; initial-value: #a8dcd9; }
 @property --gate-veil { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.45); }
 
 html.theme-fade {
@@ -325,13 +310,10 @@ html.theme-fade {
     --focus-soft var(--theme-duration) ease-in-out,
     --veil var(--theme-duration) ease-in-out,
     --backdrop var(--theme-duration) ease-in-out,
-    --menu var(--theme-duration) ease-in-out,
     --menu-shadow var(--theme-duration) ease-in-out,
     --hit var(--theme-duration) ease-in-out,
     --hit-active var(--theme-duration) ease-in-out,
     --hit-active-text var(--theme-duration) ease-in-out,
-    --upload-track var(--theme-duration) ease-in-out,
-    --upload-fill var(--theme-duration) ease-in-out,
     --gate-veil var(--theme-duration) ease-in-out;
 }
 
@@ -551,31 +533,83 @@ select:focus-visible {
   fill: var(--text);
 }
 
-.wa-search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 10px;
+/* Suchfeld: gleiche Optik auf der Startseite und im Chat. */
+.search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 22px;
   background: var(--surface);
 }
 
-.wa-search-box svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: var(--dim);
+.search-field svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.wa-search-box input {
+.search-lens {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  color: var(--dim);
+}
+
+.search-field input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-width: 0;
-  border: none;
+  height: 100%;
+  padding: 0 46px 0 44px;
+  border: 0;
   outline: none;
   background: transparent;
   color: var(--text);
+  caret-color: var(--blue);
   font-size: 16px;
 }
+
+.search-field input:placeholder-shown { padding-right: 10px; }
+.search-field input::placeholder { color: var(--dim); opacity: 1; }
+
+.search-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.search-field .search-clear svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 12px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--text);
+  stroke-width: 2.4;
+}
+
+/* Beim Wechsel zwischen Übersicht und Chat gleitet das Suchfeld sichtbar mit. */
+.search-flight {
+  position: absolute;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.phone.is-search-flying .search-field:not(.search-flight) { visibility: hidden; }
 
 .wa-chat-items {
   flex: 1 1 0%;
@@ -708,7 +742,7 @@ select:focus-visible {
   flex-shrink: 0;
   padding: 0;
   border-radius: 50%;
-  border: 0.5px solid rgba(var(--ink-rgb), 0.08);
+  border: 0;
   background: var(--profile);
   cursor: pointer;
 }
@@ -727,7 +761,6 @@ select:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 4px 14px 4px 4px;
-  border: 0.5px solid rgba(var(--ink-rgb), 0.08);
   border-radius: 24px;
   background: var(--profile);
 }
@@ -1380,7 +1413,6 @@ select:focus-visible {
 .wa-composer .wa-input-pill,
 .wa-composer .input-field { pointer-events: inherit; }
 
-.wa-mic-btn,
 .wa-send-btn {
   width: 38px;
   height: 38px;
@@ -1393,27 +1425,19 @@ select:focus-visible {
   cursor: pointer;
 }
 
-.wa-mic-btn,
 .wa-send-btn {
   border-radius: 50%;
   background: var(--blue);
   color: #ffffff;
 }
 
-.wa-mic-btn svg,
 .wa-send-btn svg {
   width: 20px;
   height: 20px;
   fill: currentColor;
 }
 
-.wa-mic-btn.recording {
-  background: #ff3b30;
-  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.22);
-}
-
-.wa-send-btn:not(:disabled):active,
-.wa-mic-btn:not(:disabled):active {
+.wa-send-btn:not(:disabled):active {
   background: #04488f;
   box-shadow: none;
 }
@@ -1462,14 +1486,14 @@ button:disabled {
 }
 
 /* =========================================================
-   Plus-Menü: Bild/Datei hochladen, im Chat suchen, Chat löschen
+   Plus-Menü: Hochladen, Suchen, Spracheingabe, Chat löschen
    ========================================================= */
 
 .goo-defs { position: absolute; pointer-events: none; }
 
 .composer-menu {
   --item: 46px;
-  --radius: 78px;
+  --radius: 104px;
   --menu-ease: cubic-bezier(0.3, 1.25, 0.5, 1);
   position: relative;
   z-index: 3;
@@ -1483,17 +1507,20 @@ button:disabled {
 .menu-item.upload { --x: 0px; --y: calc(var(--radius) * -1); }
 
 .menu-blob.search,
-.menu-item.search { --x: calc(var(--radius) * 0.7071); --y: calc(var(--radius) * -0.7071); }
+.menu-item.search { --x: calc(var(--radius) * 0.5); --y: calc(var(--radius) * -0.866); }
+
+.menu-blob.voice,
+.menu-item.voice { --x: calc(var(--radius) * 0.866); --y: calc(var(--radius) * -0.5); }
 
 .menu-blob.delete,
 .menu-item.delete { --x: var(--radius); --y: 0px; }
 
 .menu-goo {
   position: absolute;
-  top: -110px;
+  top: -140px;
   left: -30px;
-  width: 200px;
-  height: 178px;
+  width: 230px;
+  height: 208px;
   pointer-events: none;
 }
 
@@ -1501,12 +1528,12 @@ button:disabled {
 
 .menu-blob {
   position: absolute;
-  top: 106px;
+  top: 136px;
   left: 26px;
   width: var(--item);
   height: var(--item);
   border-radius: 50%;
-  background: var(--menu);
+  background: var(--profile);
   transform: scale(0.6);
   transition:
     transform 380ms var(--menu-ease),
@@ -1514,7 +1541,7 @@ button:disabled {
 }
 
 .menu-blob.plus {
-  top: 110px;
+  top: 140px;
   left: 30px;
   width: 38px;
   height: 38px;
@@ -1585,13 +1612,17 @@ button:disabled {
 
 .composer-menu.is-open .menu-item:disabled { opacity: 0.4; }
 
-.composer-menu.is-open .menu-blob.search,
-.composer-menu.is-open .menu-item.search { transition-delay: 45ms; }
-.composer-menu.is-open .menu-blob.delete,
-.composer-menu.is-open .menu-item.delete { transition-delay: 90ms; }
+/* Gleiche Farbe wie das Plus, der Schatten hebt die Kreise vom Chat ab. */
+.composer-menu.is-open:not(.is-confirming) .menu-item { box-shadow: 0 1px 6px var(--menu-shadow); }
 
-.composer-menu.is-open.is-confirming .menu-item,
-.composer-menu.is-open.is-uploading .menu-item { transition-delay: 0s; }
+.composer-menu.is-open .menu-blob.search,
+.composer-menu.is-open .menu-item.search { transition-delay: 35ms; }
+.composer-menu.is-open .menu-blob.voice,
+.composer-menu.is-open .menu-item.voice { transition-delay: 70ms; }
+.composer-menu.is-open .menu-blob.delete,
+.composer-menu.is-open .menu-item.delete { transition-delay: 105ms; }
+
+.composer-menu.is-open.is-confirming .menu-item { transition-delay: 0s; }
 
 .menu-button {
   position: absolute;
@@ -1616,6 +1647,23 @@ button:disabled {
 
 .composer-menu.is-open .menu-button svg { transform: rotate(135deg); }
 
+/* Während der Spracheingabe: rotes Mikrofon statt Plus, Antippen beendet. */
+.menu-button .menu-record-icon { display: none; }
+
+.composer-menu.is-recording .menu-button {
+  background: #ff3b30;
+  color: #ffffff;
+  animation: menuRecordPulse 1.4s ease-in-out infinite;
+}
+
+.composer-menu.is-recording .menu-button svg { display: none; }
+.composer-menu.is-recording .menu-button .menu-record-icon { display: block; }
+
+@keyframes menuRecordPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 59, 48, 0.14); }
+}
+
 .menu-status {
   position: absolute;
   width: 1px;
@@ -1630,30 +1678,25 @@ button:disabled {
 .wa-composer.menu-open .wa-input-pill { opacity: 0.25; }
 
 /* Nur die gewählte Funktion bleibt stehen. */
-.composer-menu.is-confirming .menu-item:not(.delete),
-.composer-menu.is-uploading .menu-item:not(.upload) {
+.composer-menu.is-confirming .menu-item:not(.delete) {
   opacity: 0;
   visibility: hidden;
   transform: scale(0.4);
 }
 
-.composer-menu.is-confirming .menu-blob:not(.plus),
-.composer-menu.is-uploading .menu-blob:not(.plus) { opacity: 0; }
+.composer-menu.is-confirming .menu-blob:not(.plus) { opacity: 0; }
 
-.composer-menu.is-confirming .menu-blob:not(.plus, .delete),
-.composer-menu.is-uploading .menu-blob:not(.plus, .upload) { transform: scale(0.6); }
+.composer-menu.is-confirming .menu-blob:not(.plus, .delete) { transform: scale(0.6); }
 
 /* Chat löschen: gedrückt halten */
-.hold-fill,
-.upload-fill {
+.hold-fill {
   position: absolute;
   inset: 0;
   opacity: 0;
   transform: translateX(-100%);
+  background: #d5383f;
   pointer-events: none;
 }
-
-.hold-fill { background: #d5383f; }
 
 .hold-label {
   position: absolute;
@@ -1681,41 +1724,6 @@ button:disabled {
 .composer-menu.is-confirming .hold-fill { opacity: 1; }
 .composer-menu.is-confirming .hold-label { opacity: 1; transition-delay: 140ms; }
 
-/* Hochladen: Der Knopf wird zum Ladebalken und wieder zurück. */
-.upload-fill { background: var(--upload-fill); border-radius: 5px; }
-
-.composer-menu.is-uploading .menu-item.upload {
-  top: 8px;
-  width: 190px;
-  height: 10px;
-  background: var(--upload-track);
-  opacity: 1;
-  cursor: default;
-}
-
-.composer-menu.is-uploading .menu-item.upload svg { opacity: 0; }
-.composer-menu.is-uploading .upload-fill { opacity: 1; }
-
-.upload-percent {
-  position: absolute;
-  top: calc(24px - var(--radius));
-  left: 91px;
-  padding: 2px 9px;
-  border-radius: 10px;
-  background: var(--menu);
-  color: var(--text);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.4;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-50%);
-  pointer-events: none;
-  transition: opacity 160ms ease;
-}
-
-.composer-menu.is-uploading .upload-percent { opacity: 1; transition-delay: 160ms; }
-
 /* =========================================================
    Suche im Chat
    ========================================================= */
@@ -1737,13 +1745,6 @@ button:disabled {
 .wa-topbar-left { transition: opacity 180ms ease; }
 
 .chat-search-field {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--surface);
   opacity: 0;
   /* Zuerst ist nur der Kreis mit der Lupe zu sehen, dann rollt er sich aus. */
   clip-path: inset(0 calc(100% - 44px) 0 0 round 22px);
@@ -1752,55 +1753,9 @@ button:disabled {
     opacity 120ms ease 220ms;
 }
 
-.chat-search-lens {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 24px;
-  height: 24px;
-  color: var(--dim);
+.chat-search-field .search-lens {
   transform: rotate(-120deg);
   transition: transform 340ms cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-
-.chat-search-field input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0 46px 0 44px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--text);
-  caret-color: var(--blue);
-  font-size: 16px;
-}
-
-.chat-search-field input::placeholder { color: var(--dim); opacity: 1; }
-
-.chat-search-clear {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--bg);
-  cursor: pointer;
-}
-
-.chat-search-clear svg {
-  display: block;
-  width: 20px;
-  height: 20px;
-  margin: 12px;
-  padding: 2px;
-  border-radius: 50%;
-  background: var(--text);
-  stroke-width: 2.4;
 }
 
 .chat-search-close {
@@ -1820,7 +1775,7 @@ button:disabled {
 
 .chat-search-close svg { display: block; width: 24px; height: 24px; margin: 10px; }
 
-.wa-chat-topbar.is-searching .wa-topbar-left {
+.wa-chat-topbar.is-searching:not(.is-search-below) .wa-topbar-left {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1838,12 +1793,40 @@ button:disabled {
   transition-delay: 60ms, 0s;
 }
 
-.wa-chat-topbar.is-searching .chat-search-lens { transform: none; }
+.wa-chat-topbar.is-searching .search-lens { transform: none; }
 
 .wa-chat-topbar.is-searching .chat-search-close {
   opacity: 1;
   transform: none;
   transition-delay: 140ms;
+}
+
+/* Aus der Übersicht übernommene Suche: eigene Zeile unter Name und Aufgabe. */
+.wa-chat-topbar { transition: padding-bottom 280ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+
+.wa-chat-topbar.is-search-below {
+  padding-bottom: 64px;
+  transition: none;
+}
+
+html:not(.tablet-layout) .is-search-below :is(
+  .chat-search-bar,
+  .chat-search-field,
+  .search-lens,
+  .chat-search-close
+) { transition: none; }
+
+/* Beim Schließen bleibt das Feld in seiner Zeile und blendet dort aus. */
+.wa-chat-topbar.is-search-leaving { overflow: hidden; }
+
+.wa-chat-topbar.is-search-leaving .chat-search-bar {
+  top: calc(var(--header-top-padding) + 54px);
+  bottom: auto;
+}
+
+.wa-chat-topbar.is-search-leaving .chat-search-field {
+  clip-path: inset(0 0 0 0 round 22px);
+  transition: opacity 140ms ease;
 }
 
 .chat-search-nav {
@@ -1907,6 +1890,7 @@ mark.chat-hit.is-active {
 
 @media (prefers-reduced-motion: reduce) {
   .composer-menu *,
+  .wa-chat-topbar,
   .chat-search-bar,
   .chat-search-bar *,
   .wa-topbar-left,
@@ -2506,7 +2490,7 @@ mark.chat-hit.is-active {
   .wa-chat-topbar .header-logo-group svg { height: 25px; }
   .wa-chat-topbar .header-logo-group svg { width: 25px; }
   .wa-composer { gap: 6px; padding-left: 6px; padding-right: 6px; }
-  .wa-mic-btn, .wa-send-btn { width: 34px; height: 34px; }
+  .wa-send-btn { width: 34px; height: 34px; }
   .wa-msg-bubble.learning-bubble { padding-left: 11px; padding-right: 11px; }
   .flash-face { min-height: 210px; }
   .flash-navigation .learning-button,
@@ -3865,7 +3849,7 @@ html.standalone-layout-test .wa-composer:not(.keyboard-open) { padding-bottom: 4
 #tabletEmptyState { display: none; }
 
 html.tablet-layout {
-  --sidebar-width: clamp(300px, 36vw, 360px);
+  --sidebar-width: clamp(320px, 36vw, 360px);
 }
 
 html.tablet-layout .phone { max-width: none; }
@@ -4000,12 +3984,17 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
       </div>
 
       <div class="wa-search-row">
-        <div class="wa-search-box">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        <div id="listSearchField" class="search-field" role="search">
+          <svg class="search-lens" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.2" />
+            <path d="m15.2 15.2 5 5" />
           </svg>
 
-          <input id="searchInput" type="search" placeholder="Suchen" aria-label="Chats durchsuchen" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="In den Chats suchen" aria-label="In den Chats suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+
+          <button id="searchClear" class="search-clear" type="button" aria-label="Suchbegriff löschen" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </button>
         </div>
 
         <button id="themeToggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Tagmodus">
@@ -4056,15 +4045,15 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
       </div>
 
       <div id="chatSearchBar" class="chat-search-bar" role="search" aria-hidden="true" inert>
-        <div class="chat-search-field">
-          <svg class="chat-search-lens" viewBox="0 0 24 24" aria-hidden="true">
+        <div id="chatSearchField" class="search-field chat-search-field">
+          <svg class="search-lens" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.2" />
             <path d="m15.2 15.2 5 5" />
           </svg>
 
           <input id="chatSearchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="Im Chat suchen" aria-label="Im Chat suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
 
-          <button id="chatSearchClear" class="chat-search-clear" type="button" aria-label="Suchbegriff löschen" hidden>
+          <button id="chatSearchClear" class="search-clear" type="button" aria-label="Suchbegriff löschen" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
           </button>
         </div>
@@ -4145,13 +4134,13 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
     <div class="menu-goo" aria-hidden="true">
       <span class="menu-blob upload"></span>
       <span class="menu-blob search"></span>
+      <span class="menu-blob voice"></span>
       <span class="menu-blob delete"></span>
       <span class="menu-blob plus"></span>
     </div>
 
     <div id="composerMenuItems" class="menu-items" role="group" aria-label="Weitere Funktionen" inert>
       <button id="uploadBtn" class="menu-item upload" type="button" aria-label="Bild oder Datei hochladen">
-        <span class="upload-fill" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
           <circle cx="8.6" cy="9.4" r="1.5" />
@@ -4166,6 +4155,13 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
         </svg>
       </button>
 
+      <button id="micBtn" class="menu-item voice" type="button" aria-label="Spracheingabe starten">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V21" />
+        </svg>
+      </button>
+
       <button id="deleteChatBtn" class="menu-item delete" type="button" aria-label="Chat löschen">
         <span class="hold-fill" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -4173,12 +4169,15 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
         </svg>
         <span class="hold-label" aria-hidden="true">Zum Löschen halten</span>
       </button>
-
-      <span id="uploadPercent" class="upload-percent" aria-hidden="true">0 %</span>
     </div>
 
     <button id="menuBtn" class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="composerMenuItems">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+
+      <svg class="menu-record-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V21" />
+      </svg>
     </button>
 
     <span id="composerMenuStatus" class="menu-status" role="status"></span>
@@ -4216,12 +4215,6 @@ html.tablet-layout .wa-messages-area > .learning-entry-actions {
 
     <div id="inputField" class="input-field" contenteditable="true" role="textbox" aria-label="Nachricht" aria-multiline="true" placeholder="Nachricht"></div>
   </div>
-
-  <button id="micBtn" class="wa-mic-btn" type="button" aria-label="Spracheingabe starten">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 14c1.66 0 3-1.34 3-3V5a3 3 0 0 0-6 0v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
-    </svg>
-  </button>
 
   <button id="sendBtn" class="wa-send-btn" type="button" aria-label="Nachricht senden">
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -4472,6 +4465,7 @@ const micButton = $("micBtn");
 const sendButton = $("sendBtn");
 const uploadButton = $("uploadBtn");
 const menuButton = $("menuBtn");
+const composerMenu = $("composerMenu");
 const fileInput = $("fileInput");
 const searchInput = $("searchInput");
 const learningDialog = $("learningDialog");
@@ -4883,8 +4877,9 @@ function applyChatListFilter() {
       profile.name,
       profile.role,
       profile.desc,
-      ...histories[person].map(
-        message => message.text || message.caption || message.fileName || ""
+      // Ohne Sternchen, sonst fehlen Wörter mit teilweisem Fettdruck.
+      ...histories[person].map(message =>
+        (message.text || message.caption || message.fileName || "").replace(/\*/g, "")
       ),
       $("preview-" + person)?.textContent || ""
     ].join(" "));
@@ -7369,13 +7364,15 @@ function updateComposer() {
   menuButton.disabled = !currentPerson;
   fileInput.disabled = busy || !currentPerson;
 
-  micButton.classList.toggle("recording", recording || speechStarting);
+  const listening = recording || speechStarting;
 
-  micButton.setAttribute(
+  composerMenu.classList.toggle("is-recording", listening);
+
+  menuButton.setAttribute(
     "aria-label",
-    recording || speechStarting
+    listening
       ? "Spracheingabe beenden"
-      : "Spracheingabe starten oder ergänzen"
+      : menuIsOpen() ? "Menü schließen" : "Menü öffnen"
   );
 
   document.querySelectorAll(".learning-entry-button").forEach(button => {
@@ -7540,6 +7537,7 @@ function finishClose(token) {
 
   clearSwipeStyles();
   setPanelVisible(composer, false);
+  closeChatSearch();
   syncComposerVisibility();
 }
 
@@ -7553,6 +7551,7 @@ function openChat(person) {
       if (navigationState === "chat") {
         suppressAutoGreeting.delete(person);
         startAutoGreeting(person);
+        openChatSearchFromList();
       }
 
       return;
@@ -7609,6 +7608,7 @@ function openChat(person) {
 
   followBottom = true;
   updateComposer();
+  openChatSearchFromList();
   settleViewport();
 
   void chatView.offsetWidth;
@@ -7624,6 +7624,10 @@ function openChat(person) {
     if (token !== navigationToken || navigationState !== "opening") return;
 
     clearSelection();
+
+    if (chatSearch.fromList) {
+      flySearchField($("listSearchField"), listView, $("chatSearchField"), chatView, NAV_OPEN_MS);
+    }
 
     listView.setAttribute("inert", "");
     listView.setAttribute("aria-hidden", "true");
@@ -7657,7 +7661,13 @@ function beginClose({
 
   stopRecording();
   closeComposerMenu();
-  closeChatSearch();
+
+  // Eine übernommene Suche bleibt stehen, bis der Chat hinausgeglitten ist.
+  if (chatSearch.fromList && !tabletLayout) {
+    flySearchField($("chatSearchField"), phone, $("listSearchField"), listView, NAV_CLOSE_MS);
+  } else {
+    closeChatSearch();
+  }
 
   if (leavingPerson) drafts[leavingPerson] = input.innerText;
 
@@ -11212,11 +11222,8 @@ sendButton.addEventListener("click", () => {
 });
 
 micButton.addEventListener("click", () => {
-  if (recording || speechStarting) {
-    stopRecording();
-  } else {
-    startRecording();
-  }
+  closeComposerMenu();
+  startRecording();
 });
 
 input.addEventListener("beforeinput", () => {
@@ -11308,19 +11315,14 @@ input.addEventListener("paste", event => {
 const HOLD_TO_DELETE_MS = 2500;
 const HOLD_RETURN_MS = 450;
 const DELETE_COLLAPSE_MS = 1100;
-const UPLOAD_MIN_MS = 900;
 const MENU_MOTION_MS = 540;
 
-const composerMenu = $("composerMenu");
 const composerMenuItems = $("composerMenuItems");
 const composerMenuStatus = $("composerMenuStatus");
 const deleteChatButton = $("deleteChatBtn");
 const deleteFill = deleteChatButton.querySelector(".hold-fill");
-const uploadFill = uploadButton.querySelector(".upload-fill");
-const uploadPercent = $("uploadPercent");
 
 let menuMotionTimer = null;
-let uploadJob = null;
 
 function menuIsOpen() {
   return composerMenu.classList.contains("is-open");
@@ -11352,16 +11354,16 @@ function setMenuOpen(open) {
 }
 
 function closeComposerMenu() {
-  cancelUpload();
   leaveDeleteConfirm();
   setMenuOpen(false);
 }
 
 menuButton.addEventListener("click", () => {
-  if (menuIsOpen()) {
+  if (recording || speechStarting) {
+    stopRecording();
+  } else if (menuIsOpen()) {
     closeComposerMenu();
   } else {
-    stopRecording();
     composerMenuStatus.textContent = "";
     setMenuOpen(true);
   }
@@ -11373,7 +11375,7 @@ composerMenu.addEventListener("mousedown", event => {
 });
 
 document.addEventListener("pointerdown", event => {
-  if (menuIsOpen() && !uploadJob && !composerMenu.contains(event.target)) {
+  if (menuIsOpen() && !composerMenu.contains(event.target)) {
     closeComposerMenu();
   }
 }, true);
@@ -11387,108 +11389,9 @@ document.addEventListener("keydown", event => {
 
 /* ---------- Bild oder Datei hochladen ---------- */
 
-function paintUpload(fraction) {
-  const percent = Math.round(fraction * 100);
-
-  uploadFill.style.transform = `translateX(${percent - 100}%)`;
-  uploadPercent.textContent = `${percent} %`;
-}
-
-function cancelUpload() {
-  const job = uploadJob;
-
-  if (!job) return;
-
-  uploadJob = null;
-  cancelAnimationFrame(job.frame);
-
-  if (job.reader.readyState === FileReader.LOADING) job.reader.abort();
-
-  composerMenu.classList.remove("is-uploading");
-}
-
-/*
- * Liest die Datei ein und zeigt den Fortschritt an. Sehr kleine Dateien sind
- * sofort gelesen; der Balken läuft dann trotzdem sichtbar durch.
- */
-function startUpload(file, person) {
-  cancelUpload();
-  leaveDeleteConfirm();
-
-  if (file.size > 15 * 1024 * 1024) {
-    alert("Bitte eine Datei unter 15 MB verwenden.");
-    return;
-  }
-
-  const reader = new FileReader();
-
-  const job = {
-    reader,
-    frame: 0,
-    loaded: 0,
-    done: false,
-    startedAt: performance.now()
-  };
-
-  uploadJob = job;
-  setMenuOpen(true);
-  paintUpload(0);
-  composerMenu.classList.add("is-uploading");
-  composerMenuStatus.textContent = "Datei wird geladen.";
-
-  reader.addEventListener("progress", event => {
-    if (event.lengthComputable && event.total) {
-      job.loaded = event.loaded / event.total;
-    }
-  });
-
-  reader.addEventListener("load", () => {
-    job.loaded = 1;
-    job.done = true;
-  });
-
-  reader.addEventListener("error", () => {
-    if (uploadJob !== job) return;
-
-    closeComposerMenu();
-    alert("Die Datei konnte nicht gelesen werden. Bitte versuche es noch einmal.");
-  });
-
-  const step = now => {
-    if (uploadJob !== job) return;
-
-    const elapsed = Math.max(0, now - job.startedAt) / UPLOAD_MIN_MS;
-
-    paintUpload(Math.min(1, elapsed, job.loaded));
-
-    if (!job.done || elapsed < 1) {
-      job.frame = requestAnimationFrame(step);
-      return;
-    }
-
-    // Kurz bei 100 % stehen bleiben, dann wird der Balken wieder zum Knopf.
-    setTimeout(() => {
-      if (uploadJob !== job) return;
-
-      uploadJob = null;
-      composerMenu.classList.remove("is-uploading");
-      composerMenuStatus.textContent = "Datei angehängt.";
-
-      if (currentPerson === person) stageComposerAttachment(file, person);
-
-      setTimeout(() => {
-        if (!uploadJob) closeComposerMenu();
-      }, reducedMotion.matches ? 0 : 420);
-    }, 220);
-  };
-
-  job.frame = requestAnimationFrame(step);
-  reader.readAsArrayBuffer(file);
-}
-
 uploadButton.addEventListener("click", () => {
-  if (uploadJob) return;
-
+  // Das Menü schließt vor der Dateiauswahl und bleibt danach zu.
+  closeComposerMenu();
   stopRecording();
   filePickerPerson = currentPerson;
   fileInput.click();
@@ -11501,7 +11404,7 @@ fileInput.addEventListener("change", () => {
   filePickerPerson = null;
   fileInput.value = "";
 
-  if (file && person && person === currentPerson) startUpload(file, person);
+  if (file && person) stageComposerAttachment(file, person);
 });
 
 /* ---------- Chat löschen: 2,5 Sekunden halten ---------- */
@@ -11564,7 +11467,7 @@ function endHold() {
 
   hold.active = false;
 
-  // Kurz nach dem Loslassen erscheinen wieder alle drei Funktionen.
+  // Kurz nach dem Loslassen erscheinen wieder alle Funktionen.
   clearTimeout(hold.collapseTimer);
   hold.collapseTimer = setTimeout(leaveDeleteConfirm, DELETE_COLLAPSE_MS);
 }
@@ -11669,7 +11572,8 @@ const CHAT_SEARCH_SKIP = [
 ].join(", ");
 
 // "hits" enthält je Treffer die zugehörigen Markierungen, älteste zuerst.
-const chatSearch = { open: false, query: "", hits: [], index: -1, frame: 0 };
+// "fromList" heißt: Der Begriff stammt aus der Suche in der Übersicht.
+const chatSearch = { open: false, fromList: false, query: "", hits: [], index: -1, frame: 0, leaveTimer: 0 };
 
 const chatSearchObserver = new MutationObserver(() => {
   if (chatSearch.frame) return;
@@ -11928,32 +11832,103 @@ function moveChatSearch(step) {
   scrollToChatHit(true);
 }
 
-function openChatSearch() {
-  if (!currentPerson || chatSearch.open) return;
-
-  stopRecording();
-  closeComposerMenu();
-
+function showChatSearch(query, fromList) {
   chatSearch.open = true;
-  chatSearch.query = "";
-  chatSearchInput.value = "";
+  chatSearch.fromList = fromList;
+  chatSearch.query = query;
+  chatSearchInput.value = query;
+  clearTimeout(chatSearch.leaveTimer);
+  chatTopbar.classList.remove("is-search-leaving");
+  chatTopbar.classList.toggle("is-search-below", fromList);
   chatTopbar.classList.add("is-searching");
   composer.classList.add("is-searching");
   chatSearchBar.removeAttribute("inert");
   chatSearchBar.setAttribute("aria-hidden", "false");
 
-  paintChatSearchState();
-  watchChatForSearch();
+  runChatSearch(true);
+}
+
+function openChatSearch() {
+  if (!currentPerson || chatSearch.open) return;
+
+  stopRecording();
+  closeComposerMenu();
+  showChatSearch("", false);
 
   // Direkt im Antippen fokussieren, sonst öffnet iOS die Tastatur nicht.
   focusWithoutScroll(chatSearchInput);
   settleViewport();
 }
 
+/* Steht in der Übersicht ein Begriff, geht die Suche im Chat damit weiter. */
+function openChatSearchFromList() {
+  const query = searchInput.value.trim();
+
+  if (!currentPerson || chatSearch.open || !query) return;
+
+  stopRecording();
+  closeComposerMenu();
+  showChatSearch(query, true);
+}
+
+/* Das Suchfeld gleitet von seinem Platz in der einen Ansicht zu dem in der anderen. */
+let searchFlight = null;
+
+function endSearchFlight() {
+  searchFlight?.remove();
+  searchFlight = null;
+  phone.classList.remove("is-search-flying");
+}
+
+function flySearchField(source, sourceView, target, targetView, duration) {
+  endSearchFlight();
+
+  if (reducedMotion.matches || !source.animate) return;
+
+  const place = (field, view) => {
+    const box = field.getBoundingClientRect();
+    const base = view.getBoundingClientRect();
+
+    return {
+      top: `${box.top - base.top}px`,
+      left: `${box.left - base.left}px`,
+      width: `${box.width}px`
+    };
+  };
+
+  const frames = [place(source, sourceView), place(target, targetView)];
+  const flight = source.cloneNode(true);
+
+  flight.className = "search-field search-flight";
+  flight.removeAttribute("role");
+  flight.setAttribute("aria-hidden", "true");
+  flight.setAttribute("inert", "");
+  flight.querySelector("input").value = source.querySelector("input").value;
+
+  for (const element of [flight, ...flight.querySelectorAll("[id]")]) {
+    element.removeAttribute("id");
+  }
+
+  phone.appendChild(flight);
+  phone.classList.add("is-search-flying");
+  searchFlight = flight;
+
+  const done = () => {
+    if (searchFlight === flight) endSearchFlight();
+  };
+
+  flight.animate(frames, {
+    duration,
+    easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+    fill: "forwards"
+  }).finished.then(done, done);
+}
+
 function closeChatSearch() {
   if (!chatSearch.open) return;
 
   chatSearch.open = false;
+  chatSearch.fromList = false;
   chatSearch.query = "";
   chatSearchObserver.disconnect();
   cancelAnimationFrame(chatSearch.frame);
@@ -11961,7 +11936,16 @@ function closeChatSearch() {
   clearChatHits();
 
   chatSearchInput.blur();
-  chatTopbar.classList.remove("is-searching");
+
+  if (chatTopbar.classList.contains("is-search-below") && navigationState === "chat") {
+    chatTopbar.classList.add("is-search-leaving");
+    chatSearch.leaveTimer = setTimeout(
+      () => chatTopbar.classList.remove("is-search-leaving"),
+      400
+    );
+  }
+
+  chatTopbar.classList.remove("is-searching", "is-search-below");
   composer.classList.remove("is-searching");
   chatSearchBar.setAttribute("inert", "");
   chatSearchBar.setAttribute("aria-hidden", "true");
@@ -11971,15 +11955,25 @@ function closeChatSearch() {
 $("chatSearchBtn").addEventListener("click", openChatSearch);
 $("chatSearchClose").addEventListener("click", closeChatSearch);
 
+/* Bei übernommener Suche bleibt der Begriff in der Übersicht derselbe. */
+function shareChatSearchQuery() {
+  if (!chatSearch.fromList) return;
+
+  searchInput.value = chatSearchInput.value;
+  updateListSearch();
+}
+
 chatSearchInput.addEventListener("input", () => {
   chatSearch.query = chatSearchInput.value;
   runChatSearch(true);
+  shareChatSearchQuery();
 });
 
 chatSearchClear.addEventListener("click", () => {
   chatSearchInput.value = "";
   chatSearch.query = "";
   runChatSearch(false);
+  shareChatSearchQuery();
   focusWithoutScroll(chatSearchInput);
 });
 
@@ -12015,7 +12009,39 @@ function normalizeSearch(text) {
     .trim();
 }
 
-searchInput.addEventListener("input", applyChatListFilter);
+function updateListSearch() {
+  $("searchClear").hidden = !searchInput.value;
+  applyChatListFilter();
+}
+
+function handleListSearchInput() {
+  updateListSearch();
+
+  // Auf dem Tablet liegen Übersicht und Chat nebeneinander.
+  if (!chatSearch.fromList) return;
+
+  if (searchInput.value.trim()) {
+    chatSearchInput.value = searchInput.value;
+    chatSearch.query = searchInput.value;
+    runChatSearch(true);
+  } else {
+    closeChatSearch();
+  }
+}
+
+searchInput.addEventListener("input", handleListSearchInput);
+
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) searchInput.blur();
+});
+
+$("searchClear").addEventListener("mousedown", event => event.preventDefault());
+
+$("searchClear").addEventListener("click", () => {
+  searchInput.value = "";
+  handleListSearchInput();
+  focusWithoutScroll(searchInput);
+});
 
 chatView.addEventListener("touchstart", event => {
   if (
