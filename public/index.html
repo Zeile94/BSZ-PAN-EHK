@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="CWE Chat" />
+<meta name="apple-mobile-web-app-title" content="BSZ PANda" />
+<meta name="application-name" content="BSZ PANda" />
 <meta name="theme-color" id="themeColorMeta" />
-<title>CWE Chat</title>
+<title>BSZ PANda</title>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
 <link rel="preload" as="image" href="Startbildschirm.png" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -3416,7 +3420,6 @@ html[data-theme="light"] .mode-card { --mode-blue-top: #4a8d88; --mode-blue-bott
 #panda canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 
 /* Beim Zerknüllen bleibt er vor dem Blatt sitzen und schaut zu. */
-#panda.is-above-toss { z-index: 151; clip-path: inset(-40% -40% 21% -40%); }
 
 body:has(.phone.gate-active) #panda { visibility: hidden; }
 
@@ -3449,7 +3452,6 @@ body:has(.phone.gate-active) #panda { visibility: hidden; }
   white-space: nowrap;
 }
 
-.scroll-bottom-btn { right: calc(var(--edge) + 112px); }
 
 @media (prefers-reduced-motion: reduce) {
   .history-veil, #chatWindowView::after { transition: none; }
@@ -3804,7 +3806,7 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
 .theme-toggle-knob svg { width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; stroke-width: 1.7; }
 
 /* ---------- Aufgabenleiste ---------- */
-.mode-card { height: 82px; }
+.mode-card { height: 44px; }
 .mode-card::before { flex-basis: 90px; }
 
 .mode-tabs { flex-basis: calc(var(--count) * 66px + 6px); height: 44px; padding: 0 3px; border-radius: 22px; }
@@ -3978,6 +3980,112 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
 
 @media (prefers-reduced-motion: reduce) {
   .gate-code:focus-within .gate-box.is-current::after { animation: none; }
+}
+
+/* ---------- Löschen: kräftig rot ---------- */
+.composer-menu:is(.is-confirming, .is-trashing) .menu-item.delete { background: #dc2a22; color: #ffffff; }
+.composer-menu.is-confirming .menu-item.delete:active { background: #bd1d16; }
+.composer-menu.is-confirming .menu-item.delete::after { background: linear-gradient(168deg, #ffd9d6, rgba(255, 190, 186, 0.5) 30%, rgba(255, 190, 186, 0.2) 65%, rgba(255, 200, 196, 0.6)); }
+.composer-menu.is-trashing .delete-label { opacity: 0.8; }
+
+@media (hover: hover) {
+  .composer-menu.is-confirming .menu-item.delete:hover:not(:active) { background: #e5342b; }
+}
+
+/* ---------- Eingabeleiste erst nach dem Startbild ---------- */
+.wa-composer.is-waiting { visibility: hidden; }
+.is-empty-chat .panda-welcome { transition-delay: 420ms; }
+
+/* ---------- Der Panda spricht ---------- */
+.is-speaking,
+.was-speaking { position: relative; }
+
+.is-speaking {
+  min-width: calc(var(--speech-x, 62px) + 48px);
+  transform-origin: var(--speech-x, 62px) calc(100% + 18px);
+}
+
+.wa-typing.is-speaking { padding: 13px 16px; border-radius: 18px; }
+.wa-typing-row { justify-content: center; gap: 5px; }
+.wa-msg-bubble.is-speaking .wa-caret { display: none; }
+
+:is(.is-speaking, .was-speaking)::before {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(var(--speech-x, 62px) - 2px);
+  width: 34px;
+  height: 18px;
+  background: var(--bot);
+  -webkit-clip-path: path("M12 0H34C30 9 18 15 2 18C10 12 13 7 12 0Z");
+  clip-path: path("M12 0H34C30 9 18 15 2 18C10 12 13 7 12 0Z");
+  transform-origin: 60% 0;
+  pointer-events: none;
+}
+
+.is-popping { animation: speechPop 420ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
+.is-growing { animation: speechGrow 320ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
+.was-speaking::before { animation: speechEnd 260ms ease-in var(--speech-age, 0ms) forwards; }
+.is-fresh { animation: speechFresh 420ms ease-out backwards; }
+
+@keyframes speechPop { from { opacity: 0; transform: translateY(16px) scale(0.2); } }
+@keyframes speechGrow { from { transform: scale(0.86); } }
+@keyframes speechEnd { to { opacity: 0; transform: scale(0.3, 0); } }
+@keyframes speechFresh { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-popping, .is-growing { animation: none; }
+  .was-speaking::before { display: none; }
+}
+
+/* Beim Zurückblättern läuft der Text hinter dem Panda weich aus. */
+#panda::before {
+  content: "";
+  position: absolute;
+  inset: -10% -8% 0;
+  background: radial-gradient(closest-side, var(--chat) 52%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+#panda.is-over-text::before { opacity: 0.9; }
+#panda canvas { position: relative; }
+
+/* Kurze Chats beginnen unten, direkt über dem Panda. */
+#chatWindowView:not(.is-empty-chat) #messagesDiv > :first-child { margin-top: auto; }
+
+/* ---------- Name der Aufgabe nur kurz einblenden ---------- */
+.mode-label { transform-origin: 50% 0; }
+
+.mode-label > span {
+  opacity: 0;
+  scale: 0.35;
+  filter: blur(3px);
+  transition: opacity 200ms ease 60ms, scale 300ms cubic-bezier(0.4, 0, 0.6, 1), filter 260ms ease;
+}
+
+.mode-label.is-open > span { opacity: 1; scale: 1; filter: none; transition: none; }
+
+/* Quiz- und Lernkartenknöpfe machen dem Namen so lange Platz. */
+.hakan-actions-bar { transition: translate 320ms cubic-bezier(0.3, 0.9, 0.3, 1); }
+.is-mode-open .hakan-actions-bar { translate: 0 36px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-label > span, .hakan-actions-bar { transition: none; }
+}
+
+.mode-label > span { translate: -50% 0; transform: none; transform-origin: 50% 0; }
+
+/* Schmale Kopfzeile: Der Verlauf tritt hinter den Symbolen ganz zurück. */
+.wa-messages-area {
+  -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.26) calc(var(--head) - 8px), #000 calc(var(--head) + 16px));
+  mask-image: linear-gradient(rgba(0, 0, 0, 0.26) calc(var(--head) - 8px), #000 calc(var(--head) + 16px));
+}
+
+.history-veil {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
 }
 </style>
 </head>
@@ -8163,11 +8271,13 @@ function renderMessages(person) {
     const typingRow = document.createElement("div");
     typingRow.className = "wa-typing-row";
 
-    typingRow.appendChild(createCaret());
+    for (let i = 0; i < 3; i++) typingRow.appendChild(document.createElement("span")).className = "wa-typing-dot";
 
     typing.appendChild(typingRow);
     messagesDiv.appendChild(typing);
   }
+
+  paintSpeech();
 
   scheduleViewport();
   updateScrollBottomButton();
@@ -8915,6 +9025,7 @@ function updateStreamingBubble(person, message) {
   element.replaceChildren();
   renderContent(element, withoutNames(message, message.text), []);
   Panda.talk();
+  fadeFreshText(element);
   element.appendChild(createCaret());
 
   streamFormulaCleanups = [...formulaCleanups].filter(
@@ -12388,6 +12499,7 @@ function setMenuOpen(open) {
   composerMenuItems.toggleAttribute("inert", !open);
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  placePanda();
 }
 
 function closeComposerMenu() {
@@ -14358,7 +14470,7 @@ const Panda = (() => {
       p.mouth = clamp(0.32 + 0.5 * s, 0, 0.9);
       p.headY = 4 * Math.sin(clock * 8.5); p.tilt = 0.05 * Math.sin(clock * 2.1);
       p.wingR = 0.35 + 0.5 * ease(Math.sin(clock * 2.3)); p.wingL = 0.35 + 0.5 * ease(Math.sin(clock * 2.3 + Math.PI));
-      p.lookX = -0.35; p.lookY = -0.15; p.blush = 0.55;
+      p.lookX = 0.3; p.lookY = -0.4; p.headX = 8; p.blush = 0.55;
     },
     record(p) {
       p.tilt = -0.2 + 0.02 * Math.sin(clock * 4); p.ear = 0.7; p.wingR = 1.95; p.pupil = 1.1; p.lookX = -0.2; p.lookY = 0.2;
@@ -14843,6 +14955,7 @@ const Panda = (() => {
     happyEyes = false; wingsFront = false;
     const active = mood === "talk" || clock < talkUntil ? "talk" : mood;
     MOODS[active](p);
+    const spoken = p.mouth;
     if (gesture) {
       const t = clock - gesture.start;
       if (t >= gesture.span) {
@@ -14854,6 +14967,8 @@ const Panda = (() => {
         p.prop = 0; GESTURES[gesture.name][1](p, t, k);
       }
     }
+    // Er spricht auch dann weiter, wenn er dabei winkt oder lacht.
+    if (active === "talk") p.mouth = spoken;
     if (clock - blinkAt < 0.13 && active !== "sleep") p.lid = 1;
     return p;
   }
@@ -15004,8 +15119,12 @@ function paintMode(id, animate = false) {
     button.tabIndex = active ? 0 : -1;
   }
 
-  setModeLabel(id, animate);
-  moveModeFlow(id, animate);
+  if (animate) showModeLabel(id);
+  else {
+    setModeLabel(id, false);
+    moveModeFlow(id, false);
+  }
+
   pandaWelcome.textContent = MODES[id].welcome;
 }
 
@@ -15016,7 +15135,31 @@ function modeBusy() {
 /* ---------- Gleitende Markierung mit angehängtem Namen ----------
    Symbolfeld, Hals und Name sind eine einzige Form. Beim Wechsel läuft die
    vordere Kante los, die hintere zieht nach; der Name bleibt mittig darunter. */
-const modeFlow = { now: null, from: null, to: null, start: 0, frame: 0, slow: 1 };
+const modeFlow = { now: null, from: null, to: null, start: 0, frame: 0, slow: 1, open: false, timer: 0 };
+
+/* Der Name zeigt sich nur bei einer Auswahl: Er fließt aus dem Symbol, bleibt rund
+   zwei Sekunden stehen, zieht sich zusammen und verschwindet wieder im Symbol. */
+const MODE_LABEL_MS = 2600;
+
+function showModeLabel(id) {
+  const wasOpen = modeFlow.open;
+
+  modeFlow.open = true;
+  modeLabel.classList.add("is-open");
+  chatView.classList.add("is-mode-open");
+  setModeLabel(id, true, wasOpen);
+  moveModeFlow(id, true);
+
+  clearTimeout(modeFlow.timer);
+  modeFlow.timer = setTimeout(hideModeLabel, MODE_LABEL_MS);
+}
+
+function hideModeLabel() {
+  modeFlow.open = false;
+  modeLabel.classList.remove("is-open");
+  chatView.classList.remove("is-mode-open");
+  moveModeFlow(wantedMode || currentPerson, true);
+}
 
 function bezierEase(x1, y1, x2, y2) {
   const at = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
@@ -15041,14 +15184,27 @@ const leadEase = bezierEase(0.3, 0.7, 0.3, 1);
 const trailEase = bezierEase(0.4, 0, 0.2, 1);
 
 /* Umriss: oben das Symbolfeld, unten der Name, dazwischen ein flüssiger Hals. */
-function modeFlowPath({ left, right, labelLeft, labelRight }) {
-  const top = 3, bottom = 41, labelTop = 52, labelBottom = 82;
+function modeFlowPath({ left, right, labelLeft, labelRight, drop }) {
+  const top = 3, bottom = 41, labelTop = 52 - 45 * (1 - drop), labelBottom = labelTop + 30;
   const r = Math.min((bottom - top) / 2, (right - left) / 2), q = (labelBottom - labelTop) / 2;
   const low = Math.max(left + r, labelLeft + q);
   const high = Math.min(right - r, labelRight - q);
   const middle = Math.min(high, Math.max(low, (left + right) / 2));
   const cap = (a, b, y0, y1, e) =>
     `M${a + e} ${y0}H${b - e}A${e} ${(y1 - y0) / 2} 0 0 1 ${b - e} ${y1}H${a + e}A${e} ${(y1 - y0) / 2} 0 0 1 ${a + e} ${y0}Z`;
+
+  if (labelBottom <= bottom + 0.5) return cap(left, right, top, bottom, r);
+
+  // Der Name steckt noch im Symbol: Unten wölbt sich nur ein Tropfen heraus.
+  if (labelTop < bottom + 4) {
+    const middleX = (left + right) / 2, side = r * Math.sin(0.62), start = bottom - (bottom - top) / 2 * (1 - Math.cos(0.62));
+
+    return `M${left + r} ${top}H${right - r}A${r} ${(bottom - top) / 2} 0 0 1 ${right - r} ${bottom}` +
+      `H${middleX + side}L${middleX + side} ${Math.max(start, bottom)}` +
+      `C${middleX + 13} ${bottom + 2} ${middleX + 15} ${labelBottom} ${middleX} ${labelBottom}` +
+      `C${middleX - 15} ${labelBottom} ${middleX - 13} ${bottom + 2} ${middleX - side} ${bottom}` +
+      `H${left + r}A${r} ${(bottom - top) / 2} 0 0 1 ${left + r} ${top}Z`;
+  }
 
   // Kein gemeinsamer Bereich: Der Tropfen reißt kurz ab und verbindet sich wieder.
   if (high < low - 6) return cap(left, right, top, bottom, r) + cap(labelLeft, labelRight, labelTop, labelBottom, q);
@@ -15085,6 +15241,11 @@ function modeFlowTarget(id) {
   const right = left + button.offsetWidth;
   const center = modeTabs.offsetWidth / 2;
 
+  if (!modeFlow.open) {
+    const middle = (left + right) / 2;
+    return { left, right, labelLeft: middle - 15, labelRight: middle + 15, drop: 0 };
+  }
+
   // Der Name steht immer mittig unter der Leiste. Das Feld reicht nach beiden
   // Seiten gleich weit, mindestens bis unter das gewählte Symbol.
   const reach = Math.max(right - center, center - left);
@@ -15094,7 +15255,7 @@ function modeFlowTarget(id) {
     room - shift - center
   );
 
-  return { left, right, labelLeft: center - half, labelRight: center + half };
+  return { left, right, labelLeft: center - half, labelRight: center + half, drop: 1 };
 }
 
 function drawModeFlow(state) {
@@ -15103,7 +15264,8 @@ function drawModeFlow(state) {
   const path = modeFlowPath(state);
   modeTabs.querySelectorAll(".mode-flow path").forEach(element => element.setAttribute("d", path));
   modeLabel.style.width = `${state.labelRight - state.labelLeft}px`;
-  modeLabel.style.transform = `translateX(${state.labelLeft + modeTabs.offsetLeft}px)`;
+  modeLabel.style.opacity = Math.max(0, Math.min(1, (state.drop - 0.6) / 0.3));
+  modeLabel.style.transform = `translate(${state.labelLeft + modeTabs.offsetLeft}px, ${-45 * (1 - state.drop)}px)`;
 }
 
 function stepModeFlow(time) {
@@ -15118,8 +15280,15 @@ function stepModeFlow(time) {
   drawModeFlow({
     left: edge("left", !right, 0),
     right: edge("right", right, 0),
-    labelLeft: edge("labelLeft", true, 60),
-    labelRight: edge("labelRight", true, 60)
+    ...(modeFlow.open ? {
+      labelLeft: edge("labelLeft", true, from.drop < 0.5 ? 200 : 60),
+      labelRight: edge("labelRight", true, from.drop < 0.5 ? 200 : 60),
+      drop: edge("drop", true, 60)
+    } : {
+      labelLeft: edge("labelLeft", false, -120),
+      labelRight: edge("labelRight", false, -120),
+      drop: edge("drop", false, 60)
+    })
   });
 
   modeFlow.frame = passed < 445 ? requestAnimationFrame(stepModeFlow) : 0;
@@ -15141,16 +15310,26 @@ function moveModeFlow(id, animate) {
   const steps = Math.abs(target.left - modeFlow.now.left) / (target.right - target.left);
 
   modeFlow.from = { ...modeFlow.now };
+
+  // War der Name eingezogen, kommt er aus dem neuen Symbol und nicht aus dem alten.
+  if (modeFlow.open && modeFlow.now.drop < 0.05) {
+    const middle = (target.left + target.right) / 2;
+    Object.assign(modeFlow.from, { labelLeft: middle - 15, labelRight: middle + 15 });
+  }
+
   modeFlow.to = target;
   modeFlow.slow = 1.12 + 0.12 * Math.max(0, Math.min(3, steps - 1));
   modeFlow.start = performance.now();
   modeFlow.frame = requestAnimationFrame(stepModeFlow);
 }
 
-function setModeLabel(id, animate) {
+function setModeLabel(id, animate, wasOpen = true) {
   const old = modeLabel.querySelector("span:last-child");
 
-  if (old?.textContent === MODES[id].label) return;
+  if (old?.textContent === MODES[id].label) {
+    if (animate && !wasOpen && !reducedMotion.matches) pourModeLabel(id, old);
+    return;
+  }
 
   const next = document.createElement("span");
   next.textContent = MODES[id].label;
@@ -15158,6 +15337,7 @@ function setModeLabel(id, animate) {
   modeLabel.querySelectorAll("span").forEach(span => { if (span !== old) span.remove(); });
 
   if (old && animate && !reducedMotion.matches) {
+    if (!wasOpen) old.style.visibility = "hidden";
     old.animate([{ opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(4px)" }], { duration: 150, fill: "both" })
       .finished.then(() => old.remove(), () => old.remove());
     modeLabel.appendChild(next);
@@ -15262,7 +15442,11 @@ function selectMode(id, byHand = true) {
     modeChosen = true;
   }
 
-  if (id === (wantedMode || currentPerson)) return;
+  if (id === (wantedMode || currentPerson)) {
+    // Erneutes Antippen zeigt den Namen noch einmal.
+    if (byHand) showModeLabel(id);
+    return;
+  }
 
   paintMode(id, true);
   Panda.setMode(id);
@@ -15400,25 +15584,47 @@ function startSingleChat() {
   Panda.setMode(id, false);
   buildModeTabs();
   toBottom();
-  waitForSplash();
+
+  // Die Eingabeleiste erscheint erst nach dem Startbild.
+  composer.classList.add("is-waiting");
+  waitForSplash($("splashOverlay") !== null);
 }
 
 let pandaGreeted = false;
 
-function waitForSplash() {
+function waitForSplash(waited) {
   if ($("splashOverlay")) {
-    setTimeout(waitForSplash, 60);
+    setTimeout(waitForSplash, 60, true);
     return;
+  }
+
+  composer.classList.remove("is-waiting");
+
+  if (waited && !reducedMotion.matches) {
+    composer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease" });
+
+    [composerMenu, $("inputPill"), $("sendBtn")].forEach((element, index) => element.animate(
+      [{ translate: "0 26px" }, { translate: "0 0" }],
+      { duration: 520, delay: index * 60, fill: "backwards", easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" }
+    ));
   }
 
   pandaGreeted = true;
   placePanda();
   setTimeout(() => Panda.play("wave"), 450);
+  setTimeout(() => showModeLabel(wantedMode || currentPerson), 500);
 }
 
 /* ---------- Platz des Pandas ---------- */
+const PANDA_SIZE = 112;
+const PANDA_SIZE_KEYBOARD = 86;
+
 function placePanda() {
-  if (!pandaGreeted || !contentVisible) return;
+  if (!contentVisible) return;
+
+  placeScrollButton();
+
+  if (!pandaGreeted) return;
 
   const frame = phone.getBoundingClientRect();
   const area = messagesDiv.getBoundingClientRect();
@@ -15439,11 +15645,26 @@ function placePanda() {
     pandaWelcome.style.top = `${top + height + 12 - frame.top}px`;
     Panda.setPlace(area.left + area.width / 2, top + height, size, 0);
   } else {
-    const size = keyboardCurrentlyOpen ? 86 : 112;
-    const away = searching || !nearBottomForPanda();
+    // Links über dem Plus. Nur Suche, Plus-Menü und Papierkugel schicken ihn kurz weg.
+    const size = keyboardCurrentlyOpen ? PANDA_SIZE_KEYBOARD : PANDA_SIZE;
+    const away = searching || menuIsOpen() || Boolean(paperToss);
 
-    Panda.setPlace(area.right - side - size * 0.44, floor + size * 0.14, size, searching ? 1.6 : away ? 0.72 : 0);
+    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : 0);
+    messagesDiv.style.setProperty("--speech-x", `${size * 0.56}px`);
   }
+
+  Panda.host.classList.toggle("is-over-text", !empty && !nearBottomForPanda());
+}
+
+/* Der Pfeil nach unten sitzt am rechten Rand, mittig über dem Senden-Knopf. */
+function placeScrollButton() {
+  const send = $("sendBtn").getBoundingClientRect();
+  const frame = chatView.getBoundingClientRect();
+
+  if (!send.width) return;
+
+  scrollBottomButton.style.right = `${frame.right - send.right + (send.width - 42) / 2}px`;
+  scrollBottomButton.style.bottom = `${frame.bottom - composer.getBoundingClientRect().top + 10}px`;
 }
 
 function clampSize(value, low, high) { return Math.min(high, Math.max(low, value)); }
@@ -15454,11 +15675,98 @@ function nearBottomForPanda() {
 
 /* Freiraum unter der letzten Nachricht, damit der Panda keinen Text verdeckt */
 function pandaReserve() {
-  return histories.tina.length ? (keyboardCurrentlyOpen ? 68 : 90) : 0;
+  return histories.tina.length ? (keyboardCurrentlyOpen ? 84 : 108) : 0;
 }
 
 messagesDiv.addEventListener("scroll", placePanda, { passive: true });
 new MutationObserver(placePanda).observe(messagesDiv, { childList: true });
+
+/* ---------- Der Panda spricht ----------
+   Beim Warten steigt eine Denkblase aus ihm auf. Mit dem ersten Wort wird daraus
+   seine Sprechblase, in der die Antwort weich mitwächst. Am Ende zieht sich der
+   Zipfel zurück und die Blase ist eine normale Nachricht. */
+const speech = { phase: "", from: "", at: 0, length: 0, chunks: [] };
+const FRESH_MS = 420;
+
+function paintSpeech() {
+  const text = [...messagesDiv.querySelectorAll('[data-streaming-text="1"]')].pop();
+  const bubble = text?.closest(".wa-msg-bubble") || messagesDiv.querySelector(".wa-typing");
+  const phase = text ? "talk" : bubble ? "wait" : "";
+  const now = performance.now();
+
+  if (phase !== speech.phase) {
+    speech.from = speech.phase;
+    speech.phase = phase;
+    speech.at = now;
+    speech.length = 0;
+    speech.chunks = [];
+  }
+
+  const age = now - speech.at;
+  const target = bubble || (speech.from === "talk" && age < 300 ? [...messagesDiv.querySelectorAll(".wa-msg-bubble.bot")].pop() : null);
+
+  if (!target) return;
+
+  // Neu gezeichnete Blasen setzen ihre Bewegung dort fort, wo sie war.
+  target.style.setProperty("--speech-age", `${-Math.round(age)}ms`);
+  target.classList.add(bubble ? "is-speaking" : "was-speaking");
+  if (bubble) target.classList.add(phase === "talk" && speech.from === "wait" ? "is-growing" : "is-popping");
+  if (text) fadeFreshText(text);
+}
+
+/* Nur die gerade hinzugekommenen Wörter blenden ein. */
+function fadeFreshText(element) {
+  if (reducedMotion.matches) return;
+
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  const now = performance.now();
+  let total = 0;
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+
+    if (!node.data || node.parentElement.closest(".wa-formula-frame, .katex")) continue;
+
+    nodes.push([node, total]);
+    total += node.data.length;
+  }
+
+  if (total > speech.length) speech.chunks.push({ from: speech.length, at: now });
+
+  speech.length = total;
+  speech.chunks = speech.chunks.filter(chunk => now - chunk.at < FRESH_MS);
+
+  if (!speech.chunks.length) return;
+
+  for (const [node, start] of nodes) {
+    const end = start + node.data.length;
+
+    if (end <= speech.chunks[0].from) continue;
+
+    const parts = document.createDocumentFragment();
+    const first = Math.max(start, speech.chunks[0].from);
+
+    if (first > start) parts.append(node.data.slice(0, first - start));
+
+    speech.chunks.forEach((chunk, index) => {
+      const from = Math.max(start, chunk.from);
+      const to = Math.min(end, speech.chunks[index + 1]?.from ?? total);
+
+      if (to <= from) return;
+
+      const span = document.createElement("span");
+      span.className = "is-fresh";
+      span.style.animationDelay = `${Math.round(chunk.at - now)}ms`;
+      span.textContent = node.data.slice(from - start, to - start);
+      parts.append(span);
+    });
+
+    node.replaceWith(parts);
+  }
+}
+
+let watchedToss = false;
 
 /* ---------- Worauf der Panda reagiert ---------- */
 const REACTIONS = [
@@ -15569,8 +15877,8 @@ function syncPanda() {
 
   const tossing = Boolean(paperToss);
 
-  if (tossing !== Panda.host.classList.contains("is-above-toss")) {
-    Panda.host.classList.toggle("is-above-toss", tossing);
+  if (tossing !== watchedToss) {
+    watchedToss = tossing;
     if (!tossing) placePanda();
   }
 }
