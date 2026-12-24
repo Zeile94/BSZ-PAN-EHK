@@ -4049,7 +4049,7 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
   transition: opacity 220ms ease;
 }
 
-#panda.is-over-text::before { opacity: 0; }
+#panda.is-over-text::before { opacity: 0.9; }
 #panda canvas { position: relative; }
 
 /* Kurze Chats beginnen unten, direkt über dem Panda. */
@@ -15732,8 +15732,7 @@ function placePanda() {
     const size = keyboardCurrentlyOpen ? PANDA_SIZE_KEYBOARD : PANDA_SIZE;
     const away = searching || menuIsOpen() || Boolean(paperToss);
 
-    // Steht Text hinter ihm, duckt er sich hinter die Leiste und schaut nur noch darüber.
-    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : textBehindPanda() ? 0.62 : 0);
+    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : 0);
     messagesDiv.style.setProperty("--speech-x", `${size * 0.56}px`);
   }
 
