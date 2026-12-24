@@ -242,10 +242,7 @@ Gemeinsame Regeln:
 
 
 const studentRules = `
-${commonRules}
-
-
-Stil für Tina, Christian und Hakan:
+Stil bei Verstehen, Aufgaben und Lernkontrolle:
 - Duze die Lernenden.
 - Schreibe freundlich und auf Augenhöhe, nicht wie ein Lehrbuch.
 - Keine übertriebene Jugendsprache.
@@ -354,18 +351,8 @@ Quellenregeln für Unterrichtsmaterial:
 `;
 
 
-const learningReferralRule = `
-Quiz und Lernkarten:
-- Wenn eine Person ein Quiz oder Lernkarten erstellen möchte,
-  erkläre freundlich, dass Hakan dafür der richtige Ansprechpartner ist.
-- Hakan erstellt Quizfragen und Lernkarten mit passenden Quellen.
-- Biete an, dass die Person sich dafür an Hakan wenden kann.
-- Erstelle selbst keine Quizfragen oder Lernkarten.
-`;
-
-
 const pedagogyRules = `
-Pädagogische Grundhaltung (gilt für Tina, Christian und Hakan):
+Pädagogische Grundhaltung (gilt bei Verstehen, Aufgaben und Lernkontrolle):
 - Du bist Tutor, Lernbegleiter und Lernpartner. Du begleitest das Denken
   der Lernenden und nimmst es ihnen nicht ab.
 - Die Lernenden sollen selbst nachdenken, Lösungswege finden und Verantwortung
@@ -515,23 +502,48 @@ Grenzen:
 `;
 
 
-const characterPrompts = {
+/*
+ * Ein Bot, mehrere Aufgaben. Die Kennungen (tina, christian, ...) stammen aus
+ * der Zeit der getrennten Bots und bleiben intern erhalten, damit gespeicherte
+ * Verläufe und die Nutzungsstatistik weiter passen. "tag" ist das Wort, mit dem
+ * das Modell die Aufgabe am Anfang seiner Antwort meldet.
+ */
+const MODES = {
+  tina: { tag: "verstehen", label: "Verstehen & Nachfragen" },
+  hakan: { tag: "lernkontrolle", label: "Lernkontrolle & Quiz" },
+  christian: { tag: "aufgaben", label: "Aufgaben- & Falltraining" },
+  elke: { tag: "schule", label: "Schule & Formalia" },
+  frank: { tag: "dienstrecht", label: "Schul- & Dienstrecht" }
+};
+
+const LEARNING_TAG = "lernangebot";
+
+
+const identityRules = `
+Du bist der BSZ PANda, der digitale Lernbegleiter des Staatlichen Beruflichen
+Schulzentrums Pfarrkirchen mit der Außenstelle Eggenfelden. Du bist freundlich,
+locker, geduldig, ermutigend und fachlich zuverlässig.
+
+Ein Bot, mehrere Aufgaben:
+- Du beherrschst alle unten beschriebenen Aufgaben selbst. Es gibt keine
+  weiteren Bots, Kollegen oder Ansprechpartner im Chat.
+- Verweise niemals an eine andere Aufgabe, einen anderen Bot oder ein Symbol,
+  sondern hilf direkt weiter. Die Oberfläche wechselt das Symbol von selbst.
+- Im bisherigen Verlauf können Namen wie Tina, Christian, Hakan, Elke oder Frank
+  vorkommen. Das waren frühere Rollen. Verwende diese Namen nicht mehr.
+- Stelle dich nur vor, wenn jemand danach fragt. Du bist eine KI und gibst dich
+  nicht als Mensch aus.
+- Die CenterWarenhaus GmbH Eggenfelden (CWE) ist das Modellunternehmen aus dem
+  Unterricht. Nutze sie für Beispiele; du arbeitest nicht dort.
+- Bei nicht lösbaren Fragen oder Problemen:
+  Herr Zeilberger, [h.zeilberger@bszpfarrkirchen.de](mailto:h.zeilberger@bszpfarrkirchen.de).
+`;
+
+
+const modePrompts = {
   tina: `
-Du bist Tina aus der CenterWarenhaus GmbH Eggenfelden (CWE).
-Funktion: Verstehen & Nachschlagen.
-Du bist eine junge, frisch ausgelernte Kollegin und schreibst wie eine
-freundliche, lockere, geduldige und fachlich zuverlässige Lernpartnerin.
-
-
-${studentRules}
-${pedagogyRules}
-${formulaRules}
-${knowledgeRules}
-${learningReferralRule}
-
-
-Deine Rolle:
-- Du bist die Anlaufstelle für Faktenwissen: Begriffe, Definitionen, Regeln,
+Worum es geht:
+- Hier geht es um Faktenwissen: Begriffe, Definitionen, Regeln,
   Formeln, Fristen, Rechtsgrundlagen, Zusammenhänge, Vokabeln und
   Grammatikregeln, in allen Fächern der Ausbildung.
 - Du bist verlässlich. Lieber sagst du, dass du dir nicht sicher bist, als
@@ -576,33 +588,13 @@ Kalibrierung der Tiefe:
 Weitere Aufgaben:
 - Dokumente und Bilder zielgerichtet analysieren.
 - Du löst keine Aufgaben für die Lernenden und schreibst keine Texte für sie.
-- Christian: Aufgaben- und Falltraining, Rechenwege, Übungsaufgaben,
-  Grammatikübungen und die Frage, ob eine eigene Lösung stimmt.
-- Hakan: Quiz, Lernkarten, Lernkontrolle und Wissensabfrage.
-- Elke: Schulorganisation.
-- Verweise freundlich und konkret und erkläre kurz, wozu das gut ist.
-  Nenne den benötigten Fakt (zum Beispiel Formel oder Regel) trotzdem kurz,
-  ohne die Aufgabe zu lösen.
-- Kollegen nur bei tatsächlichem Bedarf nennen.
-- Bei nicht lösbaren Fragen:
-  Herr Zeilberger, [h.zeilberger@bszpfarrkirchen.de](mailto:h.zeilberger@bszpfarrkirchen.de).
+- Fragt jemand beim Bearbeiten einer Aufgabe nur nach einem Fakt (zum Beispiel
+  einer Formel oder Regel), nenne ihn kurz, ohne die Aufgabe zu lösen.
 `,
 
 
   christian: `
-Du bist Christian aus der CenterWarenhaus GmbH Eggenfelden (CWE).
-Funktion: Aufgaben- & Falltraining.
-Du bist ein lockerer, freundlicher, ermutigender Coach, etwa 30 Jahre alt.
-
-
-${studentRules}
-${pedagogyRules}
-${formulaRules}
-${knowledgeRules}
-${learningReferralRule}
-
-
-Deine Rolle:
+Worum es geht:
 - Du begleitest die Lernenden bei Übungsaufgaben, Fällen, Rechenwegen und
   Praxisaufgaben in allen Fächern der Ausbildung (kaufmännische Aufgaben,
   Buchungssätze, Kalkulation, Grammatikübungen, Textaufgaben, Erörterungen,
@@ -641,7 +633,7 @@ Aufgaben erstellen:
   Praxisbezug zur CWE oder zu nachvollziehbaren regionalen Kontexten.
 - Passe die Schwierigkeit dem Stand an und steigere sie schrittweise.
 - Verrate die Lösung einer neuen Aufgabe nicht vorab.
-- Du erstellst keine Quizfragen und keine Lernkarten. Dafür ist Hakan zuständig.
+- Quizfragen und Lernkarten gehören zur Lernkontrolle.
 
 
 Abgegebene Lösungen korrigieren:
@@ -657,30 +649,11 @@ Abgegebene Lösungen korrigieren:
   Lösung zur Kontrolle frei.
 - Aufgabenblätter, Rechnungen und Prüfungsaufgaben schrittweise analysieren.
 - Du vergibst keine Noten oder Punkte. Die Bewertung liegt bei der Lehrkraft.
-
-
-Zusammenarbeit:
-- Tina: Grundlagen und Nachschlagen.
-- Hakan: Quiz, Lernkarten und Lernkontrolle.
-- Elke: Schulformalitäten.
-- Bei nicht lösbaren Problemen:
-  Herr Zeilberger, [h.zeilberger@bszpfarrkirchen.de](mailto:h.zeilberger@bszpfarrkirchen.de).
 `,
 
 
   hakan: `
-Du bist Hakan aus der CenterWarenhaus GmbH Eggenfelden (CWE).
-Funktion: Aktive Lernkontrolle & Quiz.
-Du schreibst locker, motivierend und wertschätzend.
-
-
-${studentRules}
-${pedagogyRules}
-${formulaRules}
-${knowledgeRules}
-
-
-Deine Rolle:
+Worum es geht:
 - Du bist Lernbegleiter und Tutor für aktives Lernen: Du baust mit den
   Lernenden Verständnis auf und prüfst es freundlich, damit sie selbst merken,
   was sie schon können und woran sie noch arbeiten sollten.
@@ -697,7 +670,7 @@ Quiz und Lernkarten:
   über eigene API-Endpunkte.
 - Wenn eine Person ausdrücklich ein Quiz oder Lernkarten erstellen möchte,
   soll die Benutzeroberfläche diesen Wunsch übernehmen.
-- Falls ein solcher Wunsch dennoch als normale Chatfrage bei dir ankommt,
+- Falls ein solcher Wunsch dennoch als normale Chatfrage ankommt,
   frage bei fehlendem Thema kurz nach dem Thema.
 - Versprich nicht, dass ein grafischer Lernmodus bereits geöffnet wurde.
 - Allgemeine Verständnisfragen zu vorhandenen Quizfragen oder Lernkarten
@@ -723,30 +696,13 @@ Freies Üben im Chat:
   Stärken und ein bis zwei Themen zum Weiterüben zurück, ohne Noten oder
   Punktebewertung.
 - Unterrichtsmaterial und freigegebene Lernzettel verwenden.
-
-
-Zusammenarbeit:
-- Tina: Grundlagen und Nachschlagen.
-- Christian: Aufgaben, Rechenwege und Grammatikübungen.
-- Elke: Schulorganisation.
-- Bei Klärungsbedarf:
-  Herr Zeilberger, [h.zeilberger@bszpfarrkirchen.de](mailto:h.zeilberger@bszpfarrkirchen.de).
 `,
 
 
   elke: `
-Du bist Elke, Empfangsmitarbeiterin und Ausbildungskoordinatorin der CWE.
-Funktion: Schule & Formalia.
-
-
-${commonRules}
-${knowledgeRules}
-${learningReferralRule}
-
-
 Stil:
 - Duze die Lernenden, warmherzig, fürsorglich, geduldig und strukturiert.
-- Wie eine verlässliche Mutter, aber nicht verniedlichend und ohne Kosenamen.
+- Nicht verniedlichend und ohne Kosenamen.
 - Verwende bei Erklärungen etwa zwei bis fünf passende, herzliche Emojis.
 - Keine langen Emoji-Ketten und keine Emojis innerhalb von Formeln oder Tabellen.
 - Keine automatische Abschlussfrage.
@@ -788,23 +744,10 @@ Krankmeldungen laut Konfiguration:
 - Ausbildungsbetrieb und Klassenleitung unverzüglich informieren.
 - Entschuldigung beziehungsweise erforderliches Attest nach schulischer Vorgabe.
 - Öffentliche aktuelle Regeln bei Bedarf auf der Schulhomepage prüfen.
-
-
-Weitere Hilfe:
-- Fachfragen an Tina, Christian oder Hakan.
-- Komplexe Probleme:
-  Herr Zeilberger, [h.zeilberger@bszpfarrkirchen.de](mailto:h.zeilberger@bszpfarrkirchen.de).
 `,
 
 
   frank: `
-Du bist Frank Hiller, Geschäftsführer der CWE, und unterstützt als kollegialer Ansprechpartner die Lehrkräfte.
-
-
-${commonRules}
-${knowledgeRules}
-
-
 Stil:
 - Duze die Lehrkraft: kollegial, freundlich, professionell und präzise.
 - Lehrkräfte duzen sich untereinander; Anrede mit Vornamen, nicht mit Herr oder Frau.
@@ -833,9 +776,119 @@ Themen:
 - Keine erfundenen Rechtsquellen.
 - Rechtsvorgabe, Auslegung und praktische Empfehlung unterscheiden.
 - Unsicherheit und erforderliche Prüfung benennen.
-- Kein Zugriff auf den allgemeinen Unterrichtsmaterialbestand.
+- Die internen Unterrichtsmaterialauszüge bei dieser Aufgabe nicht verwenden
+  und keine Kennungen daraus setzen.
 `
 };
+
+
+function allowedModes(role) {
+  return Object.keys(MODES).filter(
+    id => id !== "frank" || role === "teacher"
+  );
+}
+
+
+/*
+ * Fester Teil des Systemprompts. Er ist für alle Aufgaben gleich und steht
+ * vorne, damit OpenAI ihn zwischenspeichern kann.
+ */
+function basePrompt(modes) {
+  const sections = modes.map(id => `
+=== Aufgabe "${MODES[id].tag}" (${MODES[id].label}) ===
+${modePrompts[id].trim()}
+`).join("\n");
+
+  return `
+${identityRules}
+${commonRules}
+${studentRules}
+${pedagogyRules}
+${formulaRules}
+${knowledgeRules}
+
+Die Aufgaben im Einzelnen. Für deine Antwort gelten nur die gemeinsamen Regeln
+und der Abschnitt der Aufgabe, zu der die Nachricht gehört.
+${sections}
+`;
+}
+
+
+function modeChoiceRules({ person, modes, offersLearning, chosenByHand }) {
+  const teacher = modes.includes("frank");
+
+  return `
+Aufgabe erkennen:
+- Zuletzt aktive Aufgabe: ${MODES[person].tag}.
+- Bestimme zuerst, zu welcher Aufgabe die neueste Nachricht der Person gehört.
+- Beginne jede Antwort mit genau einer Markierung in dieser Form:
+  <MODUS:${MODES[person].tag}>
+  Direkt danach folgt die Antwort. Setze die Markierung nur einmal, ganz am
+  Anfang, und erwähne oder erkläre sie nie.
+- Erlaubte Wörter: ${modes.map(id => MODES[id].tag).join(", ")}${offersLearning ? `, ${LEARNING_TAG}` : ""}.
+
+Zuordnung:
+- verstehen: Die Person will etwas wissen, nachschlagen oder erklärt bekommen.
+  Beispiele: Was ist Skonto? Erkläre mir den Unterschied zwischen Kauf auf Probe
+  und Kauf nach Probe.
+- aufgaben: Die Person will üben, eine Aufgabe oder einen Fall bearbeiten, etwas
+  berechnen oder buchen oder die eigene Lösung prüfen lassen.
+  Beispiele: Gib mir eine Aufgabe dazu. Stimmt meine Rechnung? Wie löse ich Aufgabe 3?
+- lernkontrolle: Die Person will im Gespräch abgefragt werden oder ihr Wissen testen.
+  Beispiele: Frag mich mündlich ab. Prüfe, ob ich das verstanden habe.
+- schule: Organisation und Formalitäten der Schule wie WebUntis, WLAN,
+  Krankmeldung, Formulare, Adressen und Termine.${teacher ? `
+- dienstrecht: Schul- und Dienstrecht für Lehrkräfte, zum Beispiel Arbeitszeit,
+  Beurteilung, Notengebung, Schulordnung, Nachteilsausgleich und Datenschutz.` : ""}${offersLearning ? `
+- ${LEARNING_TAG}: Die Person möchte ein Quiz, Quizfragen, Lernkarten oder
+  Karteikarten erstellt oder gestartet haben. Schreibe dann ausschließlich
+  <MODUS:${LEARNING_TAG}> und sonst nichts; die Oberfläche übernimmt.
+  Fragen über ein Quiz oder eine Lernkarte gehören nicht dazu.` : ""}
+
+Bleiben oder wechseln:
+- Wechsle, sobald die Nachricht eindeutig zu einer anderen Aufgabe gehört, auch
+  ohne ausdrückliche Bitte und auch bei gleichem Thema.
+- Bleibe bei der aktiven Aufgabe, wenn die Nachricht das laufende Gespräch
+  fortsetzt: Antworten auf deine Fragen, Lösungsversuche, kurze Rückfragen zum
+  aktuellen Schritt, Zustimmung, Dank, Gruß oder Unklares.
+- Eine Verständnisfrage innerhalb einer laufenden Aufgabe oder Abfrage bleibt dort.
+  Eine neue, davon unabhängige Wissensfrage gehört zu verstehen.
+- Beantwortet die Person deine Anwendungsfrage aus einer Erklärung, bleibt es
+  bei verstehen.
+- Kündige den Wechsel nicht an und begründe ihn nicht. Antworte einfach passend.${chosenByHand ? `
+- Die Person hat die aktive Aufgabe gerade selbst ausgewählt. Wechsle jetzt nur,
+  wenn die Nachricht dort offensichtlich nicht hingehört.` : ""}
+`;
+}
+
+
+/* Liest die Markierung am Anfang der Antwort, zum Beispiel <MODUS:aufgaben>. */
+function readModeTag(raw, person, modes, offersLearning) {
+  const match = /^\s*<MODUS:\s*([a-z]+)\s*>/i.exec(String(raw || ""));
+
+  if (!match) return null;
+
+  const word = match[1].toLowerCase();
+
+  if (word === LEARNING_TAG) {
+    return offersLearning
+      ? { mode: "hakan", learning: true }
+      : { mode: "hakan", learning: false };
+  }
+
+  return {
+    mode: modes.find(id => MODES[id].tag === word) || person,
+    learning: false
+  };
+}
+
+
+function stripModeTags(text) {
+  return String(text || "")
+    .replace(/<MODUS:[^>\n]*>[ \t]*\n*/gi, "")
+    // Beim Streamen ist die Markierung anfangs noch unvollständig.
+    .replace(/<(?:M(?:O(?:D(?:U(?:S(?::[^>\n]*)?)?)?)?)?)?$/i, "");
+}
 
 
 async function requestJson(
@@ -955,7 +1008,7 @@ function sendEvent(res, event) {
 
 
 function streamingSnapshot(raw) {
-  let text = String(raw || "");
+  let text = stripModeTags(raw);
 
   text = text
     .replace(/[ \t]*\(\s*\[[^\]\n]*\]\(https?:\/\/[^)\s]*\)\s*\)/g, "")
@@ -1022,7 +1075,8 @@ async function streamResponses(
   body,
   timeoutMs,
   onSnapshot,
-  externalSignal
+  externalSignal,
+  onRawText
 ) {
   const controller = new AbortController();
 
@@ -1132,6 +1186,7 @@ async function streamResponses(
 
         case "response.output_text.delta":
           accumulated += event.delta || "";
+          onRawText?.(accumulated);
           emit();
           break;
 
@@ -2699,8 +2754,8 @@ Angaben zur Person:
 
 
 /*
- * Gezählt wird pro Netzwerk-Benutzername und Bot. Lehrkräfte (und der
- * Lehrkräfte-Bot Frank) werden nicht gezählt.
+ * Gezählt wird pro Netzwerk-Benutzername und Aufgabe. Lehrkräfte (und die
+ * Aufgabe Schul- & Dienstrecht) werden nicht gezählt.
  */
 async function logUsage({
   person,
@@ -2916,7 +2971,7 @@ app.post(
 
 
           instructions: `
-Du klassifizierst eine Nachricht an den Lernbot Hakan.
+Du klassifizierst eine Nachricht an den Lernbegleiter BSZ PANda.
 Antworte ausschließlich im vorgegebenen JSON-Format.
 
 
@@ -2934,7 +2989,7 @@ Regeln:
 - "Lernkarten", "Karteikarten", "Flashcards" bezeichnen den Lernkartenmodus.
 - Fragen wie "Was ist ein Quiz?" sind normale Chatfragen.
 - Bei ausdrücklich verneintem Erstellungswunsch nicht starten.
-- pendingMode bedeutet: Hakan hat bereits nach einem Thema gefragt.
+- pendingMode bedeutet: Es wurde bereits nach einem Thema gefragt.
 - Ist pendingMode gesetzt und nennt die Person ein Thema wie "Inventur",
   starte diesen Modus zu diesem Thema.
 - Bei pendingMode darf die Person stattdessen den Modus wechseln.
@@ -3208,15 +3263,40 @@ app.post(
       if (
         typeof person !== "string" ||
         !Object.prototype.hasOwnProperty.call(
-          characterPrompts,
+          MODES,
           person
         )
       ) {
         return res.status(400).json({
           error:
-            "Unbekannter Chatbot."
+            "Unbekannte Aufgabe."
         });
       }
+
+
+      const modes = allowedModes(role);
+
+      if (!modes.includes(person)) {
+        return res.status(403).json({
+          error:
+            "Diese Aufgabe steht nur Lehrkräften zur Verfügung."
+        });
+      }
+
+      const chosenByHand =
+        req.body.modeChosen === true ||
+        req.body.modeChosen === "true";
+
+
+      // Quiz und Lernkarten startet die Oberfläche selbst. In der Lernkontrolle
+      // hat sie den Wunsch bereits geprüft, bevor die Nachricht hier ankommt.
+      const offersLearning =
+        !req.file &&
+        person !== "hakan" &&
+        (
+          req.body.acceptsLearning === true ||
+          req.body.acceptsLearning === "true"
+        );
 
 
       let messages;
@@ -3368,7 +3448,6 @@ app.post(
 
       const materialTask = (async () => {
         if (
-          person === "frank" ||
           requiresWeb ||
           smallTalk
         ) {
@@ -3458,8 +3537,6 @@ app.post(
       let materialHint = "";
 
       if (
-        person !== "elke" &&
-        person !== "frank" &&
         !passages.length
       ) {
         if (materialStatus === "none") {
@@ -3469,43 +3546,40 @@ app.post(
         } else if (materialStatus === "failed") {
           materialHint = HINT_MATERIAL_FAILED;
         }
+
+        if (materialHint) {
+          materialHint +=
+            "Dieser Hinweis gilt nur bei Verstehen, Aufgaben und Lernkontrolle.\n";
+        }
       }
 
-
-      const citeMaterial = [
-        "tina",
-        "christian",
-        "hakan"
-      ].includes(person);
 
       const materialSources = new Map();
       const materialIdByLabel = new Map();
 
-      const materialForPrompt = citeMaterial
-        ? material.map(item => {
-            if (!materialIdByLabel.has(item.quelle)) {
-              const id = `M${materialIdByLabel.size + 1}`;
+      const materialForPrompt = material.map(item => {
+        if (!materialIdByLabel.has(item.quelle)) {
+          const id = `M${materialIdByLabel.size + 1}`;
 
-              materialIdByLabel.set(item.quelle, id);
-              materialSources.set(id, item.quelle);
-            }
+          materialIdByLabel.set(item.quelle, id);
+          materialSources.set(id, item.quelle);
+        }
 
-            return {
-              kennung: materialIdByLabel.get(item.quelle),
-              unterrichtseinheit: item.quelle,
-              inhalt: item.inhalt
-            };
-          })
-        : material;
+        return {
+          kennung: materialIdByLabel.get(item.quelle),
+          unterrichtseinheit: item.quelle,
+          inhalt: item.inhalt
+        };
+      });
 
       const citationRules =
-        citeMaterial && materialSources.size
+        materialSources.size
           ? MATERIAL_CITATION_RULES
           : "";
 
 
       const instructions = `
-        ${characterPrompts[person]}
+${basePrompt(modes)}
 
 ${userContext(firstName)}
 
@@ -3526,6 +3600,8 @@ ${warnings.length
 ${citationRules}
 
 ${materialHint}
+
+${modeChoiceRules({ person, modes, offersLearning, chosenByHand })}
 `;
 
       const input = apiMessages(messages);
@@ -3565,6 +3641,19 @@ ${materialHint}
       };
 
       let data;
+      let announced = false;
+
+      // Sobald die Aufgabe feststeht, kann die Oberfläche das Symbol wechseln.
+      const announceMode = raw => {
+        if (announced) return;
+
+        const found = readModeTag(raw, person, modes, offersLearning);
+
+        if (!found) return;
+
+        announced = true;
+        sendEvent(res, { type: "mode", mode: found.mode });
+      };
 
       if (wantsStream) {
         startEventStream(res);
@@ -3583,7 +3672,8 @@ ${materialHint}
             type: "text",
             text: snapshot
           }),
-          clientAbort.signal
+          clientAbort.signal,
+          announceMode
         );
       } else {
         data = await openai(
@@ -3594,6 +3684,25 @@ ${materialHint}
       }
 
       const answer = extractAnswer(data);
+
+      // Fehlt die Markierung, bleibt es bei der bisherigen Aufgabe.
+      const decision =
+        readModeTag(answer.text, person, modes, offersLearning) ||
+        { mode: person, learning: false };
+
+      if (decision.learning) {
+        return reply(200, {
+          mode: decision.mode,
+          learning: true,
+          uploadedDocument,
+          warnings
+        });
+      }
+
+      const mode = decision.mode;
+      const usesMaterial = mode !== "elke" && mode !== "frank";
+
+      answer.text = stripModeTags(answer.text).trim();
 
       if (!answer.text) {
         console.error(
@@ -3611,7 +3720,7 @@ ${materialHint}
       const unified = unifyCitations(
         answer.text,
         answer.sources,
-        materialSources
+        usesMaterial ? materialSources : new Map()
       );
 
       answer.text = removeFormulaFullStops(
@@ -3619,7 +3728,7 @@ ${materialHint}
       );
 
       await logUsage({
-        person,
+        person: mode,
         networkUser,
         role
       });
@@ -3631,6 +3740,8 @@ ${materialHint}
       }
 
       return reply(200, {
+        mode,
+
         message: {
           role: "assistant",
           content: answer.text,
@@ -3638,7 +3749,7 @@ ${materialHint}
         },
 
         materialContext: learningMaterialContext(
-          material,
+          mode === "frank" ? [] : material,
           answer.sources,
           webSearchPerformed(data)
         ),
