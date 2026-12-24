@@ -4026,7 +4026,7 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
 .is-popping { animation: speechPop 420ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
 .is-growing { animation: speechGrow 320ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
 .was-speaking::before { animation: speechEnd 260ms ease-in var(--speech-age, 0ms) forwards; }
-.is-fresh { animation: speechFresh 420ms ease-out backwards; }
+.is-fresh { animation: speechFresh 520ms cubic-bezier(0.3, 0, 0.4, 1) backwards; }
 
 @keyframes speechPop { from { opacity: 0; transform: translateY(16px) scale(0.2); } }
 @keyframes speechGrow { from { transform: scale(0.86); } }
@@ -4049,7 +4049,7 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
   transition: opacity 220ms ease;
 }
 
-#panda.is-over-text::before { opacity: 0.9; }
+#panda.is-over-text::before { opacity: 0; }
 #panda canvas { position: relative; }
 
 /* Kurze Chats beginnen unten, direkt über dem Panda. */
@@ -4099,10 +4099,21 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
 }
 
 .touch-tick input { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }
-.menu-item.delete .touch-tick { display: none; }
-.composer-menu.is-confirming .menu-item.delete .touch-tick { display: block; }
+button:disabled .touch-tick,
+.composer-menu.is-trashing .touch-tick { display: none; }
+.theme-toggle .touch-tick { inset: -8px; }
 .mode-tabs .touch-tick { inset: 0 0 -8px; }
 .mode-link { position: relative; }
+
+/* ---------- Text fließt, der Anfang bleibt stehen ---------- */
+.answer-room { flex-shrink: 0; margin-top: -8px; pointer-events: none; }
+.wa-messages-area { overflow-anchor: none; }
+[data-streaming-text] { overflow: hidden; transition: min-width 260ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+.was-speaking > :is(.web-sources, .mode-links, .technical-warning) { animation: speechFresh 300ms ease-out var(--speech-age, 0ms) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-streaming-text] { transition: none; }
+}
 </style>
 </head>
 
@@ -5696,7 +5707,6 @@ function randomWaitingMessage(kind) {
   return messages[Math.floor(Math.random() * messages.length)];
 }
 
-const TYPING_WORD_DELAY_MS = 55;
 const typingMessages = new Map();
 
 function finishTypingMessage(message) {
@@ -5724,42 +5734,32 @@ function finishTypingMessages(person) {
 }
 
 /*
- * Zeigt einen fertigen Bot-Text Wort für Wort mit Cursor an, genauso wie eine
- * gestreamte Antwort. Die Nachricht muss bereits in histories[person] liegen.
+ * Zeigt einen fertigen Bot-Text genauso fließend an wie eine gestreamte
+ * Antwort. Die Nachricht muss bereits in histories[person] liegen.
  */
 function typeBotMessage(person, message) {
   const fullText = String(message.text || "");
-  const parts = fullText.match(/\S+\s*/g) || [];
 
-  if (reducedMotion.matches || parts.length < 2) return;
+  if (reducedMotion.matches || !/\S\s+\S/.test(fullText)) return;
 
-  const entry = { person, fullText, parts, shown: 1, timer: null };
+  const entry = { person, fullText, timer: null };
 
-  message.text = parts[0];
   message.isStreaming = true;
+  completeMessages.add(message);
   typingMessages.set(message, entry);
 
-  const step = () => {
-    entry.timer = null;
-
+  const watch = () => {
     if (!histories[person].includes(message)) {
       typingMessages.delete(message);
-      return;
-    }
-
-    entry.shown += 1;
-
-    if (entry.shown >= parts.length) {
+    } else if (flowDone(message)) {
       finishTypingMessage(message);
-      return;
+    } else {
+      entry.timer = setTimeout(watch, 60);
     }
-
-    message.text = parts.slice(0, entry.shown).join("");
-    updateStreamingBubble(person, message);
-    entry.timer = setTimeout(step, TYPING_WORD_DELAY_MS);
   };
 
-  entry.timer = setTimeout(step, TYPING_WORD_DELAY_MS);
+  entry.timer = setTimeout(watch, 60);
+  runFlow(person, message);
 }
 
 window.addEventListener("pagehide", () => {
@@ -7137,6 +7137,7 @@ function positionComposer(viewport, width, left, keyboardOpen) {
     const overlap = Math.max(0, phoneRect.bottom - composerRect.top);
 
     messagesDiv.style.setProperty("--composer-reserve", `${overlap + 12 + pandaReserve()}px`);
+    syncAnswerRoom();
   } else {
     messagesDiv.style.setProperty(
       "--composer-reserve",
@@ -8074,6 +8075,7 @@ function renderMessages(person) {
   for (const cleanup of formulaCleanups) cleanup();
   formulaCleanups.clear();
   messagesDiv.replaceChildren();
+  answerFocus.element = null;
 
   renderHakanBar();
 
@@ -8248,6 +8250,8 @@ function renderMessages(person) {
     bubble.appendChild(meta);
     messagesDiv.appendChild(bubble);
 
+    if (message === answerFocus.message) answerFocus.element = bubble;
+
     if (person === "hakan" && message.showHakanActions) {
       appendHakanActions(messagesDiv);
     }
@@ -8297,8 +8301,13 @@ function renderMessages(person) {
 
   scheduleViewport();
   updateScrollBottomButton();
-  if (hasNewMessage) toBottom();
-  else messagesDiv.scrollTop = previousScrollTop;
+
+  if (hasNewMessage) focusNewMessage(messages);
+  if (answerFocus.message === lastMessage && lastMessage) answerFocus.element ||= [...messagesDiv.querySelectorAll(".wa-msg-bubble")].pop();
+  if (answerFocus.element) messagesDiv.appendChild(answerRoom);
+
+  syncAnswerRoom();
+  if (!answerFocus.pinned || answerFocus.glide || !answerFocus.element) messagesDiv.scrollTop = previousScrollTop;
 }
 
 function updatePreview(person, text, timestamp) {
@@ -9029,7 +9038,7 @@ function updateStreamingBubble(person, message) {
     return;
   }
 
-  const keepBottom = nearBottom();
+  const height = element.offsetHeight;
 
   for (const cleanup of streamFormulaCleanups) {
     cleanup();
@@ -9041,14 +9050,15 @@ function updateStreamingBubble(person, message) {
   element.replaceChildren();
   renderContent(element, withoutNames(message, message.text), []);
   Panda.talk();
-  fadeFreshText(element);
+  flowText(element);
   element.appendChild(createCaret());
 
   streamFormulaCleanups = [...formulaCleanups].filter(
     cleanup => !before.has(cleanup)
   );
 
-  if (keepBottom) messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  growBubble(element, height);
+  syncAnswerRoom();
 }
 
 async function readChatStream(response, person, epoch, picks) {
@@ -9059,17 +9069,8 @@ async function readChatStream(response, person, epoch, picks) {
   let finalPayload = null;
   let streamMessage = null;
   let streamMode = person;
-  let paintTimer = null;
 
   streamFormulaCleanups = [];
-
-  const paint = () => {
-    paintTimer = null;
-
-    if (streamMessage && conversationEpoch[person] === epoch) {
-      updateStreamingBubble(person, streamMessage);
-    }
-  };
 
   const handle = event => {
     if (event.type === "mode" && MODES[event.mode]) {
@@ -9097,10 +9098,9 @@ async function readChatStream(response, person, epoch, picks) {
         histories[person].push(streamMessage);
 
         if (currentPerson) renderMessages(person);
+        runFlow(person, streamMessage);
       } else {
         streamMessage.text = event.text;
-
-        if (!paintTimer) paintTimer = setTimeout(paint, 120);
       }
     } else if (event.type === "final") {
       finalPayload = event.payload;
@@ -9147,9 +9147,13 @@ async function readChatStream(response, person, epoch, picks) {
         handle(event);
       }
     }
-  } finally {
-    if (paintTimer) clearTimeout(paintTimer);
 
+    if (finalPayload && streamMessage && !finalPayload.learning) {
+      await finishFlow(person, streamMessage, finalPayload.message?.content, finalPayload.message?.sources);
+
+      if (conversationEpoch[person] !== epoch) return null;
+    }
+  } finally {
     if (streamMessage) {
       const list = histories[person];
       const position = list.indexOf(streamMessage);
@@ -13489,6 +13493,7 @@ function scrollToChatHit(smooth) {
   const visibleHeight = messagesDiv.clientHeight - reserve;
 
   followBottom = false;
+  releaseFocus();
 
   messagesDiv.scrollTo({
     top:
@@ -15109,7 +15114,7 @@ phone.parentElement.insertBefore(Panda.host, composer);
    Android: über die Vibrationsschnittstelle, auch wenn der Bot selbst wechselt.
    iPhone: Safari kennt nur den Tick eines echten Schalters, den der Finger selbst
    umlegt. Deshalb liegt dort ein unsichtbares Schalterfeld auf den Knöpfen. */
-const HAPTICS = { mode: 14, trash: [24, 55, 12] };
+const HAPTICS = { tap: 14, mode: 14, trash: [24, 55, 12] };
 
 function haptic(kind) {
   if (!navigator.vibrate || navigator.userActivation?.hasBeenActive === false) return;
@@ -15139,7 +15144,17 @@ function addTouchTick(button) {
   button.appendChild(label);
 }
 
-addTouchTick($("deleteChatBtn"));
+/* Tag-/Nacht-Schalter, Plus und alle Knöpfe im Plus-Menü */
+for (const button of [themeToggle, menuButton, ...composerMenuItems.querySelectorAll("button")]) {
+  addTouchTick(button);
+
+  button.addEventListener("click", () => {
+    // Beim endgültigen Löschen vibriert es erst, wenn die Papierkugel landet.
+    if (paperToss || (button === deleteChatButton && !deleteConfirmOpen())) return;
+
+    haptic("tap");
+  });
+}
 
 function allowedModes() {
   return MODE_ORDER.filter(id => id !== "frank" || frankUnlocked);
@@ -15558,7 +15573,8 @@ function applyWantedMode() {
   updateComposer();
   settleViewport();
 
-  if (stayBottom) toBottom();
+  if (answerFocus.element?.isConnected) syncAnswerRoom();
+  else if (stayBottom) toBottom();
 }
 
 modeTabs.addEventListener("keydown", event => {
@@ -15716,11 +15732,12 @@ function placePanda() {
     const size = keyboardCurrentlyOpen ? PANDA_SIZE_KEYBOARD : PANDA_SIZE;
     const away = searching || menuIsOpen() || Boolean(paperToss);
 
-    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : 0);
+    // Steht Text hinter ihm, duckt er sich hinter die Leiste und schaut nur noch darüber.
+    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : textBehindPanda() ? 0.62 : 0);
     messagesDiv.style.setProperty("--speech-x", `${size * 0.56}px`);
   }
 
-  Panda.host.classList.toggle("is-over-text", !empty && !nearBottomForPanda());
+  Panda.host.classList.toggle("is-over-text", !empty && textBehindPanda());
 }
 
 /* Der Pfeil nach unten sitzt am rechten Rand, mittig über dem Senden-Knopf. */
@@ -15736,8 +15753,8 @@ function placeScrollButton() {
 
 function clampSize(value, low, high) { return Math.min(high, Math.max(low, value)); }
 
-function nearBottomForPanda() {
-  return messagesDiv.scrollHeight - messagesDiv.scrollTop - messagesDiv.clientHeight < 130;
+function textBehindPanda() {
+  return messagesDiv.scrollHeight - messagesDiv.scrollTop - messagesDiv.clientHeight > 24;
 }
 
 /* Freiraum unter der letzten Nachricht, damit der Panda keinen Text verdeckt */
@@ -15752,8 +15769,7 @@ new MutationObserver(placePanda).observe(messagesDiv, { childList: true });
    Beim Warten steigt eine Denkblase aus ihm auf. Mit dem ersten Wort wird daraus
    seine Sprechblase, in der die Antwort weich mitwächst. Am Ende zieht sich der
    Zipfel zurück und die Blase ist eine normale Nachricht. */
-const speech = { phase: "", from: "", at: 0, length: 0, chunks: [] };
-const FRESH_MS = 420;
+const speech = { phase: "", from: "", at: 0 };
 
 function paintSpeech() {
   const text = [...messagesDiv.querySelectorAll('[data-streaming-text="1"]')].pop();
@@ -15765,8 +15781,6 @@ function paintSpeech() {
     speech.from = speech.phase;
     speech.phase = phase;
     speech.at = now;
-    speech.length = 0;
-    speech.chunks = [];
   }
 
   const age = now - speech.at;
@@ -15778,59 +15792,281 @@ function paintSpeech() {
   target.style.setProperty("--speech-age", `${-Math.round(age)}ms`);
   target.classList.add(bubble ? "is-speaking" : "was-speaking");
   if (bubble) target.classList.add(phase === "talk" && speech.from === "wait" ? "is-growing" : "is-popping");
-  if (text) fadeFreshText(text);
+  if (text) flowText(text);
 }
 
-/* Nur die gerade hinzugekommenen Wörter blenden ein. */
-function fadeFreshText(element) {
-  if (reducedMotion.matches) return;
+/* ---------- Der Text fließt ----------
+   Die Antwort kommt in ungleichen Stücken an. Jedes Wort bekommt deshalb einen eigenen
+   Startzeitpunkt in gleichmäßigem Takt und blendet weich ein. Liegt viel Text bereit,
+   läuft der Takt schneller, wird es knapp, läuft er ruhiger. */
+const FLOW = { fade: 520, ahead: 170, tick: 80, slow: 42, fast: 420, buffer: 0.9 };
+const flow = { message: null };
+const completeMessages = new WeakSet();
 
-  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-  const nodes = [];
+function flowText(element) {
+  const message = histories.tina.filter(item => item.isStreaming).pop();
+
+  if (!message) return;
+
+  if (flow.message !== message) {
+    Object.assign(flow, { message, starts: [], last: 0, rate: 0, width: 0, open: 0, held: 0 });
+  }
+
+  const complete = completeMessages.has(message);
+
+  flow.text = message.text;
+  flow.complete = complete;
+
+  if (reducedMotion.matches) {
+    flow.open = 0;
+    return;
+  }
+
+  // Die Blase richtet sich gleich nach dem ganzen Text und wächst nicht Wort für Wort in die Breite.
+  flow.width = Math.max(flow.width, element.offsetWidth);
+
+  const words = [];
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, node => {
+    if (node.nodeType === 3) return NodeFilter.FILTER_ACCEPT;
+    if (node.matches(".wa-caret")) return NodeFilter.FILTER_REJECT;
+    if (node.matches(".wa-formula-frame, .katex")) return NodeFilter.FILTER_ACCEPT;
+    return NodeFilter.FILTER_SKIP;
+  });
+
+  for (let node = walker.nextNode(); node;) {
+    if (node.nodeType === 1) {
+      const formula = node;
+
+      words.push({ node, size: 12 });
+
+      do node = walker.nextNode(); while (node && formula.contains(node));
+      continue;
+    }
+
+    for (const part of node.data.matchAll(/\s*\S+\s*/g)) {
+      words.push({ node, from: part.index, to: part.index + part[0].length, size: part[0].length });
+    }
+
+    node = walker.nextNode();
+  }
+
+  // Ein Wort, das vielleicht noch weitergeht, wartet auf seinen Rest.
+  const tail = words[words.length - 1];
+  flow.held = !complete && words.length > 1 && tail.from !== undefined && !/\s$/.test(tail.node.data) ? 1 : 0;
+
+  const ready = words.length - flow.held;
   const now = performance.now();
-  let total = 0;
+  let waiting = 0;
 
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
+  for (let index = flow.starts.length; index < ready; index += 1) waiting += words[index].size;
 
-    if (!node.data || node.parentElement.closest(".wa-formula-frame, .katex")) continue;
+  const wanted = Math.min(FLOW.fast, Math.max(FLOW.slow, waiting / FLOW.buffer));
 
-    nodes.push([node, total]);
-    total += node.data.length;
+  if (!flow.rate) flow.rate = complete ? Math.max(150, waiting / 6) : FLOW.slow * 1.6;
+  else if (!complete) flow.rate += (wanted - flow.rate) * 0.22;
+  else flow.rate = Math.max(flow.rate, typingMessages.has(message) ? 0 : wanted);
+
+  while (flow.starts.length < ready) {
+    const before = words[flow.starts.length - 1];
+    const start = Math.max(now, before ? flow.last + 1000 * before.size / flow.rate : 0);
+
+    if (start > now + FLOW.ahead) break;
+
+    flow.starts.push(start);
+    flow.last = start;
   }
 
-  if (total > speech.length) speech.chunks.push({ from: speech.length, at: now });
+  const shown = Math.min(flow.starts.length, words.length);
+  flow.open = words.length - shown;
 
-  speech.length = total;
-  speech.chunks = speech.chunks.filter(chunk => now - chunk.at < FRESH_MS);
+  if (shown && shown < words.length) {
+    const end = words[shown - 1];
+    const rest = document.createRange();
 
-  if (!speech.chunks.length) return;
+    if (end.from === undefined) rest.setStartAfter(end.node);
+    else rest.setStart(end.node, end.to);
 
-  for (const [node, start] of nodes) {
-    const end = start + node.data.length;
-
-    if (end <= speech.chunks[0].from) continue;
-
-    const parts = document.createDocumentFragment();
-    const first = Math.max(start, speech.chunks[0].from);
-
-    if (first > start) parts.append(node.data.slice(0, first - start));
-
-    speech.chunks.forEach((chunk, index) => {
-      const from = Math.max(start, chunk.from);
-      const to = Math.min(end, speech.chunks[index + 1]?.from ?? total);
-
-      if (to <= from) return;
-
-      const span = document.createElement("span");
-      span.className = "is-fresh";
-      span.style.animationDelay = `${Math.round(chunk.at - now)}ms`;
-      span.textContent = node.data.slice(from - start, to - start);
-      parts.append(span);
-    });
-
-    node.replaceWith(parts);
+    rest.setEnd(element, element.childNodes.length);
+    rest.deleteContents();
   }
+
+  element.style.minWidth = `${flow.width}px`;
+
+  // Von hinten nach vorn, damit die Positionen im Text gültig bleiben.
+  for (let index = shown - 1; index >= 0; index -= 1) {
+    const age = now - flow.starts[index];
+
+    if (age >= FLOW.fade) break;
+
+    const { node, from, to } = words[index];
+    let fresh = node;
+
+    if (from !== undefined) {
+      const piece = document.createRange();
+
+      piece.setStart(node, from);
+      piece.setEnd(node, to);
+      fresh = document.createElement("span");
+      piece.surroundContents(fresh);
+    }
+
+    fresh.classList.add("is-fresh");
+    fresh.style.animationDelay = `${Math.round(-age)}ms`;
+  }
+}
+
+/* Neue Zeilen schieben die Blase weich auf. */
+function growBubble(element, before) {
+  const height = element.scrollHeight;
+
+  if (reducedMotion.matches || height <= before + 1 || height === flow.height) return;
+
+  flow.height = height;
+  flow.growth?.cancel();
+  flow.growth = element.animate(
+    [{ height: `${before}px` }, { height: `${height}px` }],
+    { duration: 240, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" }
+  );
+}
+
+function runFlow(person, message) {
+  const step = () => {
+    if (!message.isStreaming || !histories[person].includes(message)) return;
+
+    const changed =
+      flow.message !== message ||
+      flow.text !== message.text ||
+      flow.complete !== completeMessages.has(message) ||
+      flow.open > flow.held;
+
+    if (changed && currentPerson) updateStreamingBubble(person, message);
+
+    setTimeout(step, FLOW.tick);
+  };
+
+  setTimeout(step, FLOW.tick);
+}
+
+function flowDone(message) {
+  if (!currentPerson || document.hidden) return true;
+
+  return (
+    flow.message === message &&
+    flow.complete &&
+    flow.text === message.text &&
+    flow.open === 0 &&
+    (reducedMotion.matches || performance.now() > flow.last + FLOW.fade * 0.8)
+  );
+}
+
+/* Wartet, bis der angekommene Text zu Ende geflossen ist. */
+async function finishFlow(person, message, text, sources) {
+  if (typeof text === "string" && text.trim()) {
+    const ids = new Set(normalizeSources(sources || []).map(source => String(source.id)));
+
+    // Die Quellennummern kommen erst mit der fertigen Nachricht dazu.
+    message.text = text.replace(/[ \t]*\[(\d+)\]/g, (marker, id) => ids.has(id) ? "" : marker);
+  }
+
+  completeMessages.add(message);
+
+  const limit = performance.now() + 5000;
+
+  while (!flowDone(message) && performance.now() < limit && histories[person].includes(message)) {
+    await new Promise(resolve => setTimeout(resolve, 40));
+  }
+}
+
+/* ---------- Der Anfang bleibt im Blick ----------
+   Nach dem Senden rückt die Frage nach oben, die Antwort wächst darunter nach unten.
+   Ein Freiraum am Ende hält den Platz dafür frei, der Text steht beim Lesen still. */
+const answerFocus = { message: null, element: null, pinned: false, glide: 0 };
+const answerRoom = document.createElement("div");
+answerRoom.className = "answer-room";
+answerRoom.setAttribute("aria-hidden", "true");
+
+function focusNewMessage(messages) {
+  const latest = messages[messages.length - 1];
+
+  if (latest.who !== "user" && answerFocus.message) {
+    const start = messages.indexOf(answerFocus.message);
+    const between = messages.slice(start + 1, -1);
+
+    // Die Antwort auf die Frage, die schon oben steht: Nichts bewegt sich.
+    if (start !== -1 && answerFocus.message.who === "user" && between.every(item => item.isStatus)) return;
+  }
+
+  answerFocus.message = latest;
+  answerFocus.element = null;
+  answerFocus.pinned = true;
+  glideToFocus();
+}
+
+function focusTop() {
+  const style = getComputedStyle(messagesDiv);
+  const above = parseFloat(style.paddingTop) || 0;
+  const below = parseFloat(style.paddingBottom) || 0;
+  const { element } = answerFocus;
+  const pill = element.previousElementSibling;
+  const start = pill?.classList.contains("wa-date-pill") ? pill : element;
+  const visible = messagesDiv.clientHeight - above - below;
+
+  // Von einer sehr langen Frage bleibt nur das Ende stehen.
+  const hidden = answerFocus.message.who === "user" ? Math.max(0, element.offsetHeight - visible * 0.3) : 0;
+  const offset = (hidden ? element.offsetTop + hidden : start.offsetTop) - above;
+
+  return { offset, room: offset + messagesDiv.clientHeight - below - answerRoom.offsetTop };
+}
+
+function syncAnswerRoom() {
+  if (!answerFocus.element?.isConnected || !answerRoom.isConnected) return;
+
+  const height = Math.max(0, Math.round(focusTop().room));
+
+  if (Math.abs(height - (parseFloat(answerRoom.style.height) || 0)) >= 1) answerRoom.style.height = `${height}px`;
+  if (answerFocus.pinned && !answerFocus.glide) messagesDiv.scrollTop = focusTop().offset;
+
+  placePanda();
+  updateScrollBottomButton();
+}
+
+function glideToFocus() {
+  cancelAnimationFrame(answerFocus.glide);
+
+  if (reducedMotion.matches) {
+    answerFocus.glide = 0;
+    return;
+  }
+
+  const from = messagesDiv.scrollTop;
+  let begin = 0;
+
+  const move = time => {
+    begin ||= time;
+
+    const part = Math.min(1, (time - begin) / 460);
+    const eased = 1 - (1 - part) ** 3;
+
+    if (!answerFocus.pinned || !answerFocus.element?.isConnected || part === 1) {
+      answerFocus.glide = 0;
+      syncAnswerRoom();
+      return;
+    }
+
+    messagesDiv.scrollTop = from + (focusTop().offset - from) * eased;
+    answerFocus.glide = requestAnimationFrame(move);
+  };
+
+  answerFocus.glide = requestAnimationFrame(move);
+}
+
+/* Wer selbst blättert, behält seine Stelle. */
+function releaseFocus() {
+  answerFocus.pinned = false;
+}
+
+for (const type of ["touchmove", "wheel", "keydown", "pointerdown"]) {
+  messagesDiv.addEventListener(type, releaseFocus, { passive: true });
 }
 
 let watchedToss = false;
@@ -15985,6 +16221,7 @@ function updateScrollBottomButton() {
 }
 
 scrollBottomButton.addEventListener("click", () => {
+  releaseFocus();
   followBottom = true;
 
   messagesDiv.scrollTo({
