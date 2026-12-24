@@ -4087,6 +4087,22 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
   -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
 }
+
+/* ---------- Haptik auf dem iPhone ---------- */
+.touch-tick {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-tick input { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }
+.menu-item.delete .touch-tick { display: none; }
+.composer-menu.is-confirming .menu-item.delete .touch-tick { display: block; }
+.mode-tabs .touch-tick { inset: 0 0 -8px; }
+.mode-link { position: relative; }
 </style>
 </head>
 
@@ -12623,6 +12639,7 @@ deleteChatButton.addEventListener("click", () => {
     paperToss = toss;
     toss.start();
   } else {
+    haptic("trash");
     closeComposerMenu();
   }
 });
@@ -12811,6 +12828,7 @@ function creaseNoise(x, y, z) {
 }
 
 function createPaperToss() {
+  let landed = false;
   const phoneBox = phone.getBoundingClientRect();
   const area = messagesDiv.getBoundingClientRect();
   const bottom = Math.min(area.bottom, composer.getBoundingClientRect().top);
@@ -13189,6 +13207,12 @@ function createPaperToss() {
 
     composerMenu.classList.toggle("is-lid-open", time > flightEnd - 330 && time < dropEnd - 20);
     composerMenu.classList.toggle("is-trash-hit", time > dropEnd - 60 && time < dropEnd + 90);
+
+    // Spürbar in dem Moment, in dem die Kugel im Papierkorb landet.
+    if (!landed && time > dropEnd - 30) {
+      landed = true;
+      haptic("trash");
+    }
     draw(time);
     frame = requestAnimationFrame(step);
   }
@@ -15081,6 +15105,42 @@ let modeTimer = null;
 
 phone.parentElement.insertBefore(Panda.host, composer);
 
+/* ---------- Leichtes Vibrieren ----------
+   Android: über die Vibrationsschnittstelle, auch wenn der Bot selbst wechselt.
+   iPhone: Safari kennt nur den Tick eines echten Schalters, den der Finger selbst
+   umlegt. Deshalb liegt dort ein unsichtbares Schalterfeld auf den Knöpfen. */
+const HAPTICS = { mode: 14, trash: [24, 55, 12] };
+
+function haptic(kind) {
+  if (!navigator.vibrate || navigator.userActivation?.hasBeenActive === false) return;
+
+  try {
+    navigator.vibrate(HAPTICS[kind]);
+  } catch {}
+}
+
+const touchTicks = !navigator.vibrate && navigator.maxTouchPoints > 0 && "switch" in HTMLInputElement.prototype;
+
+function addTouchTick(button) {
+  if (!touchTicks) return;
+
+  const label = document.createElement("label");
+  const toggle = document.createElement("input");
+
+  label.className = "touch-tick";
+  label.setAttribute("aria-hidden", "true");
+  toggle.type = "checkbox";
+  toggle.setAttribute("switch", "");
+  toggle.tabIndex = -1;
+
+  // Der weitergereichte Klick darf den Knopf nicht ein zweites Mal auslösen.
+  toggle.addEventListener("click", event => event.stopPropagation());
+  label.appendChild(toggle);
+  button.appendChild(label);
+}
+
+addTouchTick($("deleteChatBtn"));
+
 function allowedModes() {
   return MODE_ORDER.filter(id => id !== "frank" || frankUnlocked);
 }
@@ -15105,6 +15165,7 @@ function buildModeTabs() {
     button.setAttribute("aria-label", MODES[id].label);
     button.innerHTML = iconMarkup(MODES[id].icon);
     button.addEventListener("click", () => selectMode(id));
+    addTouchTick(button);
     modeTabs.appendChild(button);
   }
 
@@ -15444,11 +15505,16 @@ function selectMode(id, byHand = true) {
 
   if (id === (wantedMode || currentPerson)) {
     // Erneutes Antippen zeigt den Namen noch einmal.
-    if (byHand) showModeLabel(id);
+    if (byHand) {
+      showModeLabel(id);
+      haptic("mode");
+    }
+
     return;
   }
 
   paintMode(id, true);
+  haptic("mode");
   Panda.setMode(id);
   wantedMode = id;
 
@@ -15563,6 +15629,7 @@ function appendModeLinks(bubble, message) {
     button.className = "mode-link";
     button.innerHTML = iconMarkup(MODES[id].icon) + `<span>${escapeHtml(MODES[id].label)}</span>`;
     button.addEventListener("click", () => selectMode(id));
+    addTouchTick(button);
     row.appendChild(button);
   }
 
