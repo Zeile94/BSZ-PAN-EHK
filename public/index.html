@@ -3416,7 +3416,6 @@ html[data-theme="light"] .mode-card { --mode-blue-top: #4a8d88; --mode-blue-bott
 #panda canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 
 /* Beim Zerknüllen bleibt er vor dem Blatt sitzen und schaut zu. */
-#panda.is-above-toss { z-index: 151; clip-path: inset(-40% -40% 21% -40%); }
 
 body:has(.phone.gate-active) #panda { visibility: hidden; }
 
@@ -3449,7 +3448,6 @@ body:has(.phone.gate-active) #panda { visibility: hidden; }
   white-space: nowrap;
 }
 
-.scroll-bottom-btn { right: calc(var(--edge) + 112px); }
 
 @media (prefers-reduced-motion: reduce) {
   .history-veil, #chatWindowView::after { transition: none; }
@@ -3980,147 +3978,78 @@ html[data-theme="light"] .theme-toggle-knob { left: 38px; right: 4px; box-shadow
   .gate-code:focus-within .gate-box.is-current::after { animation: none; }
 }
 
-/* =========================================================
-   Echte Knöpfe: gewölbte Kappe, Seitenwand und Schatten.
-   Beim Drücken sinkt die Kappe in ihre Fassung. Eingabefelder und
-   Schalterbahnen sind dagegen ins Gehäuse eingelassen.
-   ========================================================= */
-:root {
-  --key-face: radial-gradient(90% 62% at 50% 0, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0)), linear-gradient(#454c4a, #2b302f 48%, #1c201f);
-  --key-face-down: linear-gradient(#171a19, #232726);
-  --key-edge: linear-gradient(#a9b3b0, rgba(255, 255, 255, 0.16) 34%, rgba(255, 255, 255, 0.05) 70%, rgba(255, 255, 255, 0.14));
-  --key-raised: inset 0 -3px 4px rgba(0, 0, 0, 0.34), 0 2.5px 0 #0a0c0b, 0 3px 0 0.75px #3b4240, 0 5px 5px rgba(0, 0, 0, 0.6), 0 9px 16px rgba(0, 0, 0, 0.5);
-  --key-down: inset 0 2.5px 5px rgba(0, 0, 0, 0.6), 0 0.5px 0 #0a0c0b, 0 1px 0 0.75px #3b4240;
-  --green-face: radial-gradient(90% 62% at 50% 0, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0)), linear-gradient(#4a918c, #36756f 48%, #285e5a);
-  --green-face-down: linear-gradient(#23534f, #2f6964);
-  --green-edge: linear-gradient(#e6faf7, rgba(214, 240, 236, 0.4) 34%, rgba(196, 228, 223, 0.1) 70%, rgba(196, 228, 223, 0.3));
-  --green-raised: inset 0 -3px 4px rgba(9, 38, 35, 0.4), 0 2.5px 0 #143633, 0 3px 0 0.75px #0b1f1d, 0 5px 5px rgba(0, 0, 0, 0.5), 0 9px 18px rgba(38, 104, 98, 0.4);
-  --green-down: inset 0 2.5px 5px rgba(5, 26, 24, 0.6), 0 0.5px 0 #143633, 0 1px 0 0.75px #0b1f1d;
-  --red-face: radial-gradient(90% 60% at 50% 0, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)), linear-gradient(#f2372d, #e0231a 48%, #cb1710);
-  --red-face-down: linear-gradient(#b8130c, #d21d15);
-  --red-edge: linear-gradient(#ffdcd9, rgba(255, 220, 217, 0.4) 34%, rgba(255, 200, 196, 0.1) 70%, rgba(255, 200, 196, 0.35));
-  --red-raised: inset 0 -3px 4px rgba(96, 6, 2, 0.4), 0 2.5px 0 #850d07, 0 3px 0 0.75px #4d0704, 0 5px 5px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(240, 45, 35, 0.4);
-  --red-down: inset 0 2.5px 5px rgba(80, 4, 0, 0.6), 0 0.5px 0 #850d07, 0 1px 0 0.75px #4d0704;
-  --well: inset 0 2px 5px rgba(0, 0, 0, 0.62), inset 0 0 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.13);
-  --well-fill: linear-gradient(#121414, #1c1f1e);
-  --well-edge: linear-gradient(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.3));
-  --cap: radial-gradient(90% 64% at 50% 0, #ffffff, rgba(255, 255, 255, 0)), linear-gradient(#f7fbfa, #d9e4e2 55%, #b9c9c6);
-  --cap-raised: inset 0 -2.5px 3px rgba(20, 52, 49, 0.26), 0 2px 0 #7f928e, 0 4px 5px rgba(0, 0, 0, 0.55);
-}
-
-html[data-theme="light"] {
-  --key-face: radial-gradient(90% 62% at 50% 0, #ffffff, rgba(255, 255, 255, 0)), linear-gradient(#fbfdfd, #e6eeec 50%, #d0dcda);
-  --key-face-down: linear-gradient(#c6d3d0, #dde7e5);
-  --key-edge: linear-gradient(#ffffff, rgba(255, 255, 255, 0.7) 40%, rgba(74, 112, 107, 0.22));
-  --key-raised: inset 0 -3px 4px rgba(38, 78, 73, 0.16), 0 0 0 0.75px #a3b7b3, 0 2.5px 0 0.5px #93aaa5, 0 3.5px 0 0.75px #738d88, 0 6px 6px rgba(24, 58, 54, 0.26), 0 11px 18px rgba(24, 58, 54, 0.18);
-  --key-down: inset 0 2.5px 5px rgba(24, 58, 54, 0.34), 0 0 0 0.75px #93aaa5, 0 1px 0 0.75px #738d88;
-  --green-raised: inset 0 -3px 4px rgba(9, 48, 44, 0.36), 0 0 0 0.75px #265a56, 0 2.5px 0 0.5px #1f4f4b, 0 3.5px 0 0.75px #163c39, 0 6px 6px rgba(15, 52, 48, 0.36), 0 11px 18px rgba(39, 90, 87, 0.26);
-  --green-down: inset 0 2.5px 5px rgba(5, 32, 30, 0.55), 0 0 0 0.75px #265a56, 0 1px 0 0.75px #163c39;
-  --red-raised: inset 0 -3px 4px rgba(110, 8, 3, 0.34), 0 0 0 0.75px #b5160f, 0 2.5px 0 0.5px #9c110b, 0 3.5px 0 0.75px #7a0c07, 0 6px 6px rgba(90, 14, 10, 0.32), 0 11px 20px rgba(224, 40, 30, 0.3);
-  --red-down: inset 0 2.5px 5px rgba(80, 4, 0, 0.5), 0 0 0 0.75px #b5160f, 0 1px 0 0.75px #7a0c07;
-  --well: inset 0 2px 5px rgba(24, 58, 54, 0.24), inset 0 0 2px rgba(24, 58, 54, 0.18), 0 1.5px 0 #ffffff;
-  --well-fill: linear-gradient(#e6edec, #f5f9f8);
-  --well-edge: linear-gradient(rgba(38, 78, 73, 0.5), rgba(38, 78, 73, 0.24) 50%, rgba(38, 78, 73, 0.12));
-  --cap: radial-gradient(90% 64% at 50% 0, #ffffff, rgba(255, 255, 255, 0)), linear-gradient(#ffffff, #eef4f3 52%, #d3dfdd);
-  --cap-raised: inset 0 -2.5px 3px rgba(38, 78, 73, 0.16), 0 0 0 0.75px #a3b7b3, 0 2px 0 0.5px #869e99, 0 5px 6px rgba(24, 58, 54, 0.34);
-}
-
-/* ---------- Kappen ---------- */
-:is(
-  .menu-button, .menu-item, .scroll-bottom-btn, .chat-search-close, .chat-search-arrows,
-  .learning-button, .mode-link, .quiz-option, .vocabulary-flag-button
-) { background: var(--key-face); box-shadow: var(--key-raised); }
-
-:is(
-  .menu-button, .menu-item, .scroll-bottom-btn, .chat-search-close, .chat-search-arrows,
-  .learning-button, .mode-link, .quiz-option, .vocabulary-flag-button
-)::after { background: var(--key-edge); }
-
-.composer-menu.is-open:not(.is-confirming) .menu-item { box-shadow: var(--key-raised); }
-
-.learning-card .study-repeat-actions > button.learning-button.study-repeat-button,
-.learning-card .study-repeat-actions > button.learning-button.study-repeat-button:is(:hover, :focus) {
-  background: var(--key-face) !important;
-  box-shadow: var(--key-raised) !important;
-}
-
-:is(
-  .wa-send-btn, .learning-button.primary, .gate-form .wa-prompt-btn, .wa-prompt-btn,
-  .hakan-learning-actions > .learning-entry-button
-) { background: var(--green-face); box-shadow: var(--green-raised); }
-
-:is(.wa-send-btn, .learning-entry-button, .learning-button.primary, .gate-form .wa-prompt-btn, .wa-prompt-btn)::after { background: var(--green-edge); }
-
-.wa-send-btn svg { filter: drop-shadow(0 1px 1px rgba(5, 32, 30, 0.45)); }
-
-/* ---------- Gedrückt ---------- */
-:is(
-  .wa-send-btn, .menu-button, .menu-item, .scroll-bottom-btn, .chat-search-close,
-  .learning-button, .learning-entry-button, .mode-link, .quiz-option,
-  .vocabulary-flag-button, .wa-prompt-btn
-):not(:disabled):active { translate: 0 2px; }
-
-:is(
-  .menu-button, .composer-menu.is-open:not(.is-confirming) .menu-item, .scroll-bottom-btn, .chat-search-close,
-  .learning-button:not(.primary), .mode-link, .quiz-option:not(.correct, .incorrect), .vocabulary-flag-button
-):not(:disabled):active { background: var(--key-face-down); box-shadow: var(--key-down); }
-
-.learning-card .study-repeat-actions > button.learning-button.study-repeat-button:active {
-  background: var(--key-face-down) !important;
-  box-shadow: var(--key-down) !important;
-}
-
-:is(
-  .wa-send-btn, .learning-button.primary, .gate-form .wa-prompt-btn, .wa-prompt-btn,
-  .hakan-learning-actions > .learning-entry-button
-):not(:disabled):active { background: var(--green-face-down); box-shadow: var(--green-down); }
-
-.chat-search-arrows button:not(:disabled):active svg { translate: 0 1.5px; }
-
-/* Ausgewählte Antworten bleiben eingedrückt. */
-.quiz-option:is(.selected, :has(input:checked)):not(.correct, .incorrect),
-.flash-rating-button.selected,
-.vocabulary-flag-button.is-selected {
-  background: linear-gradient(var(--learning-selected-bg), var(--learning-selected-bg)), var(--key-face-down);
-  box-shadow: var(--key-down), var(--glow-green);
-}
-
 /* ---------- Löschen: kräftig rot ---------- */
-.menu-item.delete::before {
+.composer-menu:is(.is-confirming, .is-trashing) .menu-item.delete { background: #dc2a22; color: #ffffff; }
+.composer-menu.is-confirming .menu-item.delete:active { background: #bd1d16; }
+.composer-menu.is-confirming .menu-item.delete::after { background: linear-gradient(168deg, #ffd9d6, rgba(255, 190, 186, 0.5) 30%, rgba(255, 190, 186, 0.2) 65%, rgba(255, 200, 196, 0.6)); }
+.composer-menu.is-trashing .delete-label { opacity: 0.8; }
+
+@media (hover: hover) {
+  .composer-menu.is-confirming .menu-item.delete:hover:not(:active) { background: #e5342b; }
+}
+
+/* ---------- Eingabeleiste erst nach dem Startbild ---------- */
+.wa-composer.is-waiting { visibility: hidden; }
+.is-empty-chat .panda-welcome { transition-delay: 420ms; }
+
+/* ---------- Der Panda spricht ---------- */
+.is-speaking,
+.was-speaking { position: relative; }
+
+.is-speaking {
+  min-width: calc(var(--speech-x, 62px) + 48px);
+  transform-origin: var(--speech-x, 62px) calc(100% + 18px);
+}
+
+.wa-typing.is-speaking { padding: 13px 16px; border-radius: 18px; }
+.wa-typing-row { justify-content: center; gap: 5px; }
+.wa-msg-bubble.is-speaking .wa-caret { display: none; }
+
+:is(.is-speaking, .was-speaking)::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--red-face);
-  opacity: 0;
-  transition: opacity 200ms ease;
+  top: calc(100% - 1px);
+  left: calc(var(--speech-x, 62px) - 2px);
+  width: 34px;
+  height: 18px;
+  background: var(--bot);
+  -webkit-clip-path: path("M12 0H34C30 9 18 15 2 18C10 12 13 7 12 0Z");
+  clip-path: path("M12 0H34C30 9 18 15 2 18C10 12 13 7 12 0Z");
+  transform-origin: 60% 0;
+  pointer-events: none;
 }
 
-.composer-menu:is(.is-confirming, .is-trashing) .menu-item.delete { color: #ffffff; box-shadow: var(--red-raised); }
-.composer-menu:is(.is-confirming, .is-trashing) .menu-item.delete::before { opacity: 1; }
-.composer-menu.is-confirming .menu-item.delete::after { background: var(--red-edge); }
-.composer-menu.is-confirming .menu-item.delete:active { box-shadow: var(--red-down); }
-.composer-menu.is-confirming .menu-item.delete:active::before { background: var(--red-face-down); }
-.composer-menu.is-trashing .delete-label { opacity: 0.8; }
-.delete-label { font-weight: 600; }
+.is-popping { animation: speechPop 420ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
+.is-growing { animation: speechGrow 320ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--speech-age, 0ms) backwards; }
+.was-speaking::before { animation: speechEnd 260ms ease-in var(--speech-age, 0ms) forwards; }
+.is-fresh { animation: speechFresh 420ms ease-out backwards; }
 
-.composer-menu.is-recording .menu-button { background: var(--red-face); }
-.composer-menu.is-recording .menu-button::after { background: var(--red-edge); }
+@keyframes speechPop { from { opacity: 0; transform: translateY(16px) scale(0.2); } }
+@keyframes speechGrow { from { transform: scale(0.86); } }
+@keyframes speechEnd { to { opacity: 0; transform: scale(0.3, 0); } }
+@keyframes speechFresh { from { opacity: 0; } }
 
-/* ---------- Eingelassene Felder und Schalterbahnen ---------- */
-.wa-input-pill { background: var(--well-fill); box-shadow: var(--well); }
-.wa-input-pill::after, .search-field::after, .mode-tabs::after { background: var(--well-edge); }
-.wa-input-pill:focus-within { box-shadow: var(--well), var(--glow-green); }
-.wa-input-pill:focus-within::after, .search-field:focus-within::after { background: var(--edge-active); }
-.search-field, .mode-tabs::before, .theme-toggle { box-shadow: var(--well); }
+@media (prefers-reduced-motion: reduce) {
+  .is-popping, .is-growing { animation: none; }
+  .was-speaking::before { display: none; }
+}
 
-.theme-toggle::after, html[data-theme="light"] .theme-toggle::after { background: var(--well-edge); }
-.theme-toggle-knob, html[data-theme="light"] .theme-toggle-knob { background: var(--cap); box-shadow: var(--cap-raised); }
-.theme-toggle-knob::after { background: linear-gradient(#ffffff, rgba(255, 255, 255, 0.5) 45%, rgba(38, 78, 73, 0.2)); }
+/* Beim Zurückblättern läuft der Text hinter dem Panda weich aus. */
+#panda::before {
+  content: "";
+  position: absolute;
+  inset: -10% -8% 0;
+  background: radial-gradient(closest-side, var(--chat) 52%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
 
-/* Der grüne Schieber der Aufgabenleiste bekommt dieselbe Seitenwand. */
-.mode-flow { filter: drop-shadow(0 2px 0 #143633) drop-shadow(0 5px 5px rgba(0, 0, 0, 0.42)); }
-html[data-theme="light"] .mode-flow { filter: drop-shadow(0 2px 0 #1a4642) drop-shadow(0 5px 5px rgba(15, 52, 48, 0.32)); }
+#panda.is-over-text::before { opacity: 0.9; }
+#panda canvas { position: relative; }
+
+/* Kurze Chats beginnen unten, direkt über dem Panda. */
+#chatWindowView:not(.is-empty-chat) #messagesDiv > :first-child { margin-top: auto; }
 </style>
 </head>
 
@@ -8305,11 +8234,13 @@ function renderMessages(person) {
     const typingRow = document.createElement("div");
     typingRow.className = "wa-typing-row";
 
-    typingRow.appendChild(createCaret());
+    for (let i = 0; i < 3; i++) typingRow.appendChild(document.createElement("span")).className = "wa-typing-dot";
 
     typing.appendChild(typingRow);
     messagesDiv.appendChild(typing);
   }
+
+  paintSpeech();
 
   scheduleViewport();
   updateScrollBottomButton();
@@ -9057,6 +8988,7 @@ function updateStreamingBubble(person, message) {
   element.replaceChildren();
   renderContent(element, withoutNames(message, message.text), []);
   Panda.talk();
+  fadeFreshText(element);
   element.appendChild(createCaret());
 
   streamFormulaCleanups = [...formulaCleanups].filter(
@@ -12530,6 +12462,7 @@ function setMenuOpen(open) {
   composerMenuItems.toggleAttribute("inert", !open);
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  placePanda();
 }
 
 function closeComposerMenu() {
@@ -12620,9 +12553,6 @@ function openDeleteConfirm() {
 
   if (!reducedMotion.matches) loadPaperGrid();
 }
-
-/* Erst mit diesem Empfänger zeigt Safari auf dem iPhone gedrückte Knöpfe. */
-document.addEventListener("touchstart", () => {}, { passive: true });
 
 deleteChatButton.addEventListener("click", () => {
   if (paperToss) return;
@@ -14503,7 +14433,7 @@ const Panda = (() => {
       p.mouth = clamp(0.32 + 0.5 * s, 0, 0.9);
       p.headY = 4 * Math.sin(clock * 8.5); p.tilt = 0.05 * Math.sin(clock * 2.1);
       p.wingR = 0.35 + 0.5 * ease(Math.sin(clock * 2.3)); p.wingL = 0.35 + 0.5 * ease(Math.sin(clock * 2.3 + Math.PI));
-      p.lookX = -0.35; p.lookY = -0.15; p.blush = 0.55;
+      p.lookX = 0.3; p.lookY = -0.4; p.headX = 8; p.blush = 0.55;
     },
     record(p) {
       p.tilt = -0.2 + 0.02 * Math.sin(clock * 4); p.ear = 0.7; p.wingR = 1.95; p.pupil = 1.1; p.lookX = -0.2; p.lookY = 0.2;
@@ -14988,6 +14918,7 @@ const Panda = (() => {
     happyEyes = false; wingsFront = false;
     const active = mood === "talk" || clock < talkUntil ? "talk" : mood;
     MOODS[active](p);
+    const spoken = p.mouth;
     if (gesture) {
       const t = clock - gesture.start;
       if (t >= gesture.span) {
@@ -14999,6 +14930,8 @@ const Panda = (() => {
         p.prop = 0; GESTURES[gesture.name][1](p, t, k);
       }
     }
+    // Er spricht auch dann weiter, wenn er dabei winkt oder lacht.
+    if (active === "talk") p.mouth = spoken;
     if (clock - blinkAt < 0.13 && active !== "sleep") p.lid = 1;
     return p;
   }
@@ -15545,15 +15478,29 @@ function startSingleChat() {
   Panda.setMode(id, false);
   buildModeTabs();
   toBottom();
-  waitForSplash();
+
+  // Die Eingabeleiste erscheint erst nach dem Startbild.
+  composer.classList.add("is-waiting");
+  waitForSplash($("splashOverlay") !== null);
 }
 
 let pandaGreeted = false;
 
-function waitForSplash() {
+function waitForSplash(waited) {
   if ($("splashOverlay")) {
-    setTimeout(waitForSplash, 60);
+    setTimeout(waitForSplash, 60, true);
     return;
+  }
+
+  composer.classList.remove("is-waiting");
+
+  if (waited && !reducedMotion.matches) {
+    composer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease" });
+
+    [composerMenu, $("inputPill"), $("sendBtn")].forEach((element, index) => element.animate(
+      [{ translate: "0 26px" }, { translate: "0 0" }],
+      { duration: 520, delay: index * 60, fill: "backwards", easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" }
+    ));
   }
 
   pandaGreeted = true;
@@ -15562,8 +15509,15 @@ function waitForSplash() {
 }
 
 /* ---------- Platz des Pandas ---------- */
+const PANDA_SIZE = 112;
+const PANDA_SIZE_KEYBOARD = 86;
+
 function placePanda() {
-  if (!pandaGreeted || !contentVisible) return;
+  if (!contentVisible) return;
+
+  placeScrollButton();
+
+  if (!pandaGreeted) return;
 
   const frame = phone.getBoundingClientRect();
   const area = messagesDiv.getBoundingClientRect();
@@ -15584,11 +15538,26 @@ function placePanda() {
     pandaWelcome.style.top = `${top + height + 12 - frame.top}px`;
     Panda.setPlace(area.left + area.width / 2, top + height, size, 0);
   } else {
-    const size = keyboardCurrentlyOpen ? 86 : 112;
-    const away = searching || !nearBottomForPanda();
+    // Links über dem Plus. Nur Suche, Plus-Menü und Papierkugel schicken ihn kurz weg.
+    const size = keyboardCurrentlyOpen ? PANDA_SIZE_KEYBOARD : PANDA_SIZE;
+    const away = searching || menuIsOpen() || Boolean(paperToss);
 
-    Panda.setPlace(area.right - side - size * 0.44, floor + size * 0.14, size, searching ? 1.6 : away ? 0.72 : 0);
+    Panda.setPlace(area.left + side + size * 0.38, floor + size * 0.14, size, away ? 1.6 : 0);
+    messagesDiv.style.setProperty("--speech-x", `${size * 0.56}px`);
   }
+
+  Panda.host.classList.toggle("is-over-text", !empty && !nearBottomForPanda());
+}
+
+/* Der Pfeil nach unten sitzt am rechten Rand, mittig über dem Senden-Knopf. */
+function placeScrollButton() {
+  const send = $("sendBtn").getBoundingClientRect();
+  const frame = chatView.getBoundingClientRect();
+
+  if (!send.width) return;
+
+  scrollBottomButton.style.right = `${frame.right - send.right + (send.width - 42) / 2}px`;
+  scrollBottomButton.style.bottom = `${frame.bottom - composer.getBoundingClientRect().top + 10}px`;
 }
 
 function clampSize(value, low, high) { return Math.min(high, Math.max(low, value)); }
@@ -15599,11 +15568,98 @@ function nearBottomForPanda() {
 
 /* Freiraum unter der letzten Nachricht, damit der Panda keinen Text verdeckt */
 function pandaReserve() {
-  return histories.tina.length ? (keyboardCurrentlyOpen ? 68 : 90) : 0;
+  return histories.tina.length ? (keyboardCurrentlyOpen ? 84 : 108) : 0;
 }
 
 messagesDiv.addEventListener("scroll", placePanda, { passive: true });
 new MutationObserver(placePanda).observe(messagesDiv, { childList: true });
+
+/* ---------- Der Panda spricht ----------
+   Beim Warten steigt eine Denkblase aus ihm auf. Mit dem ersten Wort wird daraus
+   seine Sprechblase, in der die Antwort weich mitwächst. Am Ende zieht sich der
+   Zipfel zurück und die Blase ist eine normale Nachricht. */
+const speech = { phase: "", from: "", at: 0, length: 0, chunks: [] };
+const FRESH_MS = 420;
+
+function paintSpeech() {
+  const text = [...messagesDiv.querySelectorAll('[data-streaming-text="1"]')].pop();
+  const bubble = text?.closest(".wa-msg-bubble") || messagesDiv.querySelector(".wa-typing");
+  const phase = text ? "talk" : bubble ? "wait" : "";
+  const now = performance.now();
+
+  if (phase !== speech.phase) {
+    speech.from = speech.phase;
+    speech.phase = phase;
+    speech.at = now;
+    speech.length = 0;
+    speech.chunks = [];
+  }
+
+  const age = now - speech.at;
+  const target = bubble || (speech.from === "talk" && age < 300 ? [...messagesDiv.querySelectorAll(".wa-msg-bubble.bot")].pop() : null);
+
+  if (!target) return;
+
+  // Neu gezeichnete Blasen setzen ihre Bewegung dort fort, wo sie war.
+  target.style.setProperty("--speech-age", `${-Math.round(age)}ms`);
+  target.classList.add(bubble ? "is-speaking" : "was-speaking");
+  if (bubble) target.classList.add(phase === "talk" && speech.from === "wait" ? "is-growing" : "is-popping");
+  if (text) fadeFreshText(text);
+}
+
+/* Nur die gerade hinzugekommenen Wörter blenden ein. */
+function fadeFreshText(element) {
+  if (reducedMotion.matches) return;
+
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  const now = performance.now();
+  let total = 0;
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+
+    if (!node.data || node.parentElement.closest(".wa-formula-frame, .katex")) continue;
+
+    nodes.push([node, total]);
+    total += node.data.length;
+  }
+
+  if (total > speech.length) speech.chunks.push({ from: speech.length, at: now });
+
+  speech.length = total;
+  speech.chunks = speech.chunks.filter(chunk => now - chunk.at < FRESH_MS);
+
+  if (!speech.chunks.length) return;
+
+  for (const [node, start] of nodes) {
+    const end = start + node.data.length;
+
+    if (end <= speech.chunks[0].from) continue;
+
+    const parts = document.createDocumentFragment();
+    const first = Math.max(start, speech.chunks[0].from);
+
+    if (first > start) parts.append(node.data.slice(0, first - start));
+
+    speech.chunks.forEach((chunk, index) => {
+      const from = Math.max(start, chunk.from);
+      const to = Math.min(end, speech.chunks[index + 1]?.from ?? total);
+
+      if (to <= from) return;
+
+      const span = document.createElement("span");
+      span.className = "is-fresh";
+      span.style.animationDelay = `${Math.round(chunk.at - now)}ms`;
+      span.textContent = node.data.slice(from - start, to - start);
+      parts.append(span);
+    });
+
+    node.replaceWith(parts);
+  }
+}
+
+let watchedToss = false;
 
 /* ---------- Worauf der Panda reagiert ---------- */
 const REACTIONS = [
@@ -15714,8 +15770,8 @@ function syncPanda() {
 
   const tossing = Boolean(paperToss);
 
-  if (tossing !== Panda.host.classList.contains("is-above-toss")) {
-    Panda.host.classList.toggle("is-above-toss", tossing);
+  if (tossing !== watchedToss) {
+    watchedToss = tossing;
     if (!tossing) placePanda();
   }
 }
